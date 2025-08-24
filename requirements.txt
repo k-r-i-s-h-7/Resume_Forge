@@ -1,0 +1,9 @@
+google-genai
+langchain
+langchain-google-genai
+anthropic 
+fastapi
+langgraph
+python-dotenv
+ipykernel
+
