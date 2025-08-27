@@ -6,4 +6,13 @@ fastapi
 langgraph
 python-dotenv
 ipykernel
-
+aiosqlite
+pypdf
+pytesseract
+pdfminer
+PyPDF2
+pdf2image
+pillow
+pdfplumber 
+camelot-py[cv]
+docling
