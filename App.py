@@ -12,8 +12,11 @@ from typing import Annotated, TypedDict
 from langchain.tools import tool
 import asyncio
 import os
+import logging
+from DB_Tools import insert_chat,fetch_history,fetch_resumechat_history,insert_reschat
 load_dotenv()
-
+import datetime
+import json
 os.environ["GOOGLE_API_KEY"] = os.getenv("GOOGLE_API_KEY")
 
 
@@ -38,16 +41,12 @@ def generate_latex_resume(code: str, output_dir: str = "output") -> str:
 
     tex_file = output_path / "resume.tex"
 
-    # 1️⃣ Write the LaTeX code to a .tex file
     try:
         with open(tex_file, "w", encoding="utf-8") as f:
             f.write(code)
     except Exception as e:
-        return f"Failed to write .tex file: {e}"
-
-    # 2️⃣ Compile the .tex file to PDF using pdflatex
-    try:
-        # -interaction=nonstopmode prevents interactive prompts
+        return f"Failed to write .tex file: {e}"    
+    try:        
         subprocess.run(
             ["pdflatex", "-interaction=nonstopmode", "-output-directory", str(output_path), str(tex_file)],
             check=True,
@@ -69,9 +68,10 @@ class Resume_Builder:
     class State(TypedDict):
         messages: Annotated[list, add_messages] 
         chat_history:str
+        
 
 
-    def __init__(self):
+    def __init__(self,websocket):
         self.prompt = ChatPromptTemplate.from_messages([
             ("system", """You are a resume builder AI. Your task is to create a professional resume based on the user's input.
             Follow these instructions:
@@ -93,11 +93,12 @@ class Resume_Builder:
             ("user", "{User_info}")
         ])
         self.model = ChatGoogleGenerativeAI(model="gemini-2.5-flash", temperature=0.3)
-        self.full_model = self.model.bind_tools([])
+        self.full_model = self.model.bind_tools([generate_latex_resume])
         self.chain = self.prompt | self.full_model
         self.graph = self._build_graph()
+        self.websocket=websocket
 
-    async def _llm_response(self, state:State,websocket=None):
+    async def _llm_response(self, state:State):
         input = state["chat_history"][-1]
         chat_history = state["chat_history"]
         final_text = ""
@@ -111,20 +112,20 @@ class Resume_Builder:
             final_text += token
             if finish_reason =="STOP":
                 send = {
+                    "type":"output",
                     "content":token,
                     "finish":"yes"
                 }
                 print(send)
             else:
                 send= {
+                    "type":"output",
                     "content":token,
                     "finish":"no"
-                }
-            # Send each token to WebSocket ~in real-time
-            
+                }            
             await self.websocket.send_json(send)
             await asyncio.sleep(0)
-        # await websocket.send_text("[TURN_DONE]")
+        
         print(f"The final text is{final_text}")
         return {"messages":final_text}
     def _router(self,state:State):
@@ -136,7 +137,6 @@ class Resume_Builder:
     def _build_graph(self):
         graph = StateGraph(self.State)
 
-        # wrap LLM node into async function
         graph.add_node("LLM_Output", self._llm_response)
         latex_tool = ToolNode([generate_latex_resume])
         graph.add_node("Latex_tool", latex_tool)
@@ -145,57 +145,62 @@ class Resume_Builder:
         graph.add_conditional_edges("LLM_Output", self._router,
             {"Latex": "Latex_tool", "END": END}
         )
-
         return graph.compile()
+    
     async def run(self, websocket, chat_history: list):
         state = {"messages": [], "chat_history": chat_history}
         self.websocket = websocket
         return await self.graph.ainvoke(state, websocket=websocket)
+    
+    async def get_response(self, input:str,session_id="sess_1"):
+        """Get response from the model and store chat history."""
+        conn = sqlite3.connect('mydb.sqlite')
+        insert_reschat("sess_1", 'user', input)
+        history = fetch_resumechat_history(conn,session_id="sess_1")
+        chat_history = "\n".join([f"{role}: {message}" for role, message in reversed(history)])
+        response = await self.graph.ainvoke({"messages":[input],"chat_history":chat_history})
+        insert_reschat("sess_1",'assistant',response["messages"][-1].content)
+        conn.close()
+        return response,chat_history
 
 from fastapi import FastAPI, WebSocket
 import uvicorn
 
 app = FastAPI()
-resume_builder = Resume_Builder()
+
 
 @app.websocket("/ws")
 async def websocket_endpoint(websocket: WebSocket):
+    
     await websocket.accept()
-    while True:
-        user_msg = await websocket.receive_text()
-        await resume_builder.run(websocket, [user_msg])
+    async def send_ping():
+        while True:
+            try:
+                await websocket.send_text(json.dumps({"type": "ping"}))
+                await asyncio.sleep(20)
+            except Exception:
+                break
+    asyncio.create_task(send_ping())
+    resume_builder = Resume_Builder(websocket)
+    try:
+        while True:
+            user_msg = await asyncio.wait_for(
+                    websocket.receive_text(), 
+                    timeout=30.0
+                )
+            data = json.loads(user_msg)
 
-def insert_message(conn, user_id, role, message):
-    """Insert a message into chat history."""
-    sql = ''' INSERT INTO chat_history(user_id, role, message)
-              VALUES(?,?,?) '''
-    cur = conn.cursor()
-    cur.execute(sql, (user_id, role, message))
-    conn.commit()
-    return cur.lastrowid
+            if data["type"] == "pong":
+                print("Got pong, client still alive ✅")
+                continue
 
-def fetch_history(conn, user_id, limit=10):
-    """Fetch last N messages for a user."""
-    sql = ''' SELECT role, message, timestamp 
-              FROM chat_history 
-              WHERE user_id = ? 
-              ORDER BY id DESC LIMIT ? '''
-    cur = conn.cursor()
-    cur.execute(sql, (user_id, limit))
-    return cur.fetchall()
-
-def get_response(user_id, input:str):
-    """Get response from the model and store chat history."""
-    # Fetch last 10 messages for context
-    conn = sqlite3.connect('chatbot.db')
-    insert_message(conn, user_id, 'user', input)
-    history = fetch_history(conn, user_id)
-    global app
-    chat_history = "\n".join([f"{role}: {message}" for role, message, _ in reversed(history)])
-    response = app.invoke({"messages":[],"chat_history":chat_history})
-    insert_message(conn, user_id, 'assistant', response["messages"][-1].content)
-    conn.close()
-    return response,chat_history
-
+            if data["type"] == "prompt":
+                user_prompt = data["content"]
+                print("User typed:", user_prompt)
+            
+            await resume_builder.get_response(user_msg)
+    except Exception as e:
+        print(f"WebSocket error: {e}")
+    
 if __name__ == "__main__":
     uvicorn.run("App:app",host="127.0.0.1", port=8000, reload=True)
