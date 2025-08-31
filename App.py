@@ -2,9 +2,10 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 from langgraph.graph import StateGraph,END, START
 from langgraph.prebuilt import ToolNode
 from langchain.prompts import ChatPromptTemplate
-from langchain_core.messages import AIMessage
+from langchain_core.messages import AIMessage,AIMessageChunk
 from pydantic import BaseModel, Field
 import sqlite3
+from langchain_core.messages.utils import message_chunk_to_message
 from IPython.display import Image, display
 from langgraph.graph.message import add_messages
 from dotenv import load_dotenv
@@ -17,6 +18,7 @@ from DB_Tools import insert_chat,fetch_history,fetch_resumechat_history,insert_r
 load_dotenv()
 import datetime
 import json
+import traceback
 os.environ["GOOGLE_API_KEY"] = os.getenv("GOOGLE_API_KEY")
 
 
@@ -24,44 +26,54 @@ import subprocess
 from pathlib import Path
 
 @tool
-def generate_latex_resume(code: str, output_dir: str = "output") -> str:
-    """
-    Convert the LaTeX code into a PDF resume.
-    
-    Args:
-        code (str): LaTeX code as a string.
-        output_dir (str): Directory where .tex and .pdf files will be saved.
+async def generate_latex_resume(code: str, output_dir: str = "Output") -> str:
+        """
+        Convert the LaTeX code into a PDF resume.
         
-    Returns:
-        str: Success or error message.
-    """
+        Args:
+            code (str): LaTeX code as a string.
+            output_dir (str): Directory where .tex and .pdf files will be saved.
+            
+        Returns:
+            str: Success or error message.
+        """
+        
+        output_path = Path(output_dir)
+        output_path.mkdir(parents=True, exist_ok=True)
 
-    output_path = Path(output_dir)
-    output_path.mkdir(parents=True, exist_ok=True)
+        tex_file = "Output/resume.tex"
 
-    tex_file = output_path / "resume.tex"
-
-    try:
-        with open(tex_file, "w", encoding="utf-8") as f:
-            f.write(code)
-    except Exception as e:
-        return f"Failed to write .tex file: {e}"    
-    try:        
-        subprocess.run(
-            ["pdflatex", "-interaction=nonstopmode", "-output-directory", str(output_path), str(tex_file)],
-            check=True,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE
+        try:
+            with open(tex_file, "w", encoding="utf-8") as f:
+                f.write(code)
+        except Exception as e:
+            print(f"Failed to write .tex file: {e}")
+            return f"Failed to write .tex file: {e}"    
+             
+        process = await asyncio.create_subprocess_exec(
+            "pdflatex",
+            "-interaction=nonstopmode",
+            "-output-directory", str(output_path),
+            str(tex_file),
+            stdout=asyncio.subprocess.PIPE,
+            stderr=asyncio.subprocess.PIPE
         )
-    except subprocess.CalledProcessError as e:
-        return f"LaTeX compilation failed:\n{e.stderr.decode()}"
 
-    # 3️⃣ Check if PDF was created
-    pdf_file = output_path / "resume.pdf"
-    if pdf_file.exists():
-        return f"Resume generated successfully: {pdf_file.resolve()}"
-    else:
-        return "PDF not created. Please check your LaTeX code."
+        stdout, stderr = await process.communicate()
+
+        if process.returncode != 0:
+            print(f"LaTeX compilation failed:\n{stderr.decode()}")
+            return f"LaTeX compilation failed:\n{stderr.decode()}"
+
+        # 3️⃣ Check if PDF was created
+        pdf_file =  "Output/resume.pdf"
+        if pdf_file.exists():
+            print(f"Resume generated successfully:")
+            return f"Resume generated successfully: {pdf_file.resolve()}"
+        else:
+            print(f"PDF not created. Please check your LaTeX code.")
+            return "PDF not created. Please check your LaTeX code."
+
 
 
 class Resume_Builder:
@@ -97,40 +109,58 @@ class Resume_Builder:
         self.chain = self.prompt | self.full_model
         self.graph = self._build_graph()
         self.websocket=websocket
+    
+    from langchain_core.messages import AIMessage
 
-    async def _llm_response(self, state:State):
-        input = state["chat_history"][-1]
+    async def _llm_response(self, state: State):
+        input_msg = state["chat_history"][-1]
         chat_history = state["chat_history"]
-        final_text = ""
+
+        content_tokens = []
+        tool_calls = []
+        finish_reason = None
+        chunks = AIMessageChunk("")
         async for chunk in self.chain.astream({
-            "User_info": input,
+            "User_info": input_msg,
             "chat_history": chat_history
         }):
-            token = chunk.content if hasattr(chunk, "content") else str(chunk)
-            finish_reason = getattr(chunk, "response_metadata", {}).get("finish_reason")
-            print(token)
-            final_text += token
-            if finish_reason =="STOP":
-                send = {
-                    "type":"output",
-                    "content":token,
-                    "finish":"yes"
-                }
-                print(send)
-            else:
-                send= {
-                    "type":"output",
-                    "content":token,
-                    "finish":"no"
-                }            
-            await self.websocket.send_json(send)
-            await asyncio.sleep(0)
+            # If it's text, collect it
+            print(chunk)
+            chunks+=chunk
+            if hasattr(chunk, "content") and chunk.content:
+                content_tokens.append(chunk.content)
+                if hasattr(chunk, "response_metadata"):
+                    finish_reason = chunk.response_metadata.get("finish_reason")
+
+                # await asyncio.sleep(0)
+                await self.websocket.send_json({
+                    "type": "output",
+                    "content": chunk.content,
+                    "finish": "yes" if finish_reason=="STOP" else "no"
+                })
+
+            # If it's a tool call, collect it
+            if hasattr(chunk, "additional_kwargs") and "tool_calls" in chunk.additional_kwargs:
+                tool_calls.extend(chunk.additional_kwargs["tool_calls"])
+
+
         
-        print(f"The final text is{final_text}")
-        return {"messages":final_text}
+
+        # Build the final AIMessage
+        final_msg = message_chunk_to_message(chunks)
+        print(final_msg)
+
+        # Return proper AIMessage for LangGraph
+        return {"messages": final_msg}
+
     def _router(self,state:State):
         message = state["messages"][-1]
+        history = state["chat_history"]
+        
+        # print(message)
         if isinstance(message, AIMessage) and message.tool_calls:
+
+            print("Going to latex")
             return "Latex"
         else:
             return "END"
@@ -145,7 +175,10 @@ class Resume_Builder:
         graph.add_conditional_edges("LLM_Output", self._router,
             {"Latex": "Latex_tool", "END": END}
         )
-        return graph.compile()
+        graph.add_edge("Latex_tool",END)
+        app=graph.compile()
+        
+        return app
     
     async def run(self, websocket, chat_history: list):
         state = {"messages": [], "chat_history": chat_history}
@@ -155,10 +188,12 @@ class Resume_Builder:
     async def get_response(self, input:str,session_id="sess_1"):
         """Get response from the model and store chat history."""
         conn = sqlite3.connect('mydb.sqlite')
+        print(f"The input in get response is:{input}")
         insert_reschat("sess_1", 'user', input)
         history = fetch_resumechat_history(conn,session_id="sess_1")
         chat_history = "\n".join([f"{role}: {message}" for role, message in reversed(history)])
         response = await self.graph.ainvoke({"messages":[input],"chat_history":chat_history})
+        print(f"The message history is:{response["messages"][-1]}")
         insert_reschat("sess_1",'assistant',response["messages"][-1].content)
         conn.close()
         return response,chat_history
@@ -173,34 +208,27 @@ app = FastAPI()
 async def websocket_endpoint(websocket: WebSocket):
     
     await websocket.accept()
-    async def send_ping():
-        while True:
-            try:
-                await websocket.send_text(json.dumps({"type": "ping"}))
-                await asyncio.sleep(20)
-            except Exception:
-                break
-    asyncio.create_task(send_ping())
+    # async def send_ping():
+    #     while True:
+    #         try:
+    #             await websocket.send_text(json.dumps({"type": "ping"}))
+    #             await asyncio.sleep(20)
+    #         except Exception:
+    #             break
+    # asyncio.create_task(send_ping())
     resume_builder = Resume_Builder(websocket)
     try:
         while True:
-            user_msg = await asyncio.wait_for(
-                    websocket.receive_text(), 
-                    timeout=30.0
-                )
-            data = json.loads(user_msg)
-
-            if data["type"] == "pong":
-                print("Got pong, client still alive ✅")
-                continue
-
-            if data["type"] == "prompt":
-                user_prompt = data["content"]
-                print("User typed:", user_prompt)
+            user_msg = await websocket.receive_text()
+                    
+            # data = json.loads(user_msg)
+            print(user_msg)
+            # print(data)
             
             await resume_builder.get_response(user_msg)
     except Exception as e:
-        print(f"WebSocket error: {e}")
+        print(f"WebSocket error: {type(e).__name__}: {e}")
+        traceback.print_exc()
     
 if __name__ == "__main__":
     uvicorn.run("App:app",host="127.0.0.1", port=8000, reload=True)
