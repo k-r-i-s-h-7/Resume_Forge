@@ -15,7 +15,6 @@ pydantic
 aiohttp
 sounddevice
 numpy
-pyaudio
 python-multipart
 openai-whisper
 librosa
