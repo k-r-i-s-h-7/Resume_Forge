@@ -23,7 +23,7 @@ while True:
     output = model(frame)
     results = Detections.from_ultralytics(output[0])
     
-    # Draw bounding boxes
+    # Draw boundi ng boxes
     if len(results) > 0:
         for i in range(len(results.xyxy)):
             x1, y1, x2, y2 = results.xyxy[i].astype(int)

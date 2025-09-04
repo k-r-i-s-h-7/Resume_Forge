@@ -240,9 +240,27 @@ def fetch_resumechat_history(conn,session_id,limit=10):
     cur = conn.cursor()
     cur.execute(sql, (session_id, limit))
     return cur.fetchall()
-conn = sqlite3.connect("chatbot.db")
 
-create_table(conn)
+def delete_session(sess_id:str):
+    conn = create_connection("mydb.sqlite")
+    cursor=conn.cursor()
+    cursor.execute("""PRAGMA foreign_keys = ON""")
+    cursor.execute("""DELETE FROM Sessions WHERE session_id=?""",(sess_id,))
+    conn.commit()
+
+def fetch_sessions(sess_id):
+    conn = create_connection("mydb.sqlite")
+    cursor=conn.cursor()
+    
+    cursor.execute("""SELECT * FROM Sessions WHERE session_id=?""",(sess_id,))
+    result =cursor.fetchall()
+    cursor.execute("""SELECT * FROM Resume_chat_history WHERE session_id="sess_1" """)
+    res2= cursor.fetchall()
+    
+    return result,res2
+
+# conn = sqlite3.connect("chatbot.db")
+# create_table(conn)
 # Store messages
 # insert_message(conn, "user123", "user", "Hi, I need help with my resume.")
 # insert_message(conn, "user123", "assistant", "Sure, tell me your skills.")
@@ -252,4 +270,4 @@ create_table(conn)
 # for row in history:
 #     print(row)
 
-conn.close()
+# conn.close()
