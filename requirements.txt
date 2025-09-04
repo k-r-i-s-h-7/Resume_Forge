@@ -10,17 +10,11 @@ aiosqlite
 uvicorn
 docling
 langchain_anthropic
-aiortc 
 pydantic 
 aiohttp
 sounddevice
 numpy
 python-multipart
-openai-whisper
-librosa
 murf
 openai
-ultralytics 
-supervision
-opencv-python
 redis
