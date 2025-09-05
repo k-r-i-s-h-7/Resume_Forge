@@ -1,5 +1,7 @@
 # .railwayignore
-frontend/
+frontend-app/
+Interviewer/
+
 node_modules/
 .git/
 __pycache__/
