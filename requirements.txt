@@ -8,7 +8,7 @@ langgraph
 # ipykernel
 # aiosqlite
 uvicorn
-docling
+# docling
 langchain_anthropic
 pydantic 
 # aiohttp
