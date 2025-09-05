@@ -1,9 +1,14 @@
-from docling.document_converter import DocumentConverter
 import asyncio
 
 class PDFConverter:
-    def __init__(self, converter: DocumentConverter):
-        self.converter = converter
+    def __init__(self):
+        try:
+            from docling.document_converter import DocumentConverter
+            self.converter = DocumentConverter()
+        except ImportError:
+            raise RuntimeError(
+                "Docling is not installed. Install it with `pip install docling` to use PDFConverter."
+            )
 
     async def convert_to_markdown(self, file_path: str) -> str:
         """
