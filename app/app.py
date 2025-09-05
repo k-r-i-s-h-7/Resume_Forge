@@ -15,7 +15,7 @@ import openai
 import traceback
 
 from murf import Murf
-from Classes import ResumeProcessor, PDFConverter, Resume_Builder, ResumeChecker
+from app.classes import ResumeProcessor, PDFConverter, Resume_Builder, ResumeChecker
 from docling.document_converter import DocumentConverter
 
 # Load environment variables
