@@ -11,5 +11,9 @@ export default defineConfig({
     alias: {
       "@": path.resolve(__dirname, "./src"),
     },
+    
   },
+  build: {
+    outDir: 'dist', // Make sure this matches Vercel's expectations
+  }
 })
