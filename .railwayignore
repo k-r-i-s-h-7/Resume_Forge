@@ -1,8 +1,9 @@
 # .railwayignore
 frontend-app/
 Interviewer/
-
+*.sqlite
 node_modules/
 .git/
 __pycache__/
 .vscode/
+Output/

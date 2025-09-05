@@ -1,7 +1,7 @@
-google-genai
+
 langchain
 langchain-google-genai
-
+python-dotenv
 fastapi
 langgraph
 python-dotenv

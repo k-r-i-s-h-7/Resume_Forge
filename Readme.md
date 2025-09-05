@@ -1,14 +1,38 @@
-Ahh 🚀 nice — you’re basically building not just a **resume grader**, but a **career acceleration platform**. If you already have:
+# 🚀 Project To-Do List
 
-* ✅ Resume grading (ATS score + structured rubric grading)
-* ✅ CV website generator
+### ✅ Completed Tasks
+- [x] **Add Database to the page**
 
-…then the next step is to add features that **directly increase a user’s chance of landing interviews**.
+- [x] **Resume Checker**  
+  - Converted to **Class & Async format**  
+  - Integrated with **Database**
 
-Here’s a breakdown of what you could implement:
+- [x] **Frontend connection for all features**
 
----
+### 🔄 Current Tasks
 
+- [ ] **Create Resume chat webpage**  
+  - Implement basic chat functionality
+  - Implement close frames
+  - Implement ping-pong for real-time interaction
+
+- [ ] **Use Celery for Asynchronous tasks**  
+  - Set up celery client  
+  - Add workers  
+  - Convert functions into celery tasks
+
+### 🔜 Upcoming Tasks
+- [ ] **Combine Backends**
+  - Break `main.py` into different components
+  - Integrate classes with async
+  - Merge both backend files
+
+- [ ] **Display generated resume**  
+  - Decide between **frontend components** or **PDF viewer**
+  - Test rendering dynamically generated resumes
+
+- [ ] **Interviewer Improvements**
+  - Ask interview questions
 # 🔹 Core Add-ons to Resume Grading & CV Website
 
 1. **Job Description Matcher**
@@ -86,21 +110,3 @@ Here’s a breakdown of what you could implement:
 
 ---
 
-# 🔹 The “Ultimate Goal”
-
-You don’t want to just **grade resumes** — you want to become the **AI Career Coach** that:
-
-* Fixes the resume
-* Builds the portfolio site
-* Finds relevant jobs
-* Prepares for interviews
-* Suggests skill upgrades
-* Tracks progress until they land a job
-
----
-
-👉 If you add even **3–4 of these features**, your platform moves beyond a “resume grader” into a **job success assistant** — which has way more stickiness & real-world value.
-
----
-
-Do you want me to design a **full feature roadmap (MVP → advanced features)** so you can build this step by step without overwhelming development?

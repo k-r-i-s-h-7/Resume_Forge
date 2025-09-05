@@ -3,14 +3,12 @@ from fastapi.responses import Response
 import io
 import wave
 from langchain_core.prompts import ChatPromptTemplate
-import whisper
 from dotenv import load_dotenv
 import os
 from langchain_google_genai import ChatGoogleGenerativeAI
 import io
 import numpy as np
 import redis
-import librosa
 from fastapi.middleware.cors import CORSMiddleware
 app = FastAPI()
 from murf import Murf
@@ -19,6 +17,16 @@ import requests
 import openai
 from docling.document_converter import DocumentConverter
 from pydantic import BaseModel
+
+import uvicorn
+import traceback
+
+load_dotenv()
+os.environ["GOOGLE_API_KEY"] = os.getenv("GOOGLE_API_KEY")
+
+app = FastAPI()
+
+from Classes import Resume_Builder,ResumeProcessor,ResumeChecker
 # Allow specific origins
 origins = [
     "http://localhost:5173",   # React frontend
@@ -179,6 +187,26 @@ async def del_session(req:SessionDeleteRequest):
     delete_session(session_id=req.session_id)
     return {"message":"Deleted Successfully"}
 
+
+@app.websocket("/ws")
+async def websocket_endpoint(websocket: WebSocket):
+    
+    await websocket.accept()
+    
+    resume_builder = Resume_Builder(websocket)
+    try:
+        while True:
+            user_msg = await websocket.receive_text()
+                    
+            
+            print(user_msg)
+            
+            
+            await resume_builder.get_response(user_msg)
+    except Exception as e:
+        print(f"WebSocket error: {type(e).__name__}: {e}")
+        traceback.print_exc()
+        
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run("main:app", host="127.0.0.1", port=8000, reload=True)
