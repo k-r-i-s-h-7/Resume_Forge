@@ -123,7 +123,7 @@ class Resume_Builder:
         history = fetch_resumechat_history(conn,session_id="sess_1")
         chat_history = "\n".join([f"{role}: {message}" for role, message in reversed(history)])
         response = await self.graph.ainvoke({"messages":[input],"chat_history":chat_history})
-        print(f"The message history is:{response["messages"][-1]}")
+        # print(f"The message history is:{response["messages"][-1]}")
         insert_reschat("sess_1",'assistant',response["messages"][-1].content)
         conn.close()
         return response,chat_history
