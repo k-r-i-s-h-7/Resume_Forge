@@ -4,15 +4,15 @@ langchain-google-genai
 python-dotenv
 fastapi
 langgraph
-python-dotenv
-ipykernel
-aiosqlite
+# python-dotenv
+# ipykernel
+# aiosqlite
 uvicorn
-docling
+# docling
 langchain_anthropic
 pydantic 
-aiohttp
-sounddevice
+# aiohttp
+# sounddevice
 numpy
 python-multipart
 murf
