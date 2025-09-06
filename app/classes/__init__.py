@@ -1,4 +1,4 @@
 from .ResumeProcessor import ResumeProcessor
 from .PDFConverter import PDFConverter
-from .ResumeBuilder import Resume_Builder
+from .Resume_Builder import Resume_Builder
 from .ResumeChecker import ResumeChecker

@@ -1,38 +1,56 @@
-# 🚀 Project To-Do List
 
-### ✅ Completed Tasks
-- [x] **Add Database to the page**
 
-- [x] **Resume Checker**  
+# ✅ Completed Tasks
+
+-  **Add Database to the page**
+
+- **Resume Checker**  
   - Converted to **Class & Async format**  
   - Integrated with **Database**
 
-- [x] **Frontend connection for all features**
+-  **Frontend connection for all features**
 
-### 🔄 Current Tasks
+---
 
-- [ ] **Create Resume chat webpage**  
+# 🔄 Current Tasks
+
+- **`Deploy app`**
+  - Try Docker containerisation
+  - Implement LlamaPArse instead of docling
+  - 
+    
+    > `Issues: Docling too big for deployment, pdflatex engine`
+    
+  
+- **Create Resume chat webpage**  
   - Implement basic chat functionality
   - Implement close frames
   - Implement ping-pong for real-time interaction
+  > ### ping frame sending system, pong frame recieve system
 
-- [ ] **Use Celery for Asynchronous tasks**  
+- **Use Celery for Asynchronous tasks**  
   - Set up celery client  
   - Add workers  
   - Convert functions into celery tasks
 
-### 🔜 Upcoming Tasks
-- [ ] **Combine Backends**
+---
+
+# 🔜 Upcoming Tasks
+- **Combine Backends**
   - Break `main.py` into different components
   - Integrate classes with async
   - Merge both backend files
 
-- [ ] **Display generated resume**  
+- **Display generated resume**  
   - Decide between **frontend components** or **PDF viewer**
   - Test rendering dynamically generated resumes
 
-- [ ] **Interviewer Improvements**
+- **Interviewer Improvements**
   - Ask interview questions
+  - Try Deepgram (free)
+  
+---
+
 # 🔹 Core Add-ons to Resume Grading & CV Website
 
 1. **Job Description Matcher**
@@ -109,4 +127,3 @@
 * Gamify the process → motivate users to keep improving.
 
 ---
-

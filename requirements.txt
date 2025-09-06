@@ -8,6 +8,7 @@ langgraph
 # ipykernel
 # aiosqlite
 uvicorn
+llama-cloud-services
 # docling
 langchain_anthropic
 pydantic 

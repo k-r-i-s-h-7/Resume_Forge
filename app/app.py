@@ -16,7 +16,7 @@ import traceback
 
 from murf import Murf
 from app.classes import ResumeProcessor, PDFConverter, Resume_Builder, ResumeChecker
-from docling.document_converter import DocumentConverter
+# from docling.document_converter import DocumentConverter
 
 # Load environment variables
 load_dotenv()
@@ -62,9 +62,9 @@ prompt = ChatPromptTemplate.from_messages([
 ])
 
 # ---------- Resume Processor ----------
-converter = DocumentConverter()
-pdf_converter = PDFConverter(converter)
-resume_processor = ResumeProcessor(pdf_converter)
+# converter = DocumentConverter()
+# pdf_converter = PDFConverter(converter)
+resume_processor = ResumeProcessor()
 resume = resume_processor.process_resume("Resume.pdf")
 
 chain = prompt | model

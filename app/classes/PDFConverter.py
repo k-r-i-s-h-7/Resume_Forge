@@ -1,8 +1,10 @@
 import asyncio
+from llama_cloud_services import LlamaParse
+
 
 class PDFConverter:
     def __init__(self):
-        self.converter = None
+        self.parser = None
 
     async def convert_to_markdown(self, file_path: str) -> str:
         if self.converter is None:
