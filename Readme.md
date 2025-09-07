@@ -10,17 +10,11 @@
 
 -  **Frontend connection for all features**
 
+- **Deployed Website, Working**
 ---
 
 # 🔄 Current Tasks
 
-- **`Deploy app`**
-  - Try Docker containerisation
-  - Implement LlamaPArse instead of docling
-  - 
-    
-    > `Issues: Docling too big for deployment, pdflatex engine`
-    
   
 - **Create Resume chat webpage**  
   - Implement basic chat functionality
@@ -28,10 +22,15 @@
   - Implement ping-pong for real-time interaction
   > ### ping frame sending system, pong frame recieve system
 
-- **Use Celery for Asynchronous tasks**  
-  - Set up celery client  
-  - Add workers  
-  - Convert functions into celery tasks
+- **Create Authentication**
+  - Use OAuth and a database to configure this
+  - Set up user profiles
+
+- **Create session management data**
+
+- **Resume PDF input for Interviewer**
+  - Research what is best for this
+
 
 ---
 
@@ -48,6 +47,11 @@
 - **Interviewer Improvements**
   - Ask interview questions
   - Try Deepgram (free)
+
+- **Use Celery for Asynchronous tasks**  
+  - Set up celery client  
+  - Add workers  
+  - Convert functions into celery tasks
   
 ---
 
