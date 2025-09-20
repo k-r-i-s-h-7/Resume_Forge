@@ -1,58 +1,85 @@
 
-
-# ✅ Completed Tasks
-
--  **Add Database to the page**
-
-- **Resume Checker**  
-  - Converted to **Class & Async format**  
-  - Integrated with **Database**
-
--  **Frontend connection for all features**
-
-- **Deployed Website, Working**
 ---
 
-# 🔄 Current Tasks
+# 🔄 Current Tasks  
 
+### 🎯 Features  
+
+- Export databse to supabase
+
+- Posture recognition
+
+- Interviewer:
+   - More human like interaction
+
+### 🏗️ Architecture  
+
+
+### 💬 Frontend:- 
+
+- **Click instead of hold for recording**
+
+- **More  realistic interviewer**
+
+---
+# ✅ Completed  
+
+### 🎯 Features  
+- ✅ Database added to the page  
+- ✅ Resume Checker (Class + Async + DB integrated)  
+- ✅ Frontend connection for all features  
+- ✅ Website deployed & working  
+
+### 🏗️ Architecture  
+- ✅ Async conversion of Resume Checker  
+- ✅ Database integration for Resume Checker  
+- ✅ Deployment setup  
+
+
+### 🔑 Authentication
+- ✅Configure OAuth + Database  
+- ✅Set up user profiles  
   
-- **Create Resume chat webpage**  
-  - Implement basic chat functionality
-  - Implement close frames
-  - Implement ping-pong for real-time interaction
-  > ### ping frame sending system, pong frame recieve system
+### 💬 Resume Chat Webpage 
+- ✅Implement basic chat functionality  
+- ✅Handle close frames (graceful disconnects)  
+- ✅Add ping-pong for real-time interaction  
 
-- **Create Authentication**
-  - Use OAuth and a database to configure this
-  - Set up user profiles
+### ⚙️ Combine Backends
+- ✅Break `main.py` into modular components  
+- ✅Integrate classes with async  
+- ✅Merge backend files  
 
-- **Create session management data**
+### 💬 Session Management and Database consistency
+  - ✅ Session management (persist sessions across auth + chat)  
 
-- **Resume PDF input for Interviewer**
-  - Research what is best for this
+### 📄 Resume PDF Input (Interviewer)  
+  - ✅ Research best approach for PDF parsing/input  
+
+### 🧑‍💼 **Interviewer Improvements**  
+  - ✅Add interview questions  
+  - ✅Process data in a DB 
+  - ✅Store in redis, Process for ratings
 
 
 ---
 
-# 🔜 Upcoming Tasks
-- **Combine Backends**
-  - Break `main.py` into different components
-  - Integrate classes with async
-  - Merge both backend files
+# 🔜 Upcoming Tasks  
 
-- **Display generated resume**  
-  - Decide between **frontend components** or **PDF viewer**
-  - Test rendering dynamically generated resumes
+### 🎯 Features  
 
-- **Interviewer Improvements**
-  - Ask interview questions
-  - Try Deepgram (free)
 
-- **Use Celery for Asynchronous tasks**  
-  - Set up celery client  
-  - Add workers  
-  - Convert functions into celery tasks
-  
+
+### 🏗️ Architecture  
+
+- 🕒 **Asynchronous Processing with Celery**  
+  - Set up Celery client & workers  
+  - Convert heavy functions into Celery tasks  
+
+
+- 📑 **Display Generated Resume**  
+  - Decide between frontend components vs. PDF viewer  
+  - Test dynamic rendering  
 ---
 
 # 🔹 Core Add-ons to Resume Grading & CV Website

@@ -1,21 +1,27 @@
-
-langchain
-langchain-google-genai
-python-dotenv
-fastapi
-langgraph
 # python-dotenv
 # ipykernel
 # aiosqlite
-uvicorn
-llama-cloud-services
-# docling
-langchain_anthropic
-pydantic 
 # aiohttp
 # sounddevice
+# docling
+# cartesia
+# deepgram-sdk
+langchain
+langchain-google-genai
+langchain-cerebras
+boto3
+google-cloud-speech
+cerebras
+openai
+python-dotenv
+fastapi
+langgraph
+supabase
+uvicorn
+llama-cloud-services
+langchain_anthropic
+pydantic 
 numpy
 python-multipart
 murf
-openai
 redis

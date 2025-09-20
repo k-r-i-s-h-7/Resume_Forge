@@ -12,8 +12,9 @@ from typing import Annotated,TypedDict
 
 class Resume_Builder:
     class State(TypedDict):
+        input:str
         messages: Annotated[list, add_messages] 
-        chat_history:str
+        chat_history:list
         
 
 
@@ -36,7 +37,7 @@ class Resume_Builder:
             Chat History: {chat_history}
             
             """),
-            ("user", "{User_info}")
+            ("user", "input:{User_info}")
         ])
         self.model = ChatGoogleGenerativeAI(model="gemini-2.5-flash", temperature=0.3)
         self.full_model = self.model.bind_tools([generate_latex_resume])
@@ -47,9 +48,9 @@ class Resume_Builder:
     from langchain_core.messages import AIMessage
 
     async def _llm_response(self, state: State):
-        input_msg = state["chat_history"][-1]
+        input_msg = state["input"]
         chat_history = state["chat_history"]
-
+        print(f"Input in _llm_response is:{input_msg}")
         content_tokens = []
         tool_calls = []
         finish_reason = None
@@ -68,7 +69,6 @@ class Resume_Builder:
 
                 # await asyncio.sleep(0)
                 await self.websocket.send_json({
-                    "type": "output",
                     "content": chunk.content,
                     "finish": "yes" if finish_reason=="STOP" else "no"
                 })
@@ -117,13 +117,15 @@ class Resume_Builder:
     
     async def get_response(self, input:str,session_id="sess_1"):
         """Get response from the model and store chat history."""
-        conn = sqlite3.connect('mydb.sqlite')
+        # conn = sqlite3.connect('app.mydb.sqlite')
+        print()
         print(f"The input in get response is:{input}")
+        
+        chat_history = fetch_resumechat_history(session_id="sess_1")
+        print(chat_history)
+        response = await self.graph.ainvoke({"input":input,"messages":[],"chat_history":chat_history})
         insert_reschat("sess_1", 'user', input)
-        history = fetch_resumechat_history(conn,session_id="sess_1")
-        chat_history = "\n".join([f"{role}: {message}" for role, message in reversed(history)])
-        response = await self.graph.ainvoke({"messages":[input],"chat_history":chat_history})
         # print(f"The message history is:{response["messages"][-1]}")
         insert_reschat("sess_1",'assistant',response["messages"][-1].content)
-        conn.close()
+        # conn.close() 
         return response,chat_history

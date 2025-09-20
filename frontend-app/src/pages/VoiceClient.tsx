@@ -6,7 +6,8 @@ interface VoiceClientProps {
 }
 
 const VoiceClient: React.FC<VoiceClientProps> = ({ 
-  serverUrl = "https://web-production-299fc.up.railway.app" 
+  // serverUrl = "https://web-production-299fc.up.railway.app" 
+  serverUrl = "http://localhost:8000"
 }) => {
   const [isRecording, setIsRecording] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -209,7 +210,7 @@ const VoiceClient: React.FC<VoiceClientProps> = ({
       setStatus("Ready - Press and hold SPACE to talk");
     }
   };
-
+  // const Upload_resume
  return (
     <div className="relative min-h-screen bg-cover bg-center bg-no-repeat" style={{backgroundImage: 'url("/Interviewer_image.png")'}}>
       {/* UI Controls - Bottom Right */}
