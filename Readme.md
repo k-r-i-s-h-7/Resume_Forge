@@ -1,27 +1,58 @@
 
 ---
 
-# 🔄 Current Tasks  
-
-### 🎯 Features  
-
-- Export databse to supabase
-
-- Posture recognition
-
-- Interviewer:
-   - More human like interaction
-
-### 🏗️ Architecture  
+# 🔄 Current Tasks :- 
+### 🎯 Features :- 
 
 
-### 💬 Frontend:- 
 
-- **Click instead of hold for recording**
+- Rate Limiting 
 
-- **More  realistic interviewer**
+- Session expiry setup
+
+- Specialise redis keys for interviews, etc
+
+- Database async calls with thread pooling
+
+- Make Everything Async 
+
+- Posture recognition 
+
+- Interviewer: 
+   - More human like interaction 
+   - Use video taken from a middle-aged man (Parmar sir if possible) 
+   - Likely one of your contacts 
+
+
+
+- Resume builder optimised / Not possible now 
+
+- Resume Optimiser 
+   - Recommends Courses to do 
+   - Searches for internships :- LinkedIn, Reddit etc ( Upcoming ) 
+   - Searches for job listings also 
+
+- ATS tracker 
+
+- Payment system 
+
+- Canvas tool 
+
+- Dynamic API
+
+
+### 🏗️ Architecture :- 
+
+- Canvas for user 
+
+### 💬 Frontend :- 
+
+- **Click instead of hold for recording** 
+- **More  realistic interviewer** 
+- **Improve UI design** 
 
 ---
+
 # ✅ Completed  
 
 ### 🎯 Features  
@@ -90,10 +121,12 @@
    * Show “Missing Keywords” and suggest tailored edits.
    * Example output: *“This job requires ‘Kubernetes’ and ‘CI/CD’, but your resume doesn’t mention them.”*
 
+
 2. **AI Cover Letter Generator**
 
    * Based on resume + job description → generate a personalized, ATS-friendly cover letter.
    * Can also give **3 variations**: formal, concise, and creative.
+
 
 3. **LinkedIn Profile Optimizer**
 
@@ -158,3 +191,72 @@
 * Gamify the process → motivate users to keep improving.
 
 ---
+Ah, a mock interview AI platform—awesome! Let’s think beyond the basic Q&A and scoring. Here’s a structured breakdown of features you could add to make it more engaging, valuable, and sticky:
+
+---
+
+### **1. Interview Preparation & Personalization**
+
+* **Customizable Interview Profiles:** Users can select roles, companies, and experience levels, so questions are tailored.
+* **Skill Tagging:** Users can tag skills they want to focus on (e.g., Python, system design, leadership).
+* **Dynamic Difficulty Adjustment:** The AI adapts question difficulty based on the user’s performance.
+* **Role-based Templates:** Pre-built mock interviews for specific roles (Software Engineer, Data Analyst, PM).
+
+---
+
+### **2. Feedback & Analytics**
+
+* **AI Feedback on Answers:** Beyond “correct/incorrect,” give feedback on clarity, technical accuracy, confidence, and structure.
+* **Grading Rubric:** Score answers on multiple axes (technical correctness, communication, depth, problem-solving).
+* **Progress Dashboard:** Track improvement over time with charts (accuracy, response length, confidence).
+* **Highlight Weak Areas:** Identify topics the user struggles with most.
+
+---
+
+### **3. Realistic Simulation**
+
+* **Video Mock Interviews:** Users answer on webcam; AI analyzes body language, facial expressions, tone.
+* **Speech-to-Text Analysis:** Convert spoken answers to text for evaluation and transcript generation.
+* **Behavioral Interview Questions:** Include STAR method-based behavioral questions and feedback.
+* **Time-Limited Questions:** Simulate real interview pressure.
+
+---
+
+### **4. Practice & Learning Tools**
+
+* **Flashcards & Micro-lessons:** Provide mini-tutorials for areas users struggle with.
+* **Code Editor Integration:** For coding interviews, allow live code execution and feedback.
+* **Question Bank:** Allow users to explore questions by category or difficulty.
+* **Peer Challenges:** Let users practice with friends or mentor/mentee pairings.
+
+---
+
+### **5. Gamification & Engagement**
+
+* **Badges & Achievements:** Reward milestones like “Completed 10 interviews” or “Improved communication score.”
+* **Leaderboard:** Compare progress with other users (optional for competitive edge).
+* **Daily Challenges:** Quick practice sessions for consistency.
+
+---
+
+### **6. AI & Automation Enhancements**
+
+* **Interview Replay:** Users can see their past interview session with AI suggestions for each answer.
+* **Smart Hints:** Offer AI-generated hints if a user is stuck mid-answer.
+* **Resume-Linked Questions:** Pull context from uploaded resumes and generate personalized questions.
+* **Company-Specific Mock Interviews:** Use AI to simulate real company interview patterns.
+
+---
+
+### **7. Additional Value-Adds**
+
+* **Job Application Tracker:** Users can track applications and practice specific questions for each.
+* **Networking & Mentorship:** Connect users with mock interview mentors.
+* **Exportable Reports:** PDF report of performance with AI feedback to share with mentors or recruiters.
+* **Integrations:** Calendar integration for scheduling practice sessions, or Slack/Discord bots for reminders.
+
+---
+
+If you want, I can **make a “next-gen AI mock interview app features roadmap”**, showing which features to implement first for maximum user impact, including technical suggestions for how to implement each with AI.
+
+Do you want me to do that?

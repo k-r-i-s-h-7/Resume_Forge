@@ -122,3 +122,70 @@ async def transcribe_with_assemblyai(audio_data):
 
 """
 # OPTION 4: Azure Speech Services
+"""
+        deepgram = DeepgramClient(api_key=DEEPGRAM_API_KEY)
+
+        
+        payload: FileSource = {
+            "buffer": audio_data,
+        }
+
+        #STEP 2: Configure Deepgram options for audio analysis
+        options = PrerecordedOptions(
+            model="nova-3",
+            smart_format=True,
+        )
+
+        # STEP 3: Call the transcribe_file method with the text payload and options
+        response = deepgram.listen.rest.v("1").transcribe_file(payload, options)
+
+        # STEP 4: Print the response
+        print(response.to_json(indent=4))
+        text = response["results"]["channels"][0]["alternatives"][0]["transcript"]
+    """
+        
+'''
+        # Google Cloud STT
+        '''
+        
+        # config = speech.RecognitionConfig(
+        #     # encoding=speech.RecognitionConfig.AudioEncoding.LINEAR16,  # or WEBM_OPUS if using new API
+        #     # sample_rate_hertz=16000,
+        #     language_code="en-US"
+        # )
+        # audio = speech.RecognitionAudio(content=audio_data)
+        # transcribed_text = client.recognize(config=config,audio=audio)
+        # text = transcribed_text.results[0].alternatives[0].transcript
+"""
+        # OpenAI
+        # transcribed_text = await transcribe_with_deepgram(audio_data) # Deepgram
+        
+        transcription = openai_client.audio.transcriptions.transcribe(  # OpenAI
+            model="gpt-4o-transcribe",
+            file=audio_file
+
+        )
+        transcribed_text = transcription.text"""
+        
+'''
+        # Assembly AI
+        transcriber = aai.Transcriber()
+        transcribed_text = transcriber.transcribe(audio_file)  
+        '''
+
+""" Murf
+        tts_res = murf_client.text_to_speech.stream(
+            text=response_text,
+            voice_id="en-IN-aarav",
+            format="MP3"
+        )
+        
+        count=0
+        async for chunk in tts_res:
+              # take the actual bytes
+            audio_buffer.write(chunk)
+            if count==0:
+                t_ = time.perf_counter()
+                print(f"[TIME]: First chunk Arrived in {t_-t5}")
+                count+=1
+        """

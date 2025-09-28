@@ -1,149 +1,199 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { Mic, Camera, Home, MessageCircle, } from 'lucide-react';
-
+import { Mic, FileText, CheckCircle, MessageCircle, Camera, Clock } from 'lucide-react';
 
 const Dashboard = () => {
+  const mainFeatures = [
+    {
+      id: 'ai-interviewer',
+      title: 'AI Mock Interviewer',
+      description: 'Practice interviews with AI-powered feedback. Real-time voice interaction to help you prepare for your next job interview.',
+      icon: Mic,
+      route: '/voice-chat',
+      status: 'Available',
+      bgColor: 'bg-blue-500',
+      available: true
+    },
+    {
+      id: 'resume-generator', 
+      title: 'Resume Generator',
+      description: 'Create professional resumes with AI assistance. Generate tailored content based on your experience and target role.',
+      icon: FileText,
+      route: '/resume-generator',
+      status: 'Coming Soon',
+      bgColor: 'bg-green-500',
+      available: false
+    },
+    {
+      id: 'resume-grader',
+      title: 'Resume Grader',
+      description: 'Get detailed feedback on your resume. AI analysis provides scores and suggestions for improvement.',
+      icon: CheckCircle,
+      route: '/resume-grader', 
+      status: 'Coming Soon',
+      bgColor: 'bg-purple-500',
+      available: false
+    }
+  ];
+
+  const additionalFeatures = [
+    {
+      id: 'websocket-chat',
+      title: 'Text Chat',
+      description: 'Real-time messaging for quick questions and support.',
+      icon: MessageCircle,
+      route: '/websocket-chat',
+      available: true
+    },
+    {
+      id: 'face-detection',
+      title: 'Face Detection',
+      description: 'Camera monitoring for interview practice sessions.',
+      icon: Camera,
+      route: '/face-detection',
+      available: true
+    }
+  ];
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
-      {/* Navigation */}
-      
-
-      {/* Dashboard Content */}
-      <div className="flex flex-col items-center justify-center min-h-[calc(100vh-4rem)] p-6">
-        <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-5xl font-bold text-gray-800 mb-6">
-            AI Application Suite
-          </h1>
-          <p className="text-xl text-gray-600 mb-12">
-            Choose from our powerful AI-driven applications
-          </p>
-          
-          <div className="grid md:grid-cols-3 gap-8">
-            {/* Voice Chat Card */}
-            <Link to="/voice-chat" className="group">
-              <div className="bg-white rounded-2xl shadow-xl p-8 hover:shadow-2xl transition-all duration-300 group-hover:scale-105">
-                <div className="flex justify-center mb-6">
-                  <div className="p-4 bg-blue-100 rounded-full group-hover:bg-blue-200 transition-colors">
-                    <Mic className="w-12 h-12 text-blue-600" />
-                  </div>
-                </div>
-                <h2 className="text-2xl font-bold text-gray-800 mb-4">Voice Chat Client</h2>
-                <p className="text-gray-600 mb-6">
-                  Real-time voice communication with push-to-talk functionality. 
-                  Hold spacebar to record and send audio messages.
-                </p>
-                <div className="flex justify-center">
-                  <span className="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg group-hover:bg-blue-700 transition-colors">
-                    Get Started
-                    <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                    </svg>
-                  </span>
-                </div>
-              </div>
-            </Link>
-
-            {/* WebSocket Chat Card */}
-            <Link to="/websocket-chat" className="group">
-              <div className="bg-white rounded-2xl shadow-xl p-8 hover:shadow-2xl transition-all duration-300 group-hover:scale-105">
-                <div className="flex justify-center mb-6">
-                  <div className="p-4 bg-purple-100 rounded-full group-hover:bg-purple-200 transition-colors">
-                    <MessageCircle className="w-12 h-12 text-purple-600" />
-                  </div>
-                </div>
-                <h2 className="text-2xl font-bold text-gray-800 mb-4">WebSocket Chat</h2>
-                <p className="text-gray-600 mb-6">
-                  Real-time text-based chat with AI assistant. 
-                  Connect and communicate via WebSocket for instant responses.
-                </p>
-                <div className="flex justify-center">
-                  <span className="inline-flex items-center px-4 py-2 bg-purple-600 text-white rounded-lg group-hover:bg-purple-700 transition-colors">
-                    Get Started
-                    <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                    </svg>
-                  </span>
-                </div>
-              </div>
-            </Link>
-
-            {/* Face Detection Card */}
-            <Link to="/face-detection" className="group">
-              <div className="bg-white rounded-2xl shadow-xl p-8 hover:shadow-2xl transition-all duration-300 group-hover:scale-105">
-                <div className="flex justify-center mb-6">
-                  <div className="p-4 bg-green-100 rounded-full group-hover:bg-green-200 transition-colors">
-                    <Camera className="w-12 h-12 text-green-600" />
-                  </div>
-                </div>
-                <h2 className="text-2xl font-bold text-gray-800 mb-4">Face Detection System</h2>
-                <p className="text-gray-600 mb-6">
-                  Real-time face detection with warning system. 
-                  Monitors presence and alerts when face is not detected.
-                </p>
-                <div className="flex justify-center">
-                  <span className="inline-flex items-center px-4 py-2 bg-green-600 text-white rounded-lg group-hover:bg-green-700 transition-colors">
-                    Get Started
-                    <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                    </svg>
-                  </span>
-                </div>
-              </div>
-            </Link>
+    <div className="min-h-screen bg-blue-500">
+      <div className="min-h-screen bg-black/10 backdrop-blur-sm">
+        <div className="max-w-7xl mx-auto px-6 py-16">
+          {/* Header */}
+          <div className="text-center mb-16">
+            <div className="inline-flex items-center bg-white/20 backdrop-blur-md border border-white/30 rounded-full px-6 py-3 mb-8">
+              <div className="w-2 h-2 bg-green-400 rounded-full mr-3 animate-pulse"></div>
+              <span className="text-white font-medium">Career Prep Platform</span>
+            </div>
+            <h1 className="text-6xl font-bold text-white mb-6 tracking-tight">
+              AI Career Assistant
+            </h1>
+            <p className="text-xl text-white/90 max-w-3xl mx-auto leading-relaxed">
+              Prepare for your dream job with AI-powered mock interviews, resume generation, and professional feedback
+            </p>
           </div>
 
-          {/* Features Section */}
-          <div className="mt-16">
-            <h3 className="text-2xl font-semibold text-gray-800 mb-8">Key Features</h3>
-            <div className="grid md:grid-cols-4 gap-6">
-              <div className="bg-white rounded-lg shadow-md p-6">
-                <div className="text-blue-600 mb-3">
-                  <svg className="w-8 h-8 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                  </svg>
+          {/* Main Features */}
+          <div className="grid lg:grid-cols-3 gap-8 mb-16">
+            {mainFeatures.map((feature, index) => {
+              const IconComponent = feature.icon;
+              return (
+                <div 
+                  key={feature.id}
+                  className={`group relative bg-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 ${
+                    feature.available ? 'cursor-pointer hover:-translate-y-2' : 'opacity-75'
+                  }`}
+                  onClick={() => feature.available && console.log(`Navigate to: ${feature.route}`)}
+                  style={{ animationDelay: `${index * 150}ms` }}
+                >
+                  <div className="flex items-start justify-between mb-6">
+                    <div className={`${feature.bgColor} w-14 h-14 rounded-xl flex items-center justify-center shadow-lg`}>
+                      <IconComponent className="w-7 h-7 text-white" />
+                    </div>
+                    <div className={`px-3 py-1 rounded-full text-xs font-semibold ${
+                      feature.available 
+                        ? 'bg-green-100 text-green-700' 
+                        : 'bg-orange-100 text-orange-700'
+                    }`}>
+                      {feature.status}
+                    </div>
+                  </div>
+                  
+                  <h2 className="text-2xl font-bold text-gray-900 mb-3">{feature.title}</h2>
+                  <p className="text-gray-600 mb-8 leading-relaxed text-sm">
+                    {feature.description}
+                  </p>
+                  
+                  <div className="flex items-center justify-between">
+                    {feature.available ? (
+                      <button className="bg-gray-900 text-white px-6 py-3 rounded-lg font-semibold hover:bg-gray-800 transition-colors flex items-center group-hover:translate-x-1 transition-transform">
+                        Start Now
+                        <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                        </svg>
+                      </button>
+                    ) : (
+                      <div className="flex items-center text-gray-500">
+                        <Clock className="w-4 h-4 mr-2" />
+                        <span className="text-sm font-medium">In Development</span>
+                      </div>
+                    )}
+                  </div>
                 </div>
-                <h4 className="font-semibold text-gray-800 mb-2">Real-time Processing</h4>
-                <p className="text-gray-600 text-sm">
-                  Instant audio and video processing with minimal latency
-                </p>
-              </div>
-              
-              <div className="bg-white rounded-lg shadow-md p-6">
-                <div className="text-green-600 mb-3">
-                  <svg className="w-8 h-8 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                </div>
-                <h4 className="font-semibold text-gray-800 mb-2">AI-Powered</h4>
-                <p className="text-gray-600 text-sm">
-                  Advanced machine learning models for accurate detection
-                </p>
-              </div>
-              
-              <div className="bg-white rounded-lg shadow-md p-6">
-                <div className="text-purple-600 mb-3">
-                  <svg className="w-8 h-8 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-                  </svg>
-                </div>
-                <h4 className="font-semibold text-gray-800 mb-2">WebSocket Communication</h4>
-                <p className="text-gray-600 text-sm">
-                  Fast, reliable real-time communication channels
-                </p>
-              </div>
-              
-              <div className="bg-white rounded-lg shadow-md p-6">
-                <div className="text-indigo-600 mb-3">
-                  <svg className="w-8 h-8 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4" />
-                  </svg>
-                </div>
-                <h4 className="font-semibold text-gray-800 mb-2">User Friendly</h4>
-                <p className="text-gray-600 text-sm">
-                  Intuitive interfaces with clear visual feedback
-                </p>
-              </div>
+              );
+            })}
+          </div>
+
+          {/* Additional Features */}
+          <div className="bg-white/10 backdrop-blur-md rounded-3xl border border-white/20 p-8 mb-16">
+            <h3 className="text-2xl font-bold text-white mb-2 text-center">
+              Additional Tools
+            </h3>
+            <p className="text-white/80 text-center mb-8">
+              Supporting features to enhance your experience
+            </p>
+            
+            <div className="grid md:grid-cols-2 gap-6">
+              {additionalFeatures.map((feature) => {
+                const IconComponent = feature.icon;
+                return (
+                  <div 
+                    key={feature.id}
+                    className="bg-white/20 backdrop-blur-sm rounded-xl p-6 border border-white/30 hover:bg-white/30 transition-all cursor-pointer group"
+                    onClick={() => console.log(`Navigate to: ${feature.route}`)}
+                  >
+                    <div className="flex items-center mb-3">
+                      <div className="bg-white/20 p-2 rounded-lg mr-3">
+                        <IconComponent className="w-5 h-5 text-white" />
+                      </div>
+                      <h4 className="font-semibold text-white">{feature.title}</h4>
+                    </div>
+                    <p className="text-white/80 text-sm leading-relaxed mb-4">
+                      {feature.description}
+                    </p>
+                    <button className="text-white/90 hover:text-white text-sm font-medium flex items-center group-hover:translate-x-1 transition-transform">
+                      Open Tool
+                      <svg className="w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                      </svg>
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Stats */}
+          <div className="grid md:grid-cols-4 gap-8 mb-16">
+            <div className="text-center">
+              <div className="text-4xl font-bold text-white mb-2">95%</div>
+              <div className="text-white/80 text-sm">Success Rate</div>
+            </div>
+            <div className="text-center">
+              <div className="text-4xl font-bold text-white mb-2">10k+</div>
+              <div className="text-white/80 text-sm">Interviews Practiced</div>
+            </div>
+            <div className="text-center">
+              <div className="text-4xl font-bold text-white mb-2">24/7</div>
+              <div className="text-white/80 text-sm">AI Availability</div>
+            </div>
+            <div className="text-center">
+              <div className="text-4xl font-bold text-white mb-2">&lt;2s</div>
+              <div className="text-white/80 text-sm">Response Time</div>
+            </div>
+          </div>
+
+          {/* Bottom CTA */}
+          <div className="text-center">
+            <div className="bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 p-8">
+              <h3 className="text-2xl font-bold text-white mb-4">
+                Ready to Land Your Dream Job?
+              </h3>
+              <p className="text-white/80 mb-6 max-w-2xl mx-auto">
+                Start with our AI Mock Interviewer and get personalized feedback to improve your interview skills
+              </p>
+              <button className="bg-white text-gray-900 px-8 py-4 rounded-xl font-bold hover:bg-gray-100 transition-colors shadow-lg hover:shadow-xl">
+                Begin Interview Practice
+              </button>
             </div>
           </div>
         </div>

@@ -12,7 +12,9 @@ langchain-cerebras
 boto3
 google-cloud-speech
 cerebras
+langchain-groq
 openai
+langchain-groq
 python-dotenv
 fastapi
 langgraph

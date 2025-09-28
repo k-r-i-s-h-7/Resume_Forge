@@ -28,10 +28,11 @@ class ResumeProcessor:
         # file_io.name = "resume.pdf"
 
         # Load data from BytesIO object
-        result = self.parser.parse(file,extra_info={"file_name": "resume.pdf"})
+        result = await self.parser.aload_data(file,extra_info={"file_name": "resume.pdf"})
         # result = self.parser.load_data(file)
-        print(result)
-        markdown = result.get_text_documents(split_by_page=False)
-        print(markdown[0].text)
+        # print(result)
+        all_text = "\n\n".join(doc.text_resource.text for doc in result)
+
+        # print(all_text)
           # show first 300 chars
-        return markdown[0].text
+        return all_text

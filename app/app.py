@@ -1,32 +1,33 @@
-from fastapi import FastAPI, File, UploadFile, HTTPException, WebSocket, Header, Form,Request,Depends
+from fastapi import FastAPI, File, UploadFile, HTTPException, WebSocket, Header, Form,Request,Depends, WebSocketDisconnect
 from fastapi.responses import Response,JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.security import HTTPBearer
+
 from dotenv import load_dotenv
-from langchain_core.prompts import ChatPromptTemplate
 from langchain_google_genai import ChatGoogleGenerativeAI
 from pydantic import BaseModel
 from typing import Dict,Any
 from langchain_cerebras import ChatCerebras
-import redis
+import redis.asyncio as redis
 import os
-from cartesia import Cartesia
 import io
-from google.oauth2 import service_account
-import openai
-import traceback
-from google.cloud import speech
+from groq import AsyncGroq
+
+import traceback 
 import json
+
 import time
-# from google.cloud import speech
-from murf import Murf
-from app.utils.DB_Tools import fetch_reviews,insert_interview_review
-from app.classes import ResumeProcessor, PDFConverter, Resume_Builder, ResumeChecker,InterviewSessions, Reviewer
+import jwt
+from jwt import PyJWTError
+
+from app.utils.Supabase_tool import fetch_reviews,insert_interview_review, insert_resume
+from app.classes import ResumeProcessor, Resume_Builder, ResumeChecker,InterviewSessions, Reviewer
 from app.auth import sign_in,sign_up,get_user
 from app.utils import Prompts
-# from docling.document_converter import DocumentConverter
+# import logging
 
+# =============   Set Middleware opeartions   ==================================================================
 
-# Load environment variables
 load_dotenv()
 
 app = FastAPI()
@@ -43,164 +44,210 @@ app.add_middleware(
     allow_origins=origins,
     allow_credentials=True,
     allow_methods=["*","OPTIONS"],
-    allow_headers=["*"],
+    allow_headers=["*","Authorization"],
 )
 
-# ---------- Environment Variables ----------
+# ==============   Environment Variables   ================================================================
+
 MURF_API_KEY = os.getenv("MURF_API_KEY")
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
 REDIS_URL = os.getenv("REDIS_URL", "redis://localhost:6379/0")
 CEREBRAS_API_KEY = os.getenv("CEREBRAS_API_KEY")
 CARTESIA_API_KEY = os.getenv("CARTESIA_API_KEY")
+os.environ["SUPABASE_URL"] = os.getenv("SUPABASE_URL")
+os.environ["SUPABASE_ANON_KEY"] = os.getenv("SUPABASE_ANON_KEY")
+SUPABASE_JWT_SECRET = os.getenv("SUPABASE_JWT_SECRET")
+DEEPGRAM_API_KEY = os.getenv("DEEPGRAM_API_KEY")
+GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 
-# ---------- Clients ----------
-murf_client = Murf(api_key=MURF_API_KEY)
-client = Cartesia(api_key="sk_car_HVmAdUt2Po1kE5kLc1RK3L")
+# ==============   Authorization Functionality   ===========================================================
+
+SUPABASE_JWT_SECRET = os.environ.get("SUPABASE_JWT_SECRET")
+
+oauth2_scheme=HTTPBearer()
+def verify_jwt_token(token: str) -> dict:
+    """
+    Verifies a Supabase JWT signed with HS256 (service_role secret or anon secret).
+    Returns the decoded payload if valid.
+    Raises an exception if invalid or expired.
+    """
+    if not SUPABASE_JWT_SECRET:
+        raise RuntimeError("SUPABASE_JWT_SECRET not set in environment")
+
+    try:
+        # decode and verify signature
+        payload = jwt.decode(
+            token,
+            SUPABASE_JWT_SECRET,
+            algorithms=["HS256"],
+            options={"verify_aud": False}  # disable audience check if needed
+        )
+        return payload
+    except PyJWTError as e:
+        raise ValueError(f"Invalid token: {str(e)}")
+
+
+def get_current_user(token = Depends(oauth2_scheme)):
+    
+    # print("Token received by FastAPI:", token)
+    try:
+        user = verify_jwt_token(token.credentials)
+        return user
+    except Exception:
+        raise HTTPException(status_code=401, detail="Invalid or expired token")
+
+class ConnectionManager:
+    def __init__(self):
+        self.active_connections: Dict[str, WebSocket] = {}
+
+    async def connect(self, session_id: str, websocket: WebSocket):
+        token = websocket.query_params.get("token")
+        if not token:
+            await websocket.close(code=4401)
+            return
+        
+        try:
+            user = verify_jwt_token(token)
+            print("User verified")
+            websocket.state.user = user
+        except ValueError:
+            await websocket.close(code=4401)
+            return
+
+        await websocket.accept()
+        # await websocket.accept()
+        self.active_connections[session_id] = websocket
+        print(f"[INFO] Client connected: {session_id}")
+
+    def disconnect(self, session_id: str):
+        self.active_connections.pop(session_id, None)
+        print(f"[INFO] Client disconnected: {session_id}")
+
+    async def send_to_client(self, session_id: str, data: bytes):
+        websocket = self.active_connections.get(session_id)
+        if websocket:
+            await websocket.send_bytes(data)
+
+
+# =============    Clients   ===============================================================================
+
+# murf_client = AsyncMurf(api_key=MURF_API_KEY)
 redis_client = redis.from_url(REDIS_URL, decode_responses=True)
-openai_client = openai.OpenAI(api_key=OPENAI_API_KEY)
+
 model = ChatGoogleGenerativeAI(model="gemini-2.5-flash")
-model_speed = ChatCerebras(model="llama-3.3-70b",api_key="csk-6rvv6pvyjn8phym6whep4cr2p25erkn8pk5ntxnvp4pr464k",temperature=0.2,max_tokens=60)
+model_speed = ChatCerebras(
+    model="llama-3.3-70b",
+    api_key=CEREBRAS_API_KEY,
+    temperature=0.2,
+    max_tokens=60)
 # qwen-3-coder-480b qwen-3-32b llama-3.3-70b gpt-oss-120b
+
 session_manager = InterviewSessions(ttl=1800)
 reviewer = Reviewer()
-# ---------- Prompt ----------
+groq_client = AsyncGroq(api_key=GROQ_API_KEY)
+
+manager = ConnectionManager()
+
+# =============   Prompts   ======================================================================
 
 prompt_speed = Prompts.interview_prompt_base
-
-
-# ---------- Resume Processor ----------
-# converter = DocumentConverter()
-# pdf_converter = PDFConverter(converter)
-resume_processor = ResumeProcessor()
-resume = resume_processor.process_resume("Resume.pdf")
-
 chain = prompt_speed | model
 chain_speed =prompt_speed| model_speed
-chain_review = Prompts.Interview_review_prompt | model
-# ---------- Utility Functions ----------
-def add_message(session_id: str, speaker: str, text: str):
-    redis_client.rpush(session_id, f"{speaker}: {text}")
-    redis_client.expire(session_id, 3600)
 
-def get_history(session_id: str) -> str:
-    return "\n".join(redis_client.lrange(session_id, 0, -1))
+# =============  API Models  ======================================================================
 
-def delete_session(session_id: str):
-    redis_client.delete(session_id)
-
-def get_session(request: Request) -> Dict[str, Any]:
-    if not hasattr(request.state, 'session'):
-        raise HTTPException(status_code=401, detail="Session required")
-    return request.state.session
-
-# ---------- API Models ----------
 class SessionDeleteRequest(BaseModel):
     session_id: str
 
-# ---------- Routes ----------
+# ==============   Routes   =========================================================================
+
+# ==========  Interviewer Routes ============
+
 @app.post("/upload_resume")
-async def upload_resume(session_id:str= Form(...),resume:UploadFile=File(...)):
+async def upload_resume(
+    session_id:str= Form(...),
+    resume:UploadFile=File(...),
+    user:dict = Depends(get_current_user)
+    ):
     file_bytes = await resume.read()
-    # file_path = f"uploads/{resume.filename}"
     resume_processor = ResumeProcessor()
     text = await resume_processor.process_resume(file_bytes)
-    session_manager.add_resume(session_id=session_id,resume=text)
+    await session_manager.add_resume(session_id=session_id,resume=text)
 
 @app.post("/upload_desc")
-async def upload_desc(session_id:str= Form(...),job_desc:str=Form(...)):
-    session_manager.add_jobdescription(session_id=session_id,job_desc=job_desc)
-    
+async def upload_desc(
+    session_id:str= Form(...),
+    job_desc:str=Form(...),
+    user:dict = Depends(get_current_user)
+    ):
+
+    await session_manager.add_jobdescription(session_id=session_id,job_desc=job_desc) 
 
 @app.post("/create_session")
-async def create_session(user_id:str=Form(...)):
-    session_id = session_manager.create_session(user_id=user_id)
-    return JSONResponse({"session_id":session_id})
-    
-
-@app.post("/process_audio")
-async def process_audio(
-    audio: UploadFile = File(...),
-    session_id:str = Form(...)
-    # session: Dict[str, Any] = Depends(get_session),
-    # request: Request = None
+async def create_session(
+    user_id:str=Form(...),
+    user:dict = Depends(get_current_user)
     ):
-    start_time = time.perf_counter()
+
+    session_id = await session_manager.create_session(user_id=user_id)
+    return JSONResponse({"session_id":session_id})
+
+
+
+@app.websocket("/interview/{session_id}")
+async def websocket_interview(websocket: WebSocket, session_id: str):
+    await manager.connect(session_id, websocket)
     
     try:
-        audio_data = await audio.read()
-        read_time = time.perf_counter()
-        print(f"[TIME] File read: {read_time - start_time:.3f}s")
+        while True:
+            # Receive binary audio data
+            data = await websocket.receive_bytes()
 
-        processed_audio = await process_audio_data(session_id,audio_data)
-        end_time = time.perf_counter()
-        print(f"[TIME] Total response time: {end_time - start_time:.3f}s")
-        # return JSONResponse(content=processed_audio)
-        return Response(
-            content=processed_audio["audio"],
-            media_type="audio/wav",
-            headers={"Content-Disposition": "attachment; filename=response.wav"}
-        )
-    except Exception as e:
-        print(str(e))
-        raise HTTPException(status_code=500, detail=f"Error processing audio: {str(e)}")
+            start_time = time.perf_counter()
+            processed_audio = await process_audio_data(session_id, data)
+            end_time = time.perf_counter()
 
+            print(f"[TIME] {session_id} -> {end_time - start_time:.3f}s")
+
+            await manager.send_to_client(session_id, processed_audio["audio"])
+
+    except WebSocketDisconnect:
+        manager.disconnect(session_id)
 
 async def process_audio_data(session_id,audio_data):
     timings = {}
     start_time = time.perf_counter()
 
     try:
+
         audio_file = io.BytesIO(audio_data)
-        audio_file.name = "audio.wav"
+        audio_file.name = "audio.mp3"
         
-
         t1 = time.perf_counter()
-        '''
-        # Google Cloud STT
-        '''
-        credentials = service_account.Credentials.from_service_account_file("to-do-456216-c86b2440f8b5.json")
-        # resume = await resume_processor.process_resume("Resume.pdf")
-        client = speech.SpeechClient(credentials=credentials)
-        config = speech.RecognitionConfig(
-            # encoding=speech.RecognitionConfig.AudioEncoding.LINEAR16,
-            # sample_rate_hertz=48000,
-            language_code="en-US"
-        )
-        audio = speech.RecognitionAudio(content=audio_data)
-        transcribed_text = client.recognize( config=config,audio=audio)
+        transcription = await groq_client.audio.transcriptions.create(
+            file=audio_file, 
+            model="whisper-large-v3-turbo", 
+            )
+        text = transcription.text
         
-        """
-        # OpenAI
-        transcribed_text = await transcribe_with_deepgram(audio_data) # Deepgram
-        
-        transcription = openai_client.audio.transcriptions.create(  # OpenAI
-            model="whisper-1",
-            file=audio_file
-
-        )
-        transcribed_text = transcription.text
-        """
-        '''
-        # Assembly AI
-        transcriber = aai.Transcriber()
-        transcribed_text = transcriber.transcribe(audio_file)  
-        '''
         t2 = time.perf_counter()
         timings["transcription"] = t2 - t1
         print(f"Transcription time:{timings['transcription']}")
         # print(transcribed_text)
-        text = transcribed_text.results[0].alternatives[0].transcript
-        # print(text)
+        
+        print(f"The text is:{text}")
         t3 = time.perf_counter()
-        data = session_manager.get_session(session_id=session_id)
+        data = await session_manager.get_session(session_id=session_id)
         # print(data)
         resume = data["resume"]
         history=data["conversation_history"]
-        res = chain_speed.invoke({
+        desc = data["job_description"]
+        res = await chain_speed.ainvoke({
             "last_text": text,
             "history": history,
-            "resume": resume
+            "resume": resume,
+            "desc": desc
         })
         t4 = time.perf_counter()
         timings["response_generation"] = t4 - t3
@@ -209,25 +256,25 @@ async def process_audio_data(session_id,audio_data):
         # print(res)
 
         response_text = res.content
-        print(f"LLM Response:{res.content}")
-        session_manager.append_conversation(session_id=session_id,role="candidate",message=text)
-        session_manager.append_conversation(session_id=session_id,role="interviewer",message=response_text)
+        # print(f"LLM Response:{res.content}")
+        await session_manager.append_conversation(session_id=session_id,role="candidate",message=text)
+        await session_manager.append_conversation(session_id=session_id,role="interviewer",message=response_text)
 
-        audio_buffer = io.BytesIO()
-        # Murf TTS
+        # audio_buffer = io.BytesIO()
+        
         t5=time.perf_counter()
-        tts_res = murf_client.text_to_speech.stream(
-            text=response_text,
-            voice_id="en-IN-aarav",
-            format="MP3"
+        
+        response = await groq_client.audio.speech.create(
+            model="playai-tts",
+            voice="Quinn-PlayAI",
+            input=response_text,
+            response_format="mp3"
         )
-        for chunk in tts_res:
-              # take the actual bytes
-            audio_buffer.write(chunk)
+
         t6 = time.perf_counter()
         tts_time = t6-t5
         print(f"[TIME]:TTS time - {tts_time}")
-        return {"text": text, "audio": audio_buffer.getvalue()}
+        return {"text": text, "audio": await response.read()}
 
     except Exception as e:
         print(f"Error: {str(e.with_traceback(None))}")
@@ -236,21 +283,34 @@ async def process_audio_data(session_id,audio_data):
     
 
 @app.post("/end_session")
-async def end_session(session_id:str=Form(...)):
-    data = session_manager.get_session(session_id=session_id)
-    review = reviewer.get_review(data)
-    confidence = review.get("Confidence")
-    Rating = review.get("Rating")
-    Feedback = review.get("Feedback")
-    Selected = review.get("Selected")
-    
+async def end_session(
+    session_id:str=Form(...), 
+    user_id:str=Form(...),
+    user:dict = Depends(get_current_user)
+    ):
+    data = await session_manager.get_session(session_id=session_id)
+    print(data)
+    review = await reviewer.get_review(data)
+    await reviewer.store_DB(user_id=user_id,session_id=session_id)
+    insert_resume(user_id=user_id,resume_text=data.get("resume"))
     return JSONResponse(review)
 
 
+@app.post("/delete_session")
+async def del_session(req: SessionDeleteRequest):
+    session_manager.delete_session(session_id=req.session_id)
 
-# ---------------------------- STT APIs -----------------------------
+@app.post("/grade_resume")
+async def grade_resume(
+    resume:UploadFile=File(...),
+    user:dict = Depends(get_current_user)
+    ):
+    pass
 
-# ============================= TTS APIs ===============================
+@app.post("/resume_chat")
+async def resume_chat():
+    pass
+
 @app.get("/")
 async def root():
     return {"message": "Voice Chat Server is running"}
@@ -259,10 +319,6 @@ async def root():
 async def health_check():
     return {"status": "healthy"}
 
-@app.post("/delete_session")
-async def del_session(req: SessionDeleteRequest):
-    delete_session(session_id=req.session_id)
-    return {"message": "Deleted Successfully"}
 
 @app.websocket("/ws")
 async def websocket_endpoint(websocket: WebSocket):
@@ -279,22 +335,3 @@ async def websocket_endpoint(websocket: WebSocket):
         print(f"WebSocket error: {type(e).__name__}: {e}")
         traceback.print_exc()
 
-
-@app.post("/signup")
-def signup(email: str, password: str):
-    return sign_up(email, password)
-
-@app.post("/login")
-def login(email: str, password: str):
-    return sign_in(email, password)
-
-@app.get("/profile")
-def profile(authorization: str = Header(...)):
-    token = authorization.replace("Bearer ", "")
-    user = get_user(token)
-    return user
-# ---------- Entry Point ----------
-if __name__ == "__main__":
-    import uvicorn
-    port = int(os.environ.get("PORT", 8000))  # Railway provides PORT
-    uvicorn.run("app:app", host="0.0.0.0", port=port, ws_ping_interval=20,ws_ping_timeout=20)
