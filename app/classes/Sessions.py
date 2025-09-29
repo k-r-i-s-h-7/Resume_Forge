@@ -29,7 +29,16 @@ class InterviewSessions:
         await self.redis.expire(f"session:{session_id}:history", self.ttl)
         return session_id
 
+    async def get_session_user_id(self, session_id: str):
+        """
+        Returns just the user_id for a session, or None if session doesn't exist.
+        More efficient than fetching all session data.
+        """
+        user_id = await self.redis.hget(f"session:{session_id}", "user_id")
+        return user_id.decode() if user_id else None
+
     async def add_resume(self, session_id: str, resume: str):
+        
         await self.redis.hset(f"session:{session_id}", "resume", resume)
         await self.redis.expire(f"session:{session_id}", self.ttl)
 

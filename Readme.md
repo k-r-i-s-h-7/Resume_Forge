@@ -6,7 +6,6 @@
 
 
 
-- Rate Limiting 
 
 - Session expiry setup
 
@@ -35,6 +34,7 @@
 - ATS tracker 
 
 - Payment system 
+   - Webhook for Database updates
 
 - Canvas tool 
 
@@ -59,12 +59,16 @@
 - ✅ Database added to the page  
 - ✅ Resume Checker (Class + Async + DB integrated)  
 - ✅ Frontend connection for all features  
+
 - ✅ Website deployed & working  
+
 
 ### 🏗️ Architecture  
 - ✅ Async conversion of Resume Checker  
 - ✅ Database integration for Resume Checker  
 - ✅ Deployment setup  
+
+- ✅ Rate Limiting 
 
 
 ### 🔑 Authentication

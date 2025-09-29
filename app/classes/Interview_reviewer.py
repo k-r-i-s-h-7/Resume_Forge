@@ -33,5 +33,5 @@ class Reviewer:
         Selected = self.review.get("Selected")
         Feedback=self.review.get("Feedback")
 
-        insert_interview_review(user_id=user_id,rating=Rating,selected=Selected,confidence=Confidence, knowledge=Knowledge,note=Feedback)
+        await insert_interview_review(user_id=user_id,rating=Rating,selected=Selected,confidence=Confidence, knowledge=Knowledge,note=Feedback)
 

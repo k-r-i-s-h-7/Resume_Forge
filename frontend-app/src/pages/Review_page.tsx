@@ -36,7 +36,7 @@ const SessionResultPage = () => {
   // State for managing result data and loading
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<string | null>(null);
   const auth = useAuth()
   
   const userid = auth.user?.id ?? "";
@@ -143,7 +143,7 @@ const SessionResultPage = () => {
   const confidencePercentage = Math.round((Confidence / 5) * 100);
 
   // Helper function to get rating color
-  const getRatingColor = (rating) => {
+  const getRatingColor = (rating:number) => {
     if (rating >= 4) return 'text-emerald-400';
     if (rating >= 3) return 'text-yellow-400';
     if (rating >= 2) return 'text-orange-400';
@@ -151,7 +151,7 @@ const SessionResultPage = () => {
   };
 
   // Helper function to get confidence color
-  const getConfidenceColor = (percentage) => {
+  const getConfidenceColor = (percentage:number) => {
     if (percentage >= 80) return 'text-emerald-400';
     if (percentage >= 60) return 'text-yellow-400';
     if (percentage >= 40) return 'text-orange-400';
