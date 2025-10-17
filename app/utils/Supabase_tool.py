@@ -4,7 +4,6 @@ import uuid
 from supabase import create_async_client, AsyncClient
 from datetime import datetime
 from typing import Optional, List, Dict, Any
-from contextlib import asynccontextmanager
 import asyncio
 from functools import wraps
 
@@ -93,7 +92,7 @@ def validate_rating(rating: Optional[int]) -> bool:
 
 def validate_confidence(value: float) -> bool:
     """Validate confidence/knowledge score"""
-    return 0.0 <= value <= 1.0
+    return 0.0 <= value <= 5.0
 
 
 

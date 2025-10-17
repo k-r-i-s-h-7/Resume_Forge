@@ -1,0 +1,384 @@
+2025-10-16 20:54:41,232 - app.app - INFO - 🚀 Application starting up
+2025-10-16 20:54:59,878 - app.app - INFO - [ENDPOINT] : /create_session
+2025-10-16 20:55:01,167 - app.utils.Supabase_tool - INFO - Supabase client created successfully
+2025-10-16 20:55:01,976 - app.app - INFO - [ENDPOINT] : /create_session
+2025-10-16 20:55:02,767 - httpx - INFO - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/user_subscriptions?select=%2A%2Csubscription_tiers%28%2A%29&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f&status=eq.active&order=subscription_start.desc&limit=1 "HTTP/2 200 OK"
+2025-10-16 20:55:02,775 - httpx - INFO - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/user_subscriptions?select=%2A%2Csubscription_tiers%28%2A%29&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f&status=eq.active&order=subscription_start.desc&limit=1 "HTTP/2 200 OK"
+2025-10-16 20:55:02,793 - app.app - INFO - [CURRENT REQUESTS] : 26
+2025-10-16 20:55:02,793 - app.app - INFO - [TIER LIMIT] : 10000
+2025-10-16 20:55:02,793 - app.app - INFO - [REMAINING REQUESTS] : 9974
+2025-10-16 20:55:02,804 - app.app - INFO - [CURRENT REQUESTS] : 27
+2025-10-16 20:55:02,804 - app.app - INFO - [TIER LIMIT] : 10000
+2025-10-16 20:55:02,805 - app.app - INFO - [REMAINING REQUESTS] : 9973
+2025-10-16 21:31:58,147 - app.app - INFO - [ENDPOINT] : /create_session
+2025-10-16 21:31:59,458 - app.utils.Supabase_tool - INFO - Supabase client created successfully
+2025-10-16 21:32:00,785 - app.app - INFO - [ENDPOINT] : /create_session
+2025-10-16 21:32:01,592 - httpx - INFO - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/user_subscriptions?select=%2A%2Csubscription_tiers%28%2A%29&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f&status=eq.active&order=subscription_start.desc&limit=1 "HTTP/2 200 OK"
+2025-10-16 21:32:01,610 - httpx - INFO - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/user_subscriptions?select=%2A%2Csubscription_tiers%28%2A%29&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f&status=eq.active&order=subscription_start.desc&limit=1 "HTTP/2 200 OK"
+2025-10-16 21:32:01,634 - app.app - INFO - [CURRENT REQUESTS] : 27
+2025-10-16 21:32:01,635 - app.app - INFO - [TIER LIMIT] : 10000
+2025-10-16 21:32:01,636 - app.app - INFO - [REMAINING REQUESTS] : 9973
+2025-10-16 21:32:01,645 - app.app - INFO - [CURRENT REQUESTS] : 27
+2025-10-16 21:32:01,646 - app.app - INFO - [TIER LIMIT] : 10000
+2025-10-16 21:32:01,646 - app.app - INFO - [REMAINING REQUESTS] : 9973
+2025-10-16 23:18:58,892 - app.app - ERROR - 
+Traceback (most recent call last):
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\app\app.py", line 79, in verify_jwt_token
+    payload = jwt.decode(
+              ^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\jwt\api_jwt.py", line 222, in decode
+    decoded = self.decode_complete(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\jwt\api_jwt.py", line 167, in decode_complete
+    self._validate_claims(
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\jwt\api_jwt.py", line 268, in _validate_claims
+    self._validate_aud(
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\jwt\api_jwt.py", line 377, in _validate_aud
+    raise InvalidAudienceError("Invalid audience")
+jwt.exceptions.InvalidAudienceError: Invalid audience
+2025-10-16 23:18:58,927 - app.app - ERROR - 
+Traceback (most recent call last):
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\app\app.py", line 79, in verify_jwt_token
+    payload = jwt.decode(
+              ^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\jwt\api_jwt.py", line 222, in decode
+    decoded = self.decode_complete(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\jwt\api_jwt.py", line 167, in decode_complete
+    self._validate_claims(
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\jwt\api_jwt.py", line 268, in _validate_claims
+    self._validate_aud(
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\jwt\api_jwt.py", line 377, in _validate_aud
+    raise InvalidAudienceError("Invalid audience")
+jwt.exceptions.InvalidAudienceError: Invalid audience
+2025-10-16 23:19:26,827 - app.app - ERROR - Invalid token: Invalid audience
+Traceback (most recent call last):
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\app\app.py", line 79, in verify_jwt_token
+    payload = jwt.decode(
+              ^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\jwt\api_jwt.py", line 222, in decode
+    decoded = self.decode_complete(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\jwt\api_jwt.py", line 167, in decode_complete
+    self._validate_claims(
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\jwt\api_jwt.py", line 268, in _validate_claims
+    self._validate_aud(
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\jwt\api_jwt.py", line 377, in _validate_aud
+    raise InvalidAudienceError("Invalid audience")
+jwt.exceptions.InvalidAudienceError: Invalid audience
+2025-10-16 23:19:26,853 - app.app - ERROR - Invalid token: Invalid audience
+Traceback (most recent call last):
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\app\app.py", line 79, in verify_jwt_token
+    payload = jwt.decode(
+              ^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\jwt\api_jwt.py", line 222, in decode
+    decoded = self.decode_complete(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\jwt\api_jwt.py", line 167, in decode_complete
+    self._validate_claims(
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\jwt\api_jwt.py", line 268, in _validate_claims
+    self._validate_aud(
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\jwt\api_jwt.py", line 377, in _validate_aud
+    raise InvalidAudienceError("Invalid audience")
+jwt.exceptions.InvalidAudienceError: Invalid audience
+2025-10-16 23:19:52,064 - app.app - INFO - [ENDPOINT] : /create_session
+2025-10-16 23:19:53,324 - app.utils.Supabase_tool - INFO - Supabase client created successfully
+2025-10-16 23:19:54,684 - app.app - INFO - [ENDPOINT] : /create_session
+2025-10-16 23:19:55,583 - httpx - INFO - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/user_subscriptions?select=%2A%2Csubscription_tiers%28%2A%29&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f&status=eq.active&order=subscription_start.desc&limit=1 "HTTP/2 200 OK"
+2025-10-16 23:19:55,600 - httpx - INFO - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/user_subscriptions?select=%2A%2Csubscription_tiers%28%2A%29&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f&status=eq.active&order=subscription_start.desc&limit=1 "HTTP/2 200 OK"
+2025-10-16 23:19:55,635 - app.app - INFO - [CURRENT REQUESTS] : 28
+2025-10-16 23:19:55,636 - app.app - INFO - [TIER LIMIT] : 10000
+2025-10-16 23:19:55,637 - app.app - INFO - [REMAINING REQUESTS] : 9972
+2025-10-16 23:19:55,646 - app.app - INFO - [CURRENT REQUESTS] : 28
+2025-10-16 23:19:55,647 - app.app - INFO - [TIER LIMIT] : 10000
+2025-10-16 23:19:55,648 - app.app - INFO - [REMAINING REQUESTS] : 9972
+2025-10-17 00:17:57,095 - app.app - ERROR - Global exception: module 'logging' has no attribute 'context'
+  + Exception Group Traceback (most recent call last):
+  |   File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\starlette\_utils.py", line 79, in collapse_excgroups
+  |     yield
+  |   File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\starlette\middleware\base.py", line 183, in __call__
+  |     async with anyio.create_task_group() as task_group:
+  |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\anyio\_backends\_asyncio.py", line 772, in __aexit__
+  |     raise BaseExceptionGroup(
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |                                    ^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\contextlib.py", line 158, in __exit__
+    |     self.gen.throw(value)
+    |   File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    |     raise exc
+    |   File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ASUS\Documents\Study\ResumeForge\app\app.py", line 269, in add_request_id
+    |     with logging.context(request_id=request_id):
+    |          ^^^^^^^^^^^^^^^
+    | AttributeError: module 'logging' has no attribute 'context'
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+                                   ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\app\app.py", line 269, in add_request_id
+    with logging.context(request_id=request_id):
+         ^^^^^^^^^^^^^^^
+AttributeError: module 'logging' has no attribute 'context'
+2025-10-17 00:17:57,286 - app.app - ERROR - Global exception: module 'logging' has no attribute 'context'
+  + Exception Group Traceback (most recent call last):
+  |   File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\starlette\_utils.py", line 79, in collapse_excgroups
+  |     yield
+  |   File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\starlette\middleware\base.py", line 183, in __call__
+  |     async with anyio.create_task_group() as task_group:
+  |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\anyio\_backends\_asyncio.py", line 772, in __aexit__
+  |     raise BaseExceptionGroup(
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |                                    ^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\contextlib.py", line 158, in __exit__
+    |     self.gen.throw(value)
+    |   File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    |     raise exc
+    |   File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "C:\Users\ASUS\Documents\Study\ResumeForge\app\app.py", line 269, in add_request_id
+    |     with logging.context(request_id=request_id):
+    |          ^^^^^^^^^^^^^^^
+    | AttributeError: module 'logging' has no attribute 'context'
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+                                   ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\app\app.py", line 269, in add_request_id
+    with logging.context(request_id=request_id):
+         ^^^^^^^^^^^^^^^
+AttributeError: module 'logging' has no attribute 'context'
+2025-10-17 00:20:53,555 - app.app - INFO - [ENDPOINT] : /create_session
+2025-10-17 00:20:55,097 - app.utils.Supabase_tool - INFO - Supabase client created successfully
+2025-10-17 00:20:56,481 - app.app - INFO - [ENDPOINT] : /create_session
+2025-10-17 00:20:57,338 - httpx - INFO - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/user_subscriptions?select=%2A%2Csubscription_tiers%28%2A%29&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f&status=eq.active&order=subscription_start.desc&limit=1 "HTTP/2 200 OK"
+2025-10-17 00:20:57,347 - httpx - INFO - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/user_subscriptions?select=%2A%2Csubscription_tiers%28%2A%29&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f&status=eq.active&order=subscription_start.desc&limit=1 "HTTP/2 200 OK"
+2025-10-17 00:20:57,396 - app.app - INFO - [CURRENT REQUESTS] : 29
+2025-10-17 00:20:57,397 - app.app - INFO - [TIER LIMIT] : 10000
+2025-10-17 00:20:57,398 - app.app - INFO - [REMAINING REQUESTS] : 9971
+2025-10-17 00:20:57,405 - app.app - INFO - [CURRENT REQUESTS] : 29
+2025-10-17 00:20:57,406 - app.app - INFO - [TIER LIMIT] : 10000
+2025-10-17 00:20:57,407 - app.app - INFO - [REMAINING REQUESTS] : 9971
+2025-10-17 01:14:22,326 - app.app - INFO - [ENDPOINT] : /create_session
+2025-10-17 01:14:23,622 - app.utils.Supabase_tool - INFO - Supabase client created successfully
+2025-10-17 01:14:24,904 - app.app - INFO - [ENDPOINT] : /create_session
+2025-10-17 01:14:25,643 - httpx - INFO - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/user_subscriptions?select=%2A%2Csubscription_tiers%28%2A%29&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f&status=eq.active&order=subscription_start.desc&limit=1 "HTTP/2 200 OK"
+2025-10-17 01:14:25,671 - httpx - INFO - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/user_subscriptions?select=%2A%2Csubscription_tiers%28%2A%29&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f&status=eq.active&order=subscription_start.desc&limit=1 "HTTP/2 200 OK"
+2025-10-17 01:14:25,703 - app.app - INFO - [CURRENT REQUESTS] : 30
+2025-10-17 01:14:25,707 - app.app - INFO - [TIER LIMIT] : 10000
+2025-10-17 01:14:25,708 - app.app - INFO - [REMAINING REQUESTS] : 9970
+2025-10-17 01:14:25,719 - app.app - INFO - [CURRENT REQUESTS] : 30
+2025-10-17 01:14:25,720 - app.app - INFO - [TIER LIMIT] : 10000
+2025-10-17 01:14:25,721 - app.app - INFO - [REMAINING REQUESTS] : 9970
+2025-10-17 01:18:50,642 - app.app - INFO - Token received by FastAPI:scheme='Bearer' credentials='eyJhbGciOiJIUzI1NiIsImtpZCI6Ijd0ZEZzQVZlUGdNd0N4T0siLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL2VzeWFjeXBtZHZ5bWdia3Jud3VoLnN1cGFiYXNlLmNvL2F1dGgvdjEiLCJzdWIiOiJkYmU2MzM2Ny1jYWFjLTRlOTAtODVjNi04M2ZmMzBjM2UwNGYiLCJhdWQiOiJhdXRoZW50aWNhdGVkIiwiZXhwIjoxNzYwNjQ3Mzg0LCJpYXQiOjE3NjA2NDM3ODQsImVtYWlsIjoic29kaGkua3Jpc2gwNUBnbWFpbC5jb20iLCJwaG9uZSI6IiIsImFwcF9tZXRhZGF0YSI6eyJwcm92aWRlciI6Imdvb2dsZSIsInByb3ZpZGVycyI6WyJnb29nbGUiXX0sInVzZXJfbWV0YWRhdGEiOnsiYXZhdGFyX3VybCI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0tWT2ZyTDlHVEJHSXo1ejRxR0RhSGJ3ZGgyeVR4QlJiVUoyVWhPMEhOXzVpT1E9czk2LWMiLCJlbWFpbCI6InNvZGhpLmtyaXNoMDVAZ21haWwuY29tIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsImZ1bGxfbmFtZSI6IktyaXNoIFNvZGhpIiwiaXNzIjoiaHR0cHM6Ly9hY2NvdW50cy5nb29nbGUuY29tIiwibmFtZSI6IktyaXNoIFNvZGhpIiwicGhvbmVfdmVyaWZpZWQiOmZhbHNlLCJwaWN0dXJlIjoiaHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jS1ZPZnJMOUdUQkdJejV6NHFHRGFIYndkaDJ5VHhCUmJVSjJVaE8wSE5fNWlPUT1zOTYtYyIsInByb3ZpZGVyX2lkIjoiMTE1MTU1ODg1NTUyODEyNjEyODAwIiwic3ViIjoiMTE1MTU1ODg1NTUyODEyNjEyODAwIn0sInJvbGUiOiJhdXRoZW50aWNhdGVkIiwiYWFsIjoiYWFsMSIsImFtciI6W3sibWV0aG9kIjoib2F1dGgiLCJ0aW1lc3RhbXAiOjE3NjA2NDM3ODR9XSwic2Vzc2lvbl9pZCI6ImRhMDQ3YjczLTA0OGEtNDRjZi1hMGZkLWMzNDUxNzI3N2RkOCIsImlzX2Fub255bW91cyI6ZmFsc2V9.BklKB-fCbcEt6TW5IXSFcMVGoIY-_GgtklhOGgPyTZs'
+2025-10-17 01:18:50,645 - app.app - INFO - Token received by FastAPI:scheme='Bearer' credentials='eyJhbGciOiJIUzI1NiIsImtpZCI6Ijd0ZEZzQVZlUGdNd0N4T0siLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL2VzeWFjeXBtZHZ5bWdia3Jud3VoLnN1cGFiYXNlLmNvL2F1dGgvdjEiLCJzdWIiOiJkYmU2MzM2Ny1jYWFjLTRlOTAtODVjNi04M2ZmMzBjM2UwNGYiLCJhdWQiOiJhdXRoZW50aWNhdGVkIiwiZXhwIjoxNzYwNjQ3Mzg0LCJpYXQiOjE3NjA2NDM3ODQsImVtYWlsIjoic29kaGkua3Jpc2gwNUBnbWFpbC5jb20iLCJwaG9uZSI6IiIsImFwcF9tZXRhZGF0YSI6eyJwcm92aWRlciI6Imdvb2dsZSIsInByb3ZpZGVycyI6WyJnb29nbGUiXX0sInVzZXJfbWV0YWRhdGEiOnsiYXZhdGFyX3VybCI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0tWT2ZyTDlHVEJHSXo1ejRxR0RhSGJ3ZGgyeVR4QlJiVUoyVWhPMEhOXzVpT1E9czk2LWMiLCJlbWFpbCI6InNvZGhpLmtyaXNoMDVAZ21haWwuY29tIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsImZ1bGxfbmFtZSI6IktyaXNoIFNvZGhpIiwiaXNzIjoiaHR0cHM6Ly9hY2NvdW50cy5nb29nbGUuY29tIiwibmFtZSI6IktyaXNoIFNvZGhpIiwicGhvbmVfdmVyaWZpZWQiOmZhbHNlLCJwaWN0dXJlIjoiaHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jS1ZPZnJMOUdUQkdJejV6NHFHRGFIYndkaDJ5VHhCUmJVSjJVaE8wSE5fNWlPUT1zOTYtYyIsInByb3ZpZGVyX2lkIjoiMTE1MTU1ODg1NTUyODEyNjEyODAwIiwic3ViIjoiMTE1MTU1ODg1NTUyODEyNjEyODAwIn0sInJvbGUiOiJhdXRoZW50aWNhdGVkIiwiYWFsIjoiYWFsMSIsImFtciI6W3sibWV0aG9kIjoib2F1dGgiLCJ0aW1lc3RhbXAiOjE3NjA2NDM3ODR9XSwic2Vzc2lvbl9pZCI6ImRhMDQ3YjczLTA0OGEtNDRjZi1hMGZkLWMzNDUxNzI3N2RkOCIsImlzX2Fub255bW91cyI6ZmFsc2V9.BklKB-fCbcEt6TW5IXSFcMVGoIY-_GgtklhOGgPyTZs'
+2025-10-17 01:24:04,865 - app.app - INFO - Token received by FastAPI:scheme='Bearer' credentials='eyJhbGciOiJIUzI1NiIsImtpZCI6Ijd0ZEZzQVZlUGdNd0N4T0siLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL2VzeWFjeXBtZHZ5bWdia3Jud3VoLnN1cGFiYXNlLmNvL2F1dGgvdjEiLCJzdWIiOiJkYmU2MzM2Ny1jYWFjLTRlOTAtODVjNi04M2ZmMzBjM2UwNGYiLCJhdWQiOiJhdXRoZW50aWNhdGVkIiwiZXhwIjoxNzYwNjQ3Mzg0LCJpYXQiOjE3NjA2NDM3ODQsImVtYWlsIjoic29kaGkua3Jpc2gwNUBnbWFpbC5jb20iLCJwaG9uZSI6IiIsImFwcF9tZXRhZGF0YSI6eyJwcm92aWRlciI6Imdvb2dsZSIsInByb3ZpZGVycyI6WyJnb29nbGUiXX0sInVzZXJfbWV0YWRhdGEiOnsiYXZhdGFyX3VybCI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0tWT2ZyTDlHVEJHSXo1ejRxR0RhSGJ3ZGgyeVR4QlJiVUoyVWhPMEhOXzVpT1E9czk2LWMiLCJlbWFpbCI6InNvZGhpLmtyaXNoMDVAZ21haWwuY29tIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsImZ1bGxfbmFtZSI6IktyaXNoIFNvZGhpIiwiaXNzIjoiaHR0cHM6Ly9hY2NvdW50cy5nb29nbGUuY29tIiwibmFtZSI6IktyaXNoIFNvZGhpIiwicGhvbmVfdmVyaWZpZWQiOmZhbHNlLCJwaWN0dXJlIjoiaHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jS1ZPZnJMOUdUQkdJejV6NHFHRGFIYndkaDJ5VHhCUmJVSjJVaE8wSE5fNWlPUT1zOTYtYyIsInByb3ZpZGVyX2lkIjoiMTE1MTU1ODg1NTUyODEyNjEyODAwIiwic3ViIjoiMTE1MTU1ODg1NTUyODEyNjEyODAwIn0sInJvbGUiOiJhdXRoZW50aWNhdGVkIiwiYWFsIjoiYWFsMSIsImFtciI6W3sibWV0aG9kIjoib2F1dGgiLCJ0aW1lc3RhbXAiOjE3NjA2NDM3ODR9XSwic2Vzc2lvbl9pZCI6ImRhMDQ3YjczLTA0OGEtNDRjZi1hMGZkLWMzNDUxNzI3N2RkOCIsImlzX2Fub255bW91cyI6ZmFsc2V9.BklKB-fCbcEt6TW5IXSFcMVGoIY-_GgtklhOGgPyTZs'
+2025-10-17 01:24:04,868 - app.app - ERROR - Invalid token: Logger.log() missing 1 required positional argument: 'msg'
+Traceback (most recent call last):
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\app\app.py", line 91, in verify_jwt_token
+    logger.log(f"Token is :\n{payload}")
+TypeError: Logger.log() missing 1 required positional argument: 'msg'
+2025-10-17 01:24:04,880 - app.app - INFO - Token received by FastAPI:scheme='Bearer' credentials='eyJhbGciOiJIUzI1NiIsImtpZCI6Ijd0ZEZzQVZlUGdNd0N4T0siLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL2VzeWFjeXBtZHZ5bWdia3Jud3VoLnN1cGFiYXNlLmNvL2F1dGgvdjEiLCJzdWIiOiJkYmU2MzM2Ny1jYWFjLTRlOTAtODVjNi04M2ZmMzBjM2UwNGYiLCJhdWQiOiJhdXRoZW50aWNhdGVkIiwiZXhwIjoxNzYwNjQ3Mzg0LCJpYXQiOjE3NjA2NDM3ODQsImVtYWlsIjoic29kaGkua3Jpc2gwNUBnbWFpbC5jb20iLCJwaG9uZSI6IiIsImFwcF9tZXRhZGF0YSI6eyJwcm92aWRlciI6Imdvb2dsZSIsInByb3ZpZGVycyI6WyJnb29nbGUiXX0sInVzZXJfbWV0YWRhdGEiOnsiYXZhdGFyX3VybCI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0tWT2ZyTDlHVEJHSXo1ejRxR0RhSGJ3ZGgyeVR4QlJiVUoyVWhPMEhOXzVpT1E9czk2LWMiLCJlbWFpbCI6InNvZGhpLmtyaXNoMDVAZ21haWwuY29tIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsImZ1bGxfbmFtZSI6IktyaXNoIFNvZGhpIiwiaXNzIjoiaHR0cHM6Ly9hY2NvdW50cy5nb29nbGUuY29tIiwibmFtZSI6IktyaXNoIFNvZGhpIiwicGhvbmVfdmVyaWZpZWQiOmZhbHNlLCJwaWN0dXJlIjoiaHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jS1ZPZnJMOUdUQkdJejV6NHFHRGFIYndkaDJ5VHhCUmJVSjJVaE8wSE5fNWlPUT1zOTYtYyIsInByb3ZpZGVyX2lkIjoiMTE1MTU1ODg1NTUyODEyNjEyODAwIiwic3ViIjoiMTE1MTU1ODg1NTUyODEyNjEyODAwIn0sInJvbGUiOiJhdXRoZW50aWNhdGVkIiwiYWFsIjoiYWFsMSIsImFtciI6W3sibWV0aG9kIjoib2F1dGgiLCJ0aW1lc3RhbXAiOjE3NjA2NDM3ODR9XSwic2Vzc2lvbl9pZCI6ImRhMDQ3YjczLTA0OGEtNDRjZi1hMGZkLWMzNDUxNzI3N2RkOCIsImlzX2Fub255bW91cyI6ZmFsc2V9.BklKB-fCbcEt6TW5IXSFcMVGoIY-_GgtklhOGgPyTZs'
+2025-10-17 01:24:04,882 - app.app - ERROR - Invalid token: Logger.log() missing 1 required positional argument: 'msg'
+Traceback (most recent call last):
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\app\app.py", line 91, in verify_jwt_token
+    logger.log(f"Token is :\n{payload}")
+TypeError: Logger.log() missing 1 required positional argument: 'msg'
+2025-10-17 01:24:58,613 - app.app - INFO - Token received by FastAPI:scheme='Bearer' credentials='eyJhbGciOiJIUzI1NiIsImtpZCI6Ijd0ZEZzQVZlUGdNd0N4T0siLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL2VzeWFjeXBtZHZ5bWdia3Jud3VoLnN1cGFiYXNlLmNvL2F1dGgvdjEiLCJzdWIiOiJkYmU2MzM2Ny1jYWFjLTRlOTAtODVjNi04M2ZmMzBjM2UwNGYiLCJhdWQiOiJhdXRoZW50aWNhdGVkIiwiZXhwIjoxNzYwNjQ3Mzg0LCJpYXQiOjE3NjA2NDM3ODQsImVtYWlsIjoic29kaGkua3Jpc2gwNUBnbWFpbC5jb20iLCJwaG9uZSI6IiIsImFwcF9tZXRhZGF0YSI6eyJwcm92aWRlciI6Imdvb2dsZSIsInByb3ZpZGVycyI6WyJnb29nbGUiXX0sInVzZXJfbWV0YWRhdGEiOnsiYXZhdGFyX3VybCI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0tWT2ZyTDlHVEJHSXo1ejRxR0RhSGJ3ZGgyeVR4QlJiVUoyVWhPMEhOXzVpT1E9czk2LWMiLCJlbWFpbCI6InNvZGhpLmtyaXNoMDVAZ21haWwuY29tIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsImZ1bGxfbmFtZSI6IktyaXNoIFNvZGhpIiwiaXNzIjoiaHR0cHM6Ly9hY2NvdW50cy5nb29nbGUuY29tIiwibmFtZSI6IktyaXNoIFNvZGhpIiwicGhvbmVfdmVyaWZpZWQiOmZhbHNlLCJwaWN0dXJlIjoiaHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jS1ZPZnJMOUdUQkdJejV6NHFHRGFIYndkaDJ5VHhCUmJVSjJVaE8wSE5fNWlPUT1zOTYtYyIsInByb3ZpZGVyX2lkIjoiMTE1MTU1ODg1NTUyODEyNjEyODAwIiwic3ViIjoiMTE1MTU1ODg1NTUyODEyNjEyODAwIn0sInJvbGUiOiJhdXRoZW50aWNhdGVkIiwiYWFsIjoiYWFsMSIsImFtciI6W3sibWV0aG9kIjoib2F1dGgiLCJ0aW1lc3RhbXAiOjE3NjA2NDM3ODR9XSwic2Vzc2lvbl9pZCI6ImRhMDQ3YjczLTA0OGEtNDRjZi1hMGZkLWMzNDUxNzI3N2RkOCIsImlzX2Fub255bW91cyI6ZmFsc2V9.BklKB-fCbcEt6TW5IXSFcMVGoIY-_GgtklhOGgPyTZs'
+2025-10-17 01:24:58,615 - app.app - INFO - Token is :
+{'iss': 'https://esyacypmdvymgbkrnwuh.supabase.co/auth/v1', 'sub': 'dbe63367-caac-4e90-85c6-83ff30c3e04f', 'aud': 'authenticated', 'exp': 1760647384, 'iat': 1760643784, 'email': 'sodhi.krish05@gmail.com', 'phone': '', 'app_metadata': {'provider': 'google', 'providers': ['google']}, 'user_metadata': {'avatar_url': 'https://lh3.googleusercontent.com/a/ACg8ocKVOfrL9GTBGIz5z4qGDaHbwdh2yTxBRbUJ2UhO0HN_5iOQ=s96-c', 'email': 'sodhi.krish05@gmail.com', 'email_verified': True, 'full_name': 'Krish Sodhi', 'iss': 'https://accounts.google.com', 'name': 'Krish Sodhi', 'phone_verified': False, 'picture': 'https://lh3.googleusercontent.com/a/ACg8ocKVOfrL9GTBGIz5z4qGDaHbwdh2yTxBRbUJ2UhO0HN_5iOQ=s96-c', 'provider_id': '115155885552812612800', 'sub': '115155885552812612800'}, 'role': 'authenticated', 'aal': 'aal1', 'amr': [{'method': 'oauth', 'timestamp': 1760643784}], 'session_id': 'da047b73-048a-44cf-a0fd-c34517277dd8', 'is_anonymous': False}
+2025-10-17 01:24:58,617 - app.app - INFO - [ENDPOINT] : /create_session
+2025-10-17 01:24:59,958 - app.utils.Supabase_tool - INFO - Supabase client created successfully
+2025-10-17 01:25:01,222 - app.app - INFO - Token received by FastAPI:scheme='Bearer' credentials='eyJhbGciOiJIUzI1NiIsImtpZCI6Ijd0ZEZzQVZlUGdNd0N4T0siLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL2VzeWFjeXBtZHZ5bWdia3Jud3VoLnN1cGFiYXNlLmNvL2F1dGgvdjEiLCJzdWIiOiJkYmU2MzM2Ny1jYWFjLTRlOTAtODVjNi04M2ZmMzBjM2UwNGYiLCJhdWQiOiJhdXRoZW50aWNhdGVkIiwiZXhwIjoxNzYwNjQ3Mzg0LCJpYXQiOjE3NjA2NDM3ODQsImVtYWlsIjoic29kaGkua3Jpc2gwNUBnbWFpbC5jb20iLCJwaG9uZSI6IiIsImFwcF9tZXRhZGF0YSI6eyJwcm92aWRlciI6Imdvb2dsZSIsInByb3ZpZGVycyI6WyJnb29nbGUiXX0sInVzZXJfbWV0YWRhdGEiOnsiYXZhdGFyX3VybCI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0tWT2ZyTDlHVEJHSXo1ejRxR0RhSGJ3ZGgyeVR4QlJiVUoyVWhPMEhOXzVpT1E9czk2LWMiLCJlbWFpbCI6InNvZGhpLmtyaXNoMDVAZ21haWwuY29tIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsImZ1bGxfbmFtZSI6IktyaXNoIFNvZGhpIiwiaXNzIjoiaHR0cHM6Ly9hY2NvdW50cy5nb29nbGUuY29tIiwibmFtZSI6IktyaXNoIFNvZGhpIiwicGhvbmVfdmVyaWZpZWQiOmZhbHNlLCJwaWN0dXJlIjoiaHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jS1ZPZnJMOUdUQkdJejV6NHFHRGFIYndkaDJ5VHhCUmJVSjJVaE8wSE5fNWlPUT1zOTYtYyIsInByb3ZpZGVyX2lkIjoiMTE1MTU1ODg1NTUyODEyNjEyODAwIiwic3ViIjoiMTE1MTU1ODg1NTUyODEyNjEyODAwIn0sInJvbGUiOiJhdXRoZW50aWNhdGVkIiwiYWFsIjoiYWFsMSIsImFtciI6W3sibWV0aG9kIjoib2F1dGgiLCJ0aW1lc3RhbXAiOjE3NjA2NDM3ODR9XSwic2Vzc2lvbl9pZCI6ImRhMDQ3YjczLTA0OGEtNDRjZi1hMGZkLWMzNDUxNzI3N2RkOCIsImlzX2Fub255bW91cyI6ZmFsc2V9.BklKB-fCbcEt6TW5IXSFcMVGoIY-_GgtklhOGgPyTZs'
+2025-10-17 01:25:01,224 - app.app - INFO - Token is :
+{'iss': 'https://esyacypmdvymgbkrnwuh.supabase.co/auth/v1', 'sub': 'dbe63367-caac-4e90-85c6-83ff30c3e04f', 'aud': 'authenticated', 'exp': 1760647384, 'iat': 1760643784, 'email': 'sodhi.krish05@gmail.com', 'phone': '', 'app_metadata': {'provider': 'google', 'providers': ['google']}, 'user_metadata': {'avatar_url': 'https://lh3.googleusercontent.com/a/ACg8ocKVOfrL9GTBGIz5z4qGDaHbwdh2yTxBRbUJ2UhO0HN_5iOQ=s96-c', 'email': 'sodhi.krish05@gmail.com', 'email_verified': True, 'full_name': 'Krish Sodhi', 'iss': 'https://accounts.google.com', 'name': 'Krish Sodhi', 'phone_verified': False, 'picture': 'https://lh3.googleusercontent.com/a/ACg8ocKVOfrL9GTBGIz5z4qGDaHbwdh2yTxBRbUJ2UhO0HN_5iOQ=s96-c', 'provider_id': '115155885552812612800', 'sub': '115155885552812612800'}, 'role': 'authenticated', 'aal': 'aal1', 'amr': [{'method': 'oauth', 'timestamp': 1760643784}], 'session_id': 'da047b73-048a-44cf-a0fd-c34517277dd8', 'is_anonymous': False}
+2025-10-17 01:25:01,224 - app.app - INFO - [ENDPOINT] : /create_session
+2025-10-17 01:25:02,026 - httpx - INFO - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/user_subscriptions?select=%2A%2Csubscription_tiers%28%2A%29&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f&status=eq.active&order=subscription_start.desc&limit=1 "HTTP/2 200 OK"
+2025-10-17 01:25:02,029 - httpx - INFO - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/user_subscriptions?select=%2A%2Csubscription_tiers%28%2A%29&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f&status=eq.active&order=subscription_start.desc&limit=1 "HTTP/2 200 OK"
+2025-10-17 01:25:02,051 - app.app - INFO - [CURRENT REQUESTS] : 31
+2025-10-17 01:25:02,051 - app.app - INFO - [TIER LIMIT] : 10000
+2025-10-17 01:25:02,052 - app.app - INFO - [REMAINING REQUESTS] : 9969
+2025-10-17 01:25:02,058 - app.app - INFO - [CURRENT REQUESTS] : 31
+2025-10-17 01:25:02,059 - app.app - INFO - [TIER LIMIT] : 10000
+2025-10-17 01:25:02,060 - app.app - INFO - [REMAINING REQUESTS] : 9969
+2025-10-17 01:26:04,454 - app.app - INFO - Token received by FastAPI:scheme='Bearer' credentials='eyJhbGciOiJIUzI1NiIsImtpZCI6Ijd0ZEZzQVZlUGdNd0N4T0siLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL2VzeWFjeXBtZHZ5bWdia3Jud3VoLnN1cGFiYXNlLmNvL2F1dGgvdjEiLCJzdWIiOiJkYmU2MzM2Ny1jYWFjLTRlOTAtODVjNi04M2ZmMzBjM2UwNGYiLCJhdWQiOiJhdXRoZW50aWNhdGVkIiwiZXhwIjoxNzYwNjQ3Mzg0LCJpYXQiOjE3NjA2NDM3ODQsImVtYWlsIjoic29kaGkua3Jpc2gwNUBnbWFpbC5jb20iLCJwaG9uZSI6IiIsImFwcF9tZXRhZGF0YSI6eyJwcm92aWRlciI6Imdvb2dsZSIsInByb3ZpZGVycyI6WyJnb29nbGUiXX0sInVzZXJfbWV0YWRhdGEiOnsiYXZhdGFyX3VybCI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0tWT2ZyTDlHVEJHSXo1ejRxR0RhSGJ3ZGgyeVR4QlJiVUoyVWhPMEhOXzVpT1E9czk2LWMiLCJlbWFpbCI6InNvZGhpLmtyaXNoMDVAZ21haWwuY29tIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsImZ1bGxfbmFtZSI6IktyaXNoIFNvZGhpIiwiaXNzIjoiaHR0cHM6Ly9hY2NvdW50cy5nb29nbGUuY29tIiwibmFtZSI6IktyaXNoIFNvZGhpIiwicGhvbmVfdmVyaWZpZWQiOmZhbHNlLCJwaWN0dXJlIjoiaHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jS1ZPZnJMOUdUQkdJejV6NHFHRGFIYndkaDJ5VHhCUmJVSjJVaE8wSE5fNWlPUT1zOTYtYyIsInByb3ZpZGVyX2lkIjoiMTE1MTU1ODg1NTUyODEyNjEyODAwIiwic3ViIjoiMTE1MTU1ODg1NTUyODEyNjEyODAwIn0sInJvbGUiOiJhdXRoZW50aWNhdGVkIiwiYWFsIjoiYWFsMSIsImFtciI6W3sibWV0aG9kIjoib2F1dGgiLCJ0aW1lc3RhbXAiOjE3NjA2NDM3ODR9XSwic2Vzc2lvbl9pZCI6ImRhMDQ3YjczLTA0OGEtNDRjZi1hMGZkLWMzNDUxNzI3N2RkOCIsImlzX2Fub255bW91cyI6ZmFsc2V9.BklKB-fCbcEt6TW5IXSFcMVGoIY-_GgtklhOGgPyTZs'
+2025-10-17 01:26:04,456 - app.app - INFO - Token is :
+{'iss': 'https://esyacypmdvymgbkrnwuh.supabase.co/auth/v1', 'sub': 'dbe63367-caac-4e90-85c6-83ff30c3e04f', 'aud': 'authenticated', 'exp': 1760647384, 'iat': 1760643784, 'email': 'sodhi.krish05@gmail.com', 'phone': '', 'app_metadata': {'provider': 'google', 'providers': ['google']}, 'user_metadata': {'avatar_url': 'https://lh3.googleusercontent.com/a/ACg8ocKVOfrL9GTBGIz5z4qGDaHbwdh2yTxBRbUJ2UhO0HN_5iOQ=s96-c', 'email': 'sodhi.krish05@gmail.com', 'email_verified': True, 'full_name': 'Krish Sodhi', 'iss': 'https://accounts.google.com', 'name': 'Krish Sodhi', 'phone_verified': False, 'picture': 'https://lh3.googleusercontent.com/a/ACg8ocKVOfrL9GTBGIz5z4qGDaHbwdh2yTxBRbUJ2UhO0HN_5iOQ=s96-c', 'provider_id': '115155885552812612800', 'sub': '115155885552812612800'}, 'role': 'authenticated', 'aal': 'aal1', 'amr': [{'method': 'oauth', 'timestamp': 1760643784}], 'session_id': 'da047b73-048a-44cf-a0fd-c34517277dd8', 'is_anonymous': False}
+2025-10-17 01:26:04,458 - app.app - INFO - [ENDPOINT] : /create_session
+2025-10-17 01:26:05,796 - app.utils.Supabase_tool - INFO - Supabase client created successfully
+2025-10-17 01:26:06,865 - app.app - INFO - Token received by FastAPI:scheme='Bearer' credentials='eyJhbGciOiJIUzI1NiIsImtpZCI6Ijd0ZEZzQVZlUGdNd0N4T0siLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL2VzeWFjeXBtZHZ5bWdia3Jud3VoLnN1cGFiYXNlLmNvL2F1dGgvdjEiLCJzdWIiOiJkYmU2MzM2Ny1jYWFjLTRlOTAtODVjNi04M2ZmMzBjM2UwNGYiLCJhdWQiOiJhdXRoZW50aWNhdGVkIiwiZXhwIjoxNzYwNjQ3Mzg0LCJpYXQiOjE3NjA2NDM3ODQsImVtYWlsIjoic29kaGkua3Jpc2gwNUBnbWFpbC5jb20iLCJwaG9uZSI6IiIsImFwcF9tZXRhZGF0YSI6eyJwcm92aWRlciI6Imdvb2dsZSIsInByb3ZpZGVycyI6WyJnb29nbGUiXX0sInVzZXJfbWV0YWRhdGEiOnsiYXZhdGFyX3VybCI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0tWT2ZyTDlHVEJHSXo1ejRxR0RhSGJ3ZGgyeVR4QlJiVUoyVWhPMEhOXzVpT1E9czk2LWMiLCJlbWFpbCI6InNvZGhpLmtyaXNoMDVAZ21haWwuY29tIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsImZ1bGxfbmFtZSI6IktyaXNoIFNvZGhpIiwiaXNzIjoiaHR0cHM6Ly9hY2NvdW50cy5nb29nbGUuY29tIiwibmFtZSI6IktyaXNoIFNvZGhpIiwicGhvbmVfdmVyaWZpZWQiOmZhbHNlLCJwaWN0dXJlIjoiaHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jS1ZPZnJMOUdUQkdJejV6NHFHRGFIYndkaDJ5VHhCUmJVSjJVaE8wSE5fNWlPUT1zOTYtYyIsInByb3ZpZGVyX2lkIjoiMTE1MTU1ODg1NTUyODEyNjEyODAwIiwic3ViIjoiMTE1MTU1ODg1NTUyODEyNjEyODAwIn0sInJvbGUiOiJhdXRoZW50aWNhdGVkIiwiYWFsIjoiYWFsMSIsImFtciI6W3sibWV0aG9kIjoib2F1dGgiLCJ0aW1lc3RhbXAiOjE3NjA2NDM3ODR9XSwic2Vzc2lvbl9pZCI6ImRhMDQ3YjczLTA0OGEtNDRjZi1hMGZkLWMzNDUxNzI3N2RkOCIsImlzX2Fub255bW91cyI6ZmFsc2V9.BklKB-fCbcEt6TW5IXSFcMVGoIY-_GgtklhOGgPyTZs'
+2025-10-17 01:26:06,866 - app.app - INFO - Token is :
+{'iss': 'https://esyacypmdvymgbkrnwuh.supabase.co/auth/v1', 'sub': 'dbe63367-caac-4e90-85c6-83ff30c3e04f', 'aud': 'authenticated', 'exp': 1760647384, 'iat': 1760643784, 'email': 'sodhi.krish05@gmail.com', 'phone': '', 'app_metadata': {'provider': 'google', 'providers': ['google']}, 'user_metadata': {'avatar_url': 'https://lh3.googleusercontent.com/a/ACg8ocKVOfrL9GTBGIz5z4qGDaHbwdh2yTxBRbUJ2UhO0HN_5iOQ=s96-c', 'email': 'sodhi.krish05@gmail.com', 'email_verified': True, 'full_name': 'Krish Sodhi', 'iss': 'https://accounts.google.com', 'name': 'Krish Sodhi', 'phone_verified': False, 'picture': 'https://lh3.googleusercontent.com/a/ACg8ocKVOfrL9GTBGIz5z4qGDaHbwdh2yTxBRbUJ2UhO0HN_5iOQ=s96-c', 'provider_id': '115155885552812612800', 'sub': '115155885552812612800'}, 'role': 'authenticated', 'aal': 'aal1', 'amr': [{'method': 'oauth', 'timestamp': 1760643784}], 'session_id': 'da047b73-048a-44cf-a0fd-c34517277dd8', 'is_anonymous': False}
+2025-10-17 01:26:06,867 - app.app - INFO - [ENDPOINT] : /create_session
+2025-10-17 01:26:07,307 - httpx - INFO - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/user_subscriptions?select=%2A%2Csubscription_tiers%28%2A%29&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f&status=eq.active&order=subscription_start.desc&limit=1 "HTTP/2 200 OK"
+2025-10-17 01:26:07,319 - httpx - INFO - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/user_subscriptions?select=%2A%2Csubscription_tiers%28%2A%29&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f&status=eq.active&order=subscription_start.desc&limit=1 "HTTP/2 200 OK"
+2025-10-17 01:26:07,334 - app.app - INFO - [CURRENT REQUESTS] : 32
+2025-10-17 01:26:07,334 - app.app - INFO - [TIER LIMIT] : 10000
+2025-10-17 01:26:07,335 - app.app - INFO - [REMAINING REQUESTS] : 9968
+2025-10-17 01:26:07,344 - app.app - INFO - [CURRENT REQUESTS] : 32
+2025-10-17 01:26:07,345 - app.app - INFO - [TIER LIMIT] : 10000
+2025-10-17 01:26:07,345 - app.app - INFO - [REMAINING REQUESTS] : 9968
+2025-10-17 15:22:58,753 - app.middleware.auth - INFO - Token received by FastAPI:scheme='Bearer' credentials='eyJhbGciOiJIUzI1NiIsImtpZCI6Ijd0ZEZzQVZlUGdNd0N4T0siLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL2VzeWFjeXBtZHZ5bWdia3Jud3VoLnN1cGFiYXNlLmNvL2F1dGgvdjEiLCJzdWIiOiJkYmU2MzM2Ny1jYWFjLTRlOTAtODVjNi04M2ZmMzBjM2UwNGYiLCJhdWQiOiJhdXRoZW50aWNhdGVkIiwiZXhwIjoxNzYwNjk4MzcyLCJpYXQiOjE3NjA2OTQ3NzIsImVtYWlsIjoic29kaGkua3Jpc2gwNUBnbWFpbC5jb20iLCJwaG9uZSI6IiIsImFwcF9tZXRhZGF0YSI6eyJwcm92aWRlciI6Imdvb2dsZSIsInByb3ZpZGVycyI6WyJnb29nbGUiXX0sInVzZXJfbWV0YWRhdGEiOnsiYXZhdGFyX3VybCI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0tWT2ZyTDlHVEJHSXo1ejRxR0RhSGJ3ZGgyeVR4QlJiVUoyVWhPMEhOXzVpT1E9czk2LWMiLCJlbWFpbCI6InNvZGhpLmtyaXNoMDVAZ21haWwuY29tIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsImZ1bGxfbmFtZSI6IktyaXNoIFNvZGhpIiwiaXNzIjoiaHR0cHM6Ly9hY2NvdW50cy5nb29nbGUuY29tIiwibmFtZSI6IktyaXNoIFNvZGhpIiwicGhvbmVfdmVyaWZpZWQiOmZhbHNlLCJwaWN0dXJlIjoiaHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jS1ZPZnJMOUdUQkdJejV6NHFHRGFIYndkaDJ5VHhCUmJVSjJVaE8wSE5fNWlPUT1zOTYtYyIsInByb3ZpZGVyX2lkIjoiMTE1MTU1ODg1NTUyODEyNjEyODAwIiwic3ViIjoiMTE1MTU1ODg1NTUyODEyNjEyODAwIn0sInJvbGUiOiJhdXRoZW50aWNhdGVkIiwiYWFsIjoiYWFsMSIsImFtciI6W3sibWV0aG9kIjoib2F1dGgiLCJ0aW1lc3RhbXAiOjE3NjA2NDM3ODR9XSwic2Vzc2lvbl9pZCI6ImRhMDQ3YjczLTA0OGEtNDRjZi1hMGZkLWMzNDUxNzI3N2RkOCIsImlzX2Fub255bW91cyI6ZmFsc2V9.PVoL6_o3qTuj4RyKtoznwJT9MXp0p1vFSYTRkQSJ01s'
+2025-10-17 15:22:58,757 - app.middleware.auth - INFO - Token is :
+{'iss': 'https://esyacypmdvymgbkrnwuh.supabase.co/auth/v1', 'sub': 'dbe63367-caac-4e90-85c6-83ff30c3e04f', 'aud': 'authenticated', 'exp': 1760698372, 'iat': 1760694772, 'email': 'sodhi.krish05@gmail.com', 'phone': '', 'app_metadata': {'provider': 'google', 'providers': ['google']}, 'user_metadata': {'avatar_url': 'https://lh3.googleusercontent.com/a/ACg8ocKVOfrL9GTBGIz5z4qGDaHbwdh2yTxBRbUJ2UhO0HN_5iOQ=s96-c', 'email': 'sodhi.krish05@gmail.com', 'email_verified': True, 'full_name': 'Krish Sodhi', 'iss': 'https://accounts.google.com', 'name': 'Krish Sodhi', 'phone_verified': False, 'picture': 'https://lh3.googleusercontent.com/a/ACg8ocKVOfrL9GTBGIz5z4qGDaHbwdh2yTxBRbUJ2UhO0HN_5iOQ=s96-c', 'provider_id': '115155885552812612800', 'sub': '115155885552812612800'}, 'role': 'authenticated', 'aal': 'aal1', 'amr': [{'method': 'oauth', 'timestamp': 1760643784}], 'session_id': 'da047b73-048a-44cf-a0fd-c34517277dd8', 'is_anonymous': False}
+2025-10-17 15:22:58,758 - app.middleware.rate_limiter - INFO - [ENDPOINT] : /create_session
+2025-10-17 15:23:00,102 - app.utils.Supabase_tool - INFO - Supabase client created successfully
+2025-10-17 15:23:01,339 - app.middleware.auth - INFO - Token received by FastAPI:scheme='Bearer' credentials='eyJhbGciOiJIUzI1NiIsImtpZCI6Ijd0ZEZzQVZlUGdNd0N4T0siLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL2VzeWFjeXBtZHZ5bWdia3Jud3VoLnN1cGFiYXNlLmNvL2F1dGgvdjEiLCJzdWIiOiJkYmU2MzM2Ny1jYWFjLTRlOTAtODVjNi04M2ZmMzBjM2UwNGYiLCJhdWQiOiJhdXRoZW50aWNhdGVkIiwiZXhwIjoxNzYwNjk4MzcyLCJpYXQiOjE3NjA2OTQ3NzIsImVtYWlsIjoic29kaGkua3Jpc2gwNUBnbWFpbC5jb20iLCJwaG9uZSI6IiIsImFwcF9tZXRhZGF0YSI6eyJwcm92aWRlciI6Imdvb2dsZSIsInByb3ZpZGVycyI6WyJnb29nbGUiXX0sInVzZXJfbWV0YWRhdGEiOnsiYXZhdGFyX3VybCI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0tWT2ZyTDlHVEJHSXo1ejRxR0RhSGJ3ZGgyeVR4QlJiVUoyVWhPMEhOXzVpT1E9czk2LWMiLCJlbWFpbCI6InNvZGhpLmtyaXNoMDVAZ21haWwuY29tIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsImZ1bGxfbmFtZSI6IktyaXNoIFNvZGhpIiwiaXNzIjoiaHR0cHM6Ly9hY2NvdW50cy5nb29nbGUuY29tIiwibmFtZSI6IktyaXNoIFNvZGhpIiwicGhvbmVfdmVyaWZpZWQiOmZhbHNlLCJwaWN0dXJlIjoiaHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jS1ZPZnJMOUdUQkdJejV6NHFHRGFIYndkaDJ5VHhCUmJVSjJVaE8wSE5fNWlPUT1zOTYtYyIsInByb3ZpZGVyX2lkIjoiMTE1MTU1ODg1NTUyODEyNjEyODAwIiwic3ViIjoiMTE1MTU1ODg1NTUyODEyNjEyODAwIn0sInJvbGUiOiJhdXRoZW50aWNhdGVkIiwiYWFsIjoiYWFsMSIsImFtciI6W3sibWV0aG9kIjoib2F1dGgiLCJ0aW1lc3RhbXAiOjE3NjA2NDM3ODR9XSwic2Vzc2lvbl9pZCI6ImRhMDQ3YjczLTA0OGEtNDRjZi1hMGZkLWMzNDUxNzI3N2RkOCIsImlzX2Fub255bW91cyI6ZmFsc2V9.PVoL6_o3qTuj4RyKtoznwJT9MXp0p1vFSYTRkQSJ01s'
+2025-10-17 15:23:01,341 - app.middleware.auth - INFO - Token is :
+{'iss': 'https://esyacypmdvymgbkrnwuh.supabase.co/auth/v1', 'sub': 'dbe63367-caac-4e90-85c6-83ff30c3e04f', 'aud': 'authenticated', 'exp': 1760698372, 'iat': 1760694772, 'email': 'sodhi.krish05@gmail.com', 'phone': '', 'app_metadata': {'provider': 'google', 'providers': ['google']}, 'user_metadata': {'avatar_url': 'https://lh3.googleusercontent.com/a/ACg8ocKVOfrL9GTBGIz5z4qGDaHbwdh2yTxBRbUJ2UhO0HN_5iOQ=s96-c', 'email': 'sodhi.krish05@gmail.com', 'email_verified': True, 'full_name': 'Krish Sodhi', 'iss': 'https://accounts.google.com', 'name': 'Krish Sodhi', 'phone_verified': False, 'picture': 'https://lh3.googleusercontent.com/a/ACg8ocKVOfrL9GTBGIz5z4qGDaHbwdh2yTxBRbUJ2UhO0HN_5iOQ=s96-c', 'provider_id': '115155885552812612800', 'sub': '115155885552812612800'}, 'role': 'authenticated', 'aal': 'aal1', 'amr': [{'method': 'oauth', 'timestamp': 1760643784}], 'session_id': 'da047b73-048a-44cf-a0fd-c34517277dd8', 'is_anonymous': False}
+2025-10-17 15:23:01,343 - app.middleware.rate_limiter - INFO - [ENDPOINT] : /create_session
+2025-10-17 15:23:02,194 - httpx - INFO - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/user_subscriptions?select=%2A%2Csubscription_tiers%28%2A%29&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f&status=eq.active&order=subscription_start.desc&limit=1 "HTTP/2 200 OK"
+2025-10-17 15:23:02,215 - httpx - INFO - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/user_subscriptions?select=%2A%2Csubscription_tiers%28%2A%29&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f&status=eq.active&order=subscription_start.desc&limit=1 "HTTP/2 200 OK"
+2025-10-17 15:23:02,250 - app.middleware.rate_limiter - INFO - [CURRENT REQUESTS] : 33
+2025-10-17 15:23:02,252 - app.middleware.rate_limiter - INFO - [TIER LIMIT] : 10000
+2025-10-17 15:23:02,253 - app.middleware.rate_limiter - INFO - [REMAINING REQUESTS] : 9967
+2025-10-17 15:23:02,261 - app.middleware.rate_limiter - INFO - [CURRENT REQUESTS] : 33
+2025-10-17 15:23:02,263 - app.middleware.rate_limiter - INFO - [TIER LIMIT] : 10000
+2025-10-17 15:23:02,263 - app.middleware.rate_limiter - INFO - [REMAINING REQUESTS] : 9967
+2025-10-17 15:29:28,027 - app.middleware.auth - INFO - Token received by FastAPI:scheme='Bearer' credentials='eyJhbGciOiJIUzI1NiIsImtpZCI6Ijd0ZEZzQVZlUGdNd0N4T0siLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL2VzeWFjeXBtZHZ5bWdia3Jud3VoLnN1cGFiYXNlLmNvL2F1dGgvdjEiLCJzdWIiOiJkYmU2MzM2Ny1jYWFjLTRlOTAtODVjNi04M2ZmMzBjM2UwNGYiLCJhdWQiOiJhdXRoZW50aWNhdGVkIiwiZXhwIjoxNzYwNjk4MzcyLCJpYXQiOjE3NjA2OTQ3NzIsImVtYWlsIjoic29kaGkua3Jpc2gwNUBnbWFpbC5jb20iLCJwaG9uZSI6IiIsImFwcF9tZXRhZGF0YSI6eyJwcm92aWRlciI6Imdvb2dsZSIsInByb3ZpZGVycyI6WyJnb29nbGUiXX0sInVzZXJfbWV0YWRhdGEiOnsiYXZhdGFyX3VybCI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0tWT2ZyTDlHVEJHSXo1ejRxR0RhSGJ3ZGgyeVR4QlJiVUoyVWhPMEhOXzVpT1E9czk2LWMiLCJlbWFpbCI6InNvZGhpLmtyaXNoMDVAZ21haWwuY29tIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsImZ1bGxfbmFtZSI6IktyaXNoIFNvZGhpIiwiaXNzIjoiaHR0cHM6Ly9hY2NvdW50cy5nb29nbGUuY29tIiwibmFtZSI6IktyaXNoIFNvZGhpIiwicGhvbmVfdmVyaWZpZWQiOmZhbHNlLCJwaWN0dXJlIjoiaHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jS1ZPZnJMOUdUQkdJejV6NHFHRGFIYndkaDJ5VHhCUmJVSjJVaE8wSE5fNWlPUT1zOTYtYyIsInByb3ZpZGVyX2lkIjoiMTE1MTU1ODg1NTUyODEyNjEyODAwIiwic3ViIjoiMTE1MTU1ODg1NTUyODEyNjEyODAwIn0sInJvbGUiOiJhdXRoZW50aWNhdGVkIiwiYWFsIjoiYWFsMSIsImFtciI6W3sibWV0aG9kIjoib2F1dGgiLCJ0aW1lc3RhbXAiOjE3NjA2NDM3ODR9XSwic2Vzc2lvbl9pZCI6ImRhMDQ3YjczLTA0OGEtNDRjZi1hMGZkLWMzNDUxNzI3N2RkOCIsImlzX2Fub255bW91cyI6ZmFsc2V9.PVoL6_o3qTuj4RyKtoznwJT9MXp0p1vFSYTRkQSJ01s'
+2025-10-17 15:29:28,028 - app.middleware.auth - INFO - Token is :
+{'iss': 'https://esyacypmdvymgbkrnwuh.supabase.co/auth/v1', 'sub': 'dbe63367-caac-4e90-85c6-83ff30c3e04f', 'aud': 'authenticated', 'exp': 1760698372, 'iat': 1760694772, 'email': 'sodhi.krish05@gmail.com', 'phone': '', 'app_metadata': {'provider': 'google', 'providers': ['google']}, 'user_metadata': {'avatar_url': 'https://lh3.googleusercontent.com/a/ACg8ocKVOfrL9GTBGIz5z4qGDaHbwdh2yTxBRbUJ2UhO0HN_5iOQ=s96-c', 'email': 'sodhi.krish05@gmail.com', 'email_verified': True, 'full_name': 'Krish Sodhi', 'iss': 'https://accounts.google.com', 'name': 'Krish Sodhi', 'phone_verified': False, 'picture': 'https://lh3.googleusercontent.com/a/ACg8ocKVOfrL9GTBGIz5z4qGDaHbwdh2yTxBRbUJ2UhO0HN_5iOQ=s96-c', 'provider_id': '115155885552812612800', 'sub': '115155885552812612800'}, 'role': 'authenticated', 'aal': 'aal1', 'amr': [{'method': 'oauth', 'timestamp': 1760643784}], 'session_id': 'da047b73-048a-44cf-a0fd-c34517277dd8', 'is_anonymous': False}
+2025-10-17 15:29:28,029 - app.middleware.rate_limiter - INFO - [ENDPOINT] : /create_session
+2025-10-17 15:29:28,035 - app.middleware.auth - INFO - Token received by FastAPI:scheme='Bearer' credentials='eyJhbGciOiJIUzI1NiIsImtpZCI6Ijd0ZEZzQVZlUGdNd0N4T0siLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL2VzeWFjeXBtZHZ5bWdia3Jud3VoLnN1cGFiYXNlLmNvL2F1dGgvdjEiLCJzdWIiOiJkYmU2MzM2Ny1jYWFjLTRlOTAtODVjNi04M2ZmMzBjM2UwNGYiLCJhdWQiOiJhdXRoZW50aWNhdGVkIiwiZXhwIjoxNzYwNjk4MzcyLCJpYXQiOjE3NjA2OTQ3NzIsImVtYWlsIjoic29kaGkua3Jpc2gwNUBnbWFpbC5jb20iLCJwaG9uZSI6IiIsImFwcF9tZXRhZGF0YSI6eyJwcm92aWRlciI6Imdvb2dsZSIsInByb3ZpZGVycyI6WyJnb29nbGUiXX0sInVzZXJfbWV0YWRhdGEiOnsiYXZhdGFyX3VybCI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0tWT2ZyTDlHVEJHSXo1ejRxR0RhSGJ3ZGgyeVR4QlJiVUoyVWhPMEhOXzVpT1E9czk2LWMiLCJlbWFpbCI6InNvZGhpLmtyaXNoMDVAZ21haWwuY29tIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsImZ1bGxfbmFtZSI6IktyaXNoIFNvZGhpIiwiaXNzIjoiaHR0cHM6Ly9hY2NvdW50cy5nb29nbGUuY29tIiwibmFtZSI6IktyaXNoIFNvZGhpIiwicGhvbmVfdmVyaWZpZWQiOmZhbHNlLCJwaWN0dXJlIjoiaHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jS1ZPZnJMOUdUQkdJejV6NHFHRGFIYndkaDJ5VHhCUmJVSjJVaE8wSE5fNWlPUT1zOTYtYyIsInByb3ZpZGVyX2lkIjoiMTE1MTU1ODg1NTUyODEyNjEyODAwIiwic3ViIjoiMTE1MTU1ODg1NTUyODEyNjEyODAwIn0sInJvbGUiOiJhdXRoZW50aWNhdGVkIiwiYWFsIjoiYWFsMSIsImFtciI6W3sibWV0aG9kIjoib2F1dGgiLCJ0aW1lc3RhbXAiOjE3NjA2NDM3ODR9XSwic2Vzc2lvbl9pZCI6ImRhMDQ3YjczLTA0OGEtNDRjZi1hMGZkLWMzNDUxNzI3N2RkOCIsImlzX2Fub255bW91cyI6ZmFsc2V9.PVoL6_o3qTuj4RyKtoznwJT9MXp0p1vFSYTRkQSJ01s'
+2025-10-17 15:29:28,037 - app.middleware.auth - INFO - Token is :
+{'iss': 'https://esyacypmdvymgbkrnwuh.supabase.co/auth/v1', 'sub': 'dbe63367-caac-4e90-85c6-83ff30c3e04f', 'aud': 'authenticated', 'exp': 1760698372, 'iat': 1760694772, 'email': 'sodhi.krish05@gmail.com', 'phone': '', 'app_metadata': {'provider': 'google', 'providers': ['google']}, 'user_metadata': {'avatar_url': 'https://lh3.googleusercontent.com/a/ACg8ocKVOfrL9GTBGIz5z4qGDaHbwdh2yTxBRbUJ2UhO0HN_5iOQ=s96-c', 'email': 'sodhi.krish05@gmail.com', 'email_verified': True, 'full_name': 'Krish Sodhi', 'iss': 'https://accounts.google.com', 'name': 'Krish Sodhi', 'phone_verified': False, 'picture': 'https://lh3.googleusercontent.com/a/ACg8ocKVOfrL9GTBGIz5z4qGDaHbwdh2yTxBRbUJ2UhO0HN_5iOQ=s96-c', 'provider_id': '115155885552812612800', 'sub': '115155885552812612800'}, 'role': 'authenticated', 'aal': 'aal1', 'amr': [{'method': 'oauth', 'timestamp': 1760643784}], 'session_id': 'da047b73-048a-44cf-a0fd-c34517277dd8', 'is_anonymous': False}
+2025-10-17 15:29:28,038 - app.middleware.rate_limiter - INFO - [ENDPOINT] : /create_session
+2025-10-17 15:29:28,390 - httpx - INFO - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/user_subscriptions?select=%2A%2Csubscription_tiers%28%2A%29&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f&status=eq.active&order=subscription_start.desc&limit=1 "HTTP/2 200 OK"
+2025-10-17 15:29:28,404 - httpx - INFO - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/user_subscriptions?select=%2A%2Csubscription_tiers%28%2A%29&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f&status=eq.active&order=subscription_start.desc&limit=1 "HTTP/2 200 OK"
+2025-10-17 15:29:28,408 - app.middleware.rate_limiter - INFO - [CURRENT REQUESTS] : 34
+2025-10-17 15:29:28,409 - app.middleware.rate_limiter - INFO - [TIER LIMIT] : 10000
+2025-10-17 15:29:28,409 - app.middleware.rate_limiter - INFO - [REMAINING REQUESTS] : 9966
+2025-10-17 15:29:28,417 - app.middleware.rate_limiter - INFO - [CURRENT REQUESTS] : 35
+2025-10-17 15:29:28,418 - app.middleware.rate_limiter - INFO - [TIER LIMIT] : 10000
+2025-10-17 15:29:28,420 - app.middleware.rate_limiter - INFO - [REMAINING REQUESTS] : 9965
+2025-10-17 15:51:36,118 - app.middleware.auth - INFO - Token received by FastAPI:scheme='Bearer' credentials='eyJhbGciOiJIUzI1NiIsImtpZCI6Ijd0ZEZzQVZlUGdNd0N4T0siLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL2VzeWFjeXBtZHZ5bWdia3Jud3VoLnN1cGFiYXNlLmNvL2F1dGgvdjEiLCJzdWIiOiJkYmU2MzM2Ny1jYWFjLTRlOTAtODVjNi04M2ZmMzBjM2UwNGYiLCJhdWQiOiJhdXRoZW50aWNhdGVkIiwiZXhwIjoxNzYwNjk4MzcyLCJpYXQiOjE3NjA2OTQ3NzIsImVtYWlsIjoic29kaGkua3Jpc2gwNUBnbWFpbC5jb20iLCJwaG9uZSI6IiIsImFwcF9tZXRhZGF0YSI6eyJwcm92aWRlciI6Imdvb2dsZSIsInByb3ZpZGVycyI6WyJnb29nbGUiXX0sInVzZXJfbWV0YWRhdGEiOnsiYXZhdGFyX3VybCI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0tWT2ZyTDlHVEJHSXo1ejRxR0RhSGJ3ZGgyeVR4QlJiVUoyVWhPMEhOXzVpT1E9czk2LWMiLCJlbWFpbCI6InNvZGhpLmtyaXNoMDVAZ21haWwuY29tIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsImZ1bGxfbmFtZSI6IktyaXNoIFNvZGhpIiwiaXNzIjoiaHR0cHM6Ly9hY2NvdW50cy5nb29nbGUuY29tIiwibmFtZSI6IktyaXNoIFNvZGhpIiwicGhvbmVfdmVyaWZpZWQiOmZhbHNlLCJwaWN0dXJlIjoiaHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jS1ZPZnJMOUdUQkdJejV6NHFHRGFIYndkaDJ5VHhCUmJVSjJVaE8wSE5fNWlPUT1zOTYtYyIsInByb3ZpZGVyX2lkIjoiMTE1MTU1ODg1NTUyODEyNjEyODAwIiwic3ViIjoiMTE1MTU1ODg1NTUyODEyNjEyODAwIn0sInJvbGUiOiJhdXRoZW50aWNhdGVkIiwiYWFsIjoiYWFsMSIsImFtciI6W3sibWV0aG9kIjoib2F1dGgiLCJ0aW1lc3RhbXAiOjE3NjA2NDM3ODR9XSwic2Vzc2lvbl9pZCI6ImRhMDQ3YjczLTA0OGEtNDRjZi1hMGZkLWMzNDUxNzI3N2RkOCIsImlzX2Fub255bW91cyI6ZmFsc2V9.PVoL6_o3qTuj4RyKtoznwJT9MXp0p1vFSYTRkQSJ01s'
+2025-10-17 15:51:36,120 - app.middleware.auth - INFO - Token is :
+{'iss': 'https://esyacypmdvymgbkrnwuh.supabase.co/auth/v1', 'sub': 'dbe63367-caac-4e90-85c6-83ff30c3e04f', 'aud': 'authenticated', 'exp': 1760698372, 'iat': 1760694772, 'email': 'sodhi.krish05@gmail.com', 'phone': '', 'app_metadata': {'provider': 'google', 'providers': ['google']}, 'user_metadata': {'avatar_url': 'https://lh3.googleusercontent.com/a/ACg8ocKVOfrL9GTBGIz5z4qGDaHbwdh2yTxBRbUJ2UhO0HN_5iOQ=s96-c', 'email': 'sodhi.krish05@gmail.com', 'email_verified': True, 'full_name': 'Krish Sodhi', 'iss': 'https://accounts.google.com', 'name': 'Krish Sodhi', 'phone_verified': False, 'picture': 'https://lh3.googleusercontent.com/a/ACg8ocKVOfrL9GTBGIz5z4qGDaHbwdh2yTxBRbUJ2UhO0HN_5iOQ=s96-c', 'provider_id': '115155885552812612800', 'sub': '115155885552812612800'}, 'role': 'authenticated', 'aal': 'aal1', 'amr': [{'method': 'oauth', 'timestamp': 1760643784}], 'session_id': 'da047b73-048a-44cf-a0fd-c34517277dd8', 'is_anonymous': False}
+2025-10-17 15:51:36,121 - app.middleware.rate_limiter - INFO - [ENDPOINT] : /upload_resume
+2025-10-17 15:51:37,460 - app.utils.Supabase_tool - INFO - Supabase client created successfully
+2025-10-17 15:51:39,600 - httpx - INFO - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/user_subscriptions?select=%2A%2Csubscription_tiers%28%2A%29&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f&status=eq.active&order=subscription_start.desc&limit=1 "HTTP/2 200 OK"
+2025-10-17 15:51:39,623 - app.middleware.rate_limiter - INFO - [CURRENT REQUESTS] : 8
+2025-10-17 15:51:39,624 - app.middleware.rate_limiter - INFO - [TIER LIMIT] : 10000
+2025-10-17 15:51:39,624 - app.middleware.rate_limiter - INFO - [REMAINING REQUESTS] : 9992
+2025-10-17 15:51:47,567 - httpx - INFO - HTTP Request: POST https://api.cloud.llamaindex.ai/api/parsing/upload "HTTP/1.1 200 OK"
+2025-10-17 15:51:49,933 - httpx - INFO - HTTP Request: GET https://api.cloud.llamaindex.ai/api/parsing/job/c159f396-6b9d-4997-9292-9373910f2be6 "HTTP/1.1 200 OK"
+2025-10-17 15:51:50,735 - httpx - INFO - HTTP Request: GET https://api.cloud.llamaindex.ai/api/parsing/job/c159f396-6b9d-4997-9292-9373910f2be6/result/text "HTTP/1.1 200 OK"
+2025-10-17 15:52:09,370 - app.middleware.auth - INFO - Token received by FastAPI:scheme='Bearer' credentials='eyJhbGciOiJIUzI1NiIsImtpZCI6Ijd0ZEZzQVZlUGdNd0N4T0siLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL2VzeWFjeXBtZHZ5bWdia3Jud3VoLnN1cGFiYXNlLmNvL2F1dGgvdjEiLCJzdWIiOiJkYmU2MzM2Ny1jYWFjLTRlOTAtODVjNi04M2ZmMzBjM2UwNGYiLCJhdWQiOiJhdXRoZW50aWNhdGVkIiwiZXhwIjoxNzYwNjk4MzcyLCJpYXQiOjE3NjA2OTQ3NzIsImVtYWlsIjoic29kaGkua3Jpc2gwNUBnbWFpbC5jb20iLCJwaG9uZSI6IiIsImFwcF9tZXRhZGF0YSI6eyJwcm92aWRlciI6Imdvb2dsZSIsInByb3ZpZGVycyI6WyJnb29nbGUiXX0sInVzZXJfbWV0YWRhdGEiOnsiYXZhdGFyX3VybCI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hL0FDZzhvY0tWT2ZyTDlHVEJHSXo1ejRxR0RhSGJ3ZGgyeVR4QlJiVUoyVWhPMEhOXzVpT1E9czk2LWMiLCJlbWFpbCI6InNvZGhpLmtyaXNoMDVAZ21haWwuY29tIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsImZ1bGxfbmFtZSI6IktyaXNoIFNvZGhpIiwiaXNzIjoiaHR0cHM6Ly9hY2NvdW50cy5nb29nbGUuY29tIiwibmFtZSI6IktyaXNoIFNvZGhpIiwicGhvbmVfdmVyaWZpZWQiOmZhbHNlLCJwaWN0dXJlIjoiaHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jS1ZPZnJMOUdUQkdJejV6NHFHRGFIYndkaDJ5VHhCUmJVSjJVaE8wSE5fNWlPUT1zOTYtYyIsInByb3ZpZGVyX2lkIjoiMTE1MTU1ODg1NTUyODEyNjEyODAwIiwic3ViIjoiMTE1MTU1ODg1NTUyODEyNjEyODAwIn0sInJvbGUiOiJhdXRoZW50aWNhdGVkIiwiYWFsIjoiYWFsMSIsImFtciI6W3sibWV0aG9kIjoib2F1dGgiLCJ0aW1lc3RhbXAiOjE3NjA2NDM3ODR9XSwic2Vzc2lvbl9pZCI6ImRhMDQ3YjczLTA0OGEtNDRjZi1hMGZkLWMzNDUxNzI3N2RkOCIsImlzX2Fub255bW91cyI6ZmFsc2V9.PVoL6_o3qTuj4RyKtoznwJT9MXp0p1vFSYTRkQSJ01s'
+2025-10-17 15:52:09,373 - app.middleware.auth - INFO - Token is :
+{'iss': 'https://esyacypmdvymgbkrnwuh.supabase.co/auth/v1', 'sub': 'dbe63367-caac-4e90-85c6-83ff30c3e04f', 'aud': 'authenticated', 'exp': 1760698372, 'iat': 1760694772, 'email': 'sodhi.krish05@gmail.com', 'phone': '', 'app_metadata': {'provider': 'google', 'providers': ['google']}, 'user_metadata': {'avatar_url': 'https://lh3.googleusercontent.com/a/ACg8ocKVOfrL9GTBGIz5z4qGDaHbwdh2yTxBRbUJ2UhO0HN_5iOQ=s96-c', 'email': 'sodhi.krish05@gmail.com', 'email_verified': True, 'full_name': 'Krish Sodhi', 'iss': 'https://accounts.google.com', 'name': 'Krish Sodhi', 'phone_verified': False, 'picture': 'https://lh3.googleusercontent.com/a/ACg8ocKVOfrL9GTBGIz5z4qGDaHbwdh2yTxBRbUJ2UhO0HN_5iOQ=s96-c', 'provider_id': '115155885552812612800', 'sub': '115155885552812612800'}, 'role': 'authenticated', 'aal': 'aal1', 'amr': [{'method': 'oauth', 'timestamp': 1760643784}], 'session_id': 'da047b73-048a-44cf-a0fd-c34517277dd8', 'is_anonymous': False}
+2025-10-17 15:52:09,376 - app.middleware.rate_limiter - INFO - [ENDPOINT] : /upload_desc
+2025-10-17 15:52:09,791 - httpx - INFO - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/user_subscriptions?select=%2A%2Csubscription_tiers%28%2A%29&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f&status=eq.active&order=subscription_start.desc&limit=1 "HTTP/2 200 OK"
+2025-10-17 15:52:09,805 - app.middleware.rate_limiter - INFO - [CURRENT REQUESTS] : 8
+2025-10-17 15:52:09,806 - app.middleware.rate_limiter - INFO - [TIER LIMIT] : 10000
+2025-10-17 15:52:09,807 - app.middleware.rate_limiter - INFO - [REMAINING REQUESTS] : 9992
+2025-10-17 15:52:10,420 - app.middleware.auth - INFO - Token is :
+{'iss': 'https://esyacypmdvymgbkrnwuh.supabase.co/auth/v1', 'sub': 'dbe63367-caac-4e90-85c6-83ff30c3e04f', 'aud': 'authenticated', 'exp': 1760698372, 'iat': 1760694772, 'email': 'sodhi.krish05@gmail.com', 'phone': '', 'app_metadata': {'provider': 'google', 'providers': ['google']}, 'user_metadata': {'avatar_url': 'https://lh3.googleusercontent.com/a/ACg8ocKVOfrL9GTBGIz5z4qGDaHbwdh2yTxBRbUJ2UhO0HN_5iOQ=s96-c', 'email': 'sodhi.krish05@gmail.com', 'email_verified': True, 'full_name': 'Krish Sodhi', 'iss': 'https://accounts.google.com', 'name': 'Krish Sodhi', 'phone_verified': False, 'picture': 'https://lh3.googleusercontent.com/a/ACg8ocKVOfrL9GTBGIz5z4qGDaHbwdh2yTxBRbUJ2UhO0HN_5iOQ=s96-c', 'provider_id': '115155885552812612800', 'sub': '115155885552812612800'}, 'role': 'authenticated', 'aal': 'aal1', 'amr': [{'method': 'oauth', 'timestamp': 1760643784}], 'session_id': 'da047b73-048a-44cf-a0fd-c34517277dd8', 'is_anonymous': False}
+2025-10-17 15:52:10,421 - app.classes.ConnectionManager - INFO - User verified
+2025-10-17 15:52:10,439 - app.classes.ConnectionManager - INFO - [INFO] Client connected: Wvz2L7AME8dk3er6G3plaLetADLHJvpYBIC_gouw740
+2025-10-17 15:52:10,469 - app.middleware.auth - INFO - Token is :
+{'iss': 'https://esyacypmdvymgbkrnwuh.supabase.co/auth/v1', 'sub': 'dbe63367-caac-4e90-85c6-83ff30c3e04f', 'aud': 'authenticated', 'exp': 1760698372, 'iat': 1760694772, 'email': 'sodhi.krish05@gmail.com', 'phone': '', 'app_metadata': {'provider': 'google', 'providers': ['google']}, 'user_metadata': {'avatar_url': 'https://lh3.googleusercontent.com/a/ACg8ocKVOfrL9GTBGIz5z4qGDaHbwdh2yTxBRbUJ2UhO0HN_5iOQ=s96-c', 'email': 'sodhi.krish05@gmail.com', 'email_verified': True, 'full_name': 'Krish Sodhi', 'iss': 'https://accounts.google.com', 'name': 'Krish Sodhi', 'phone_verified': False, 'picture': 'https://lh3.googleusercontent.com/a/ACg8ocKVOfrL9GTBGIz5z4qGDaHbwdh2yTxBRbUJ2UhO0HN_5iOQ=s96-c', 'provider_id': '115155885552812612800', 'sub': '115155885552812612800'}, 'role': 'authenticated', 'aal': 'aal1', 'amr': [{'method': 'oauth', 'timestamp': 1760643784}], 'session_id': 'da047b73-048a-44cf-a0fd-c34517277dd8', 'is_anonymous': False}
+2025-10-17 15:52:10,471 - app.classes.ConnectionManager - INFO - User verified
+2025-10-17 15:52:10,477 - app.classes.ConnectionManager - INFO - [INFO] Client connected: Wvz2L7AME8dk3er6G3plaLetADLHJvpYBIC_gouw740
+2025-10-17 15:52:15,252 - app.classes.ConnectionManager - INFO - [INFO] Client disconnected: Wvz2L7AME8dk3er6G3plaLetADLHJvpYBIC_gouw740
+2025-10-17 15:52:15,672 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2025-10-17 15:52:15,676 - app.routes.Interview_routes - INFO - Transcription time:0.42245919999550097
+2025-10-17 15:52:15,677 - app.routes.Interview_routes - INFO - The text is: Hello, hello.
+2025-10-17 15:52:16,265 - httpx - INFO - HTTP Request: POST https://api.cerebras.ai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-17 15:52:16,321 - app.routes.Interview_routes - INFO - Response time:0.642759299982572
+2025-10-17 15:52:16,687 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/audio/speech "HTTP/1.1 200 OK"
+2025-10-17 15:52:17,912 - app.routes.Interview_routes - INFO - [TIME]:TTS time - 1.5789333000138868
+2025-10-17 15:52:17,913 - app.routes.Interview_routes - INFO - [TIME] Total Time -> 2.659s
+2025-10-17 15:54:27,497 - app.classes.ConnectionManager - INFO - [INFO] Client disconnected: Wvz2L7AME8dk3er6G3plaLetADLHJvpYBIC_gouw740
+2025-10-17 15:54:27,498 - app.classes.ConnectionManager - INFO - [INFO] Client disconnected: Wvz2L7AME8dk3er6G3plaLetADLHJvpYBIC_gouw740
+2025-10-17 15:54:27,501 - app.classes.ConnectionManager - INFO - [INFO] Client disconnected: Wvz2L7AME8dk3er6G3plaLetADLHJvpYBIC_gouw740
+2025-10-17 15:54:27,502 - app.classes.ConnectionManager - INFO - [INFO] Client disconnected: Wvz2L7AME8dk3er6G3plaLetADLHJvpYBIC_gouw740
+2025-10-17 15:54:28,477 - app.middleware.auth - INFO - Token is :
+{'iss': 'https://esyacypmdvymgbkrnwuh.supabase.co/auth/v1', 'sub': 'dbe63367-caac-4e90-85c6-83ff30c3e04f', 'aud': 'authenticated', 'exp': 1760698372, 'iat': 1760694772, 'email': 'sodhi.krish05@gmail.com', 'phone': '', 'app_metadata': {'provider': 'google', 'providers': ['google']}, 'user_metadata': {'avatar_url': 'https://lh3.googleusercontent.com/a/ACg8ocKVOfrL9GTBGIz5z4qGDaHbwdh2yTxBRbUJ2UhO0HN_5iOQ=s96-c', 'email': 'sodhi.krish05@gmail.com', 'email_verified': True, 'full_name': 'Krish Sodhi', 'iss': 'https://accounts.google.com', 'name': 'Krish Sodhi', 'phone_verified': False, 'picture': 'https://lh3.googleusercontent.com/a/ACg8ocKVOfrL9GTBGIz5z4qGDaHbwdh2yTxBRbUJ2UhO0HN_5iOQ=s96-c', 'provider_id': '115155885552812612800', 'sub': '115155885552812612800'}, 'role': 'authenticated', 'aal': 'aal1', 'amr': [{'method': 'oauth', 'timestamp': 1760643784}], 'session_id': 'da047b73-048a-44cf-a0fd-c34517277dd8', 'is_anonymous': False}
+2025-10-17 15:54:28,479 - app.classes.ConnectionManager - INFO - User verified
+2025-10-17 15:54:28,489 - app.classes.ConnectionManager - INFO - [INFO] Client connected: Wvz2L7AME8dk3er6G3plaLetADLHJvpYBIC_gouw740
+2025-10-17 15:54:28,527 - app.middleware.auth - INFO - Token is :
+{'iss': 'https://esyacypmdvymgbkrnwuh.supabase.co/auth/v1', 'sub': 'dbe63367-caac-4e90-85c6-83ff30c3e04f', 'aud': 'authenticated', 'exp': 1760698372, 'iat': 1760694772, 'email': 'sodhi.krish05@gmail.com', 'phone': '', 'app_metadata': {'provider': 'google', 'providers': ['google']}, 'user_metadata': {'avatar_url': 'https://lh3.googleusercontent.com/a/ACg8ocKVOfrL9GTBGIz5z4qGDaHbwdh2yTxBRbUJ2UhO0HN_5iOQ=s96-c', 'email': 'sodhi.krish05@gmail.com', 'email_verified': True, 'full_name': 'Krish Sodhi', 'iss': 'https://accounts.google.com', 'name': 'Krish Sodhi', 'phone_verified': False, 'picture': 'https://lh3.googleusercontent.com/a/ACg8ocKVOfrL9GTBGIz5z4qGDaHbwdh2yTxBRbUJ2UhO0HN_5iOQ=s96-c', 'provider_id': '115155885552812612800', 'sub': '115155885552812612800'}, 'role': 'authenticated', 'aal': 'aal1', 'amr': [{'method': 'oauth', 'timestamp': 1760643784}], 'session_id': 'da047b73-048a-44cf-a0fd-c34517277dd8', 'is_anonymous': False}
+2025-10-17 15:54:28,533 - app.classes.ConnectionManager - INFO - User verified
+2025-10-17 15:54:28,549 - app.classes.ConnectionManager - INFO - [INFO] Client connected: Wvz2L7AME8dk3er6G3plaLetADLHJvpYBIC_gouw740
+2025-10-17 15:54:31,599 - app.classes.ConnectionManager - INFO - [INFO] Client disconnected: Wvz2L7AME8dk3er6G3plaLetADLHJvpYBIC_gouw740
+2025-10-17 15:54:31,874 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2025-10-17 15:54:31,877 - app.routes.Interview_routes - INFO - Transcription time:0.2764303000003565
+2025-10-17 15:54:31,878 - app.routes.Interview_routes - INFO - The text is: Hello, hello, can you hear me?
+2025-10-17 15:54:32,385 - httpx - INFO - HTTP Request: POST https://api.cerebras.ai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-17 15:54:32,390 - app.routes.Interview_routes - INFO - Response time:0.5116221999924164
+2025-10-17 15:54:32,759 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/audio/speech "HTTP/1.1 200 OK"
+2025-10-17 15:54:33,800 - app.routes.Interview_routes - INFO - [TIME]:TTS time - 1.3939559000136796
+2025-10-17 15:54:33,800 - app.routes.Interview_routes - INFO - [TIME] Total Time -> 2.199s
+2025-10-17 15:54:34,363 - app.classes.ConnectionManager - INFO - [INFO] Client disconnected: Wvz2L7AME8dk3er6G3plaLetADLHJvpYBIC_gouw740
+2025-10-17 15:54:34,363 - app.classes.ConnectionManager - INFO - [INFO] Client disconnected: Wvz2L7AME8dk3er6G3plaLetADLHJvpYBIC_gouw740
+2025-10-17 15:54:34,365 - app.classes.ConnectionManager - INFO - [INFO] Client disconnected: Wvz2L7AME8dk3er6G3plaLetADLHJvpYBIC_gouw740
+2025-10-17 15:54:34,366 - app.classes.ConnectionManager - INFO - [INFO] Client disconnected: Wvz2L7AME8dk3er6G3plaLetADLHJvpYBIC_gouw740
+2025-10-17 15:54:51,416 - app.middleware.auth - INFO - Token is :
+{'iss': 'https://esyacypmdvymgbkrnwuh.supabase.co/auth/v1', 'sub': 'dbe63367-caac-4e90-85c6-83ff30c3e04f', 'aud': 'authenticated', 'exp': 1760698372, 'iat': 1760694772, 'email': 'sodhi.krish05@gmail.com', 'phone': '', 'app_metadata': {'provider': 'google', 'providers': ['google']}, 'user_metadata': {'avatar_url': 'https://lh3.googleusercontent.com/a/ACg8ocKVOfrL9GTBGIz5z4qGDaHbwdh2yTxBRbUJ2UhO0HN_5iOQ=s96-c', 'email': 'sodhi.krish05@gmail.com', 'email_verified': True, 'full_name': 'Krish Sodhi', 'iss': 'https://accounts.google.com', 'name': 'Krish Sodhi', 'phone_verified': False, 'picture': 'https://lh3.googleusercontent.com/a/ACg8ocKVOfrL9GTBGIz5z4qGDaHbwdh2yTxBRbUJ2UhO0HN_5iOQ=s96-c', 'provider_id': '115155885552812612800', 'sub': '115155885552812612800'}, 'role': 'authenticated', 'aal': 'aal1', 'amr': [{'method': 'oauth', 'timestamp': 1760643784}], 'session_id': 'da047b73-048a-44cf-a0fd-c34517277dd8', 'is_anonymous': False}
+2025-10-17 15:54:51,418 - app.classes.ConnectionManager - INFO - User verified
+2025-10-17 15:54:51,441 - app.classes.ConnectionManager - INFO - [INFO] Client connected: Wvz2L7AME8dk3er6G3plaLetADLHJvpYBIC_gouw740
+2025-10-17 15:54:51,474 - app.middleware.auth - INFO - Token is :
+{'iss': 'https://esyacypmdvymgbkrnwuh.supabase.co/auth/v1', 'sub': 'dbe63367-caac-4e90-85c6-83ff30c3e04f', 'aud': 'authenticated', 'exp': 1760698372, 'iat': 1760694772, 'email': 'sodhi.krish05@gmail.com', 'phone': '', 'app_metadata': {'provider': 'google', 'providers': ['google']}, 'user_metadata': {'avatar_url': 'https://lh3.googleusercontent.com/a/ACg8ocKVOfrL9GTBGIz5z4qGDaHbwdh2yTxBRbUJ2UhO0HN_5iOQ=s96-c', 'email': 'sodhi.krish05@gmail.com', 'email_verified': True, 'full_name': 'Krish Sodhi', 'iss': 'https://accounts.google.com', 'name': 'Krish Sodhi', 'phone_verified': False, 'picture': 'https://lh3.googleusercontent.com/a/ACg8ocKVOfrL9GTBGIz5z4qGDaHbwdh2yTxBRbUJ2UhO0HN_5iOQ=s96-c', 'provider_id': '115155885552812612800', 'sub': '115155885552812612800'}, 'role': 'authenticated', 'aal': 'aal1', 'amr': [{'method': 'oauth', 'timestamp': 1760643784}], 'session_id': 'da047b73-048a-44cf-a0fd-c34517277dd8', 'is_anonymous': False}
+2025-10-17 15:54:51,475 - app.classes.ConnectionManager - INFO - User verified
+2025-10-17 15:54:51,480 - app.classes.ConnectionManager - INFO - [INFO] Client connected: Wvz2L7AME8dk3er6G3plaLetADLHJvpYBIC_gouw740
+2025-10-17 15:54:56,739 - app.classes.ConnectionManager - INFO - [INFO] Client disconnected: Wvz2L7AME8dk3er6G3plaLetADLHJvpYBIC_gouw740
+2025-10-17 15:54:57,493 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2025-10-17 15:54:57,498 - app.routes.Interview_routes - INFO - Transcription time:0.7579993999970611
+2025-10-17 15:54:57,499 - app.routes.Interview_routes - INFO - The text is: Hello, can you hear me?
+2025-10-17 15:54:57,520 - app.routes.Interview_routes - ERROR - Traceback (most recent call last):
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\app\routes\Interview_routes.py", line 156, in process_audio_data
+    resume = data["resume"]
+             ~~~~^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+Traceback (most recent call last):
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\app\routes\Interview_routes.py", line 156, in process_audio_data
+    resume = data["resume"]
+             ~~~~^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+2025-10-17 15:54:57,524 - app.routes.Interview_routes - INFO - [TIME] Total Time -> 0.784s
+2025-10-17 15:55:22,955 - app.classes.ConnectionManager - INFO - [INFO] Client disconnected: Wvz2L7AME8dk3er6G3plaLetADLHJvpYBIC_gouw740
+2025-10-17 15:55:22,959 - app.classes.ConnectionManager - INFO - [INFO] Client disconnected: Wvz2L7AME8dk3er6G3plaLetADLHJvpYBIC_gouw740
+2025-10-17 16:05:03,833 - app.classes.ConnectionManager - INFO - [INFO] Client disconnected: Wvz2L7AME8dk3er6G3plaLetADLHJvpYBIC_gouw740
+2025-10-17 16:05:03,869 - app.classes.ConnectionManager - INFO - [INFO] Client disconnected: Wvz2L7AME8dk3er6G3plaLetADLHJvpYBIC_gouw740

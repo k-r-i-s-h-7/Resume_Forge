@@ -2,44 +2,45 @@
 ---
 
 # 🔄 Current Tasks :- 
+
+### 🎯 Final Pre-launch updates:- 
+
+- Interview format:- 
+
+   - Manish Sir as interviewer 
+   
+
+- Essentials:- 
+   - Async everyhing 
+   - Session id verification 
+   - session_id in header
+   - Fix UI 
+   - Supabase protections 
+   - Update Database
+
+- Timestamping in interview responses 
+
+- Grade resume 
+
+
 ### 🎯 Features :- 
 
 
-
-
-- Session expiry setup
-
-- Specialise redis keys for interviews, etc
-
-- Database async calls with thread pooling
+- Session expiry setup - only frontend remaining 
 
 - Make Everything Async 
 
-- Posture recognition 
-
 - Interviewer: 
-   - More human like interaction 
+   - More interactive Questioning with advanced reasoning (can repeat questions, etc) 
+   - Canvas (Look into this) 
    - Use video taken from a middle-aged man (Parmar sir if possible) 
    - Likely one of your contacts 
 
+- Improved Grading: 
 
-
-- Resume builder optimised / Not possible now 
-
-- Resume Optimiser 
-   - Recommends Courses to do 
-   - Searches for internships :- LinkedIn, Reddit etc ( Upcoming ) 
-   - Searches for job listings also 
-
-- ATS tracker 
-
-- Payment system 
-   - Webhook for Database updates
-
-- Canvas tool 
-
-- Dynamic API
-
+   - Segmented parts for knowledge etc 
+   - Speech based confidence - (Not possible right now) 
+   - Posture analysis 
 
 ### 🏗️ Architecture :- 
 
@@ -48,6 +49,7 @@
 ### 💬 Frontend :- 
 
 - **Click instead of hold for recording** 
+
 - **More  realistic interviewer** 
 - **Improve UI design** 
 
@@ -99,9 +101,22 @@
 
 ---
 
-# 🔜 Upcoming Tasks  
+# 🔜 Upcoming Features for later
 
 ### 🎯 Features  
+
+
+- Resume builder optimised / Not possible now 
+
+- Resume Optimiser 
+   - Recommends Courses to do 
+   - Searches for internships :- LinkedIn, Reddit etc ( Upcoming ) 
+   - Searches for job listings also 
+
+- ATS tracker 
+
+- Payment system 
+   - Webhook for Database updates
 
 
 

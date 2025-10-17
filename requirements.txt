@@ -27,3 +27,5 @@ numpy
 python-multipart
 murf
 redis
+prometheus-client
+razorpay

@@ -18,6 +18,7 @@ const SessionSetup: React.FC<SessionSetupProps> = ({
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [status, setStatus] = useState("Initializing session...");
   const [isCreatingSession, setIsCreatingSession] = useState(true);
+  const [remainingSessions,setRemainingSessions] = useState(0);
   
   const navigate = useNavigate();
   const { user } = useAuth();
@@ -50,6 +51,7 @@ const SessionSetup: React.FC<SessionSetupProps> = ({
         const data = await response.json();
         setSessionId(data.session_id);
         setStatus("Session created - Ready to setup interview");
+        setRemainingSessions(data.remaining)
       } else {
         setStatus(`Failed to create session: ${response.status}`);
       }
@@ -64,6 +66,13 @@ const SessionSetup: React.FC<SessionSetupProps> = ({
   const handleResumeUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file && file.type === 'application/pdf') {
+      const MAX_SIZE = 30 * 1024 * 1024; 
+
+      if (file.size > MAX_SIZE) {
+        alert("File size must be less than 2MB!");
+        event.target.value = "";
+        return;
+      }
       setResumeFile(file);
       uploadResume(file);
     } else if (file) {
@@ -252,6 +261,9 @@ const SessionSetup: React.FC<SessionSetupProps> = ({
                   <Clock className="w-4 h-4" />
                   <span className="text-sm">Started: {formatTime(sessionStartTime)}</span>
                 </div>
+                <div className="flex items-center space-x-2 text-white">
+                  <span className="text-sm">Sessions Remaining: {remainingSessions}</span>
+                </div>
               </div>
             </div>
           </div>
@@ -295,6 +307,7 @@ const SessionSetup: React.FC<SessionSetupProps> = ({
                     onChange={handleResumeUpload}
                     className="hidden"
                     disabled={isUploadingResume}
+                    
                   />
                 </label>
               )}

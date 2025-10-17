@@ -55,7 +55,7 @@ const Dashboard = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-blue-500">
+    <div className="min-h-screen bg-sky-500">
       <div className="min-h-screen bg-black/10 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto px-6 py-16">
           {/* Header */}
