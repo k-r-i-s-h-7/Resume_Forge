@@ -29,7 +29,7 @@ def verify_jwt_token(token: str) -> dict:
                 "verify_aud":True
                 },  
         )
-        logger.info(f"Token is :\n{payload}")
+        # logger.info(f"Token is :\n{payload}")
         return payload
     except PyJWTError as e:
         logger.exception(f"Invalid token: {str(e)}")
@@ -44,7 +44,7 @@ oauth2_scheme=HTTPBearer()
 
 async def get_current_user(token = Depends(oauth2_scheme)):
     
-    logger.info(f"Token received by FastAPI:{str(token)}")
+    # logger.info(f"Token received by FastAPI:{str(token)}")
     try:
         user = verify_jwt_token(token.credentials)
         return user

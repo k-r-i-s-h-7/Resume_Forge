@@ -2,6 +2,26 @@ import logging
 import sys
 from pathlib import Path
 import os
+import colorlog
+import re
+# Create a color formatter
+log_colors = {
+    'DEBUG': 'cyan',
+    'INFO': 'green',
+    'WARNING': 'yellow',
+    'ERROR': 'red',
+    'CRITICAL': 'bold_red',
+}
+GREEN = "\033[92m"
+RESET = "\033[0m"
+class PartialColorFormatter(colorlog.ColoredFormatter):
+    def format(self, record):
+        message = super().format(record)
+        # Color only INFO and 200 OK
+        message = re.sub(r'INFO', f'{GREEN}INFO{RESET}', message)
+        message = re.sub(r'200 OK', f'{GREEN}200 OK{RESET}', message)
+        return message
+
 
 def setup_logging():
     """Working logging setup with both console and file"""
@@ -13,8 +33,9 @@ def setup_logging():
     
     logging.getLogger().handlers = []
     
-    formatter = logging.Formatter(
-        '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+    formatter = PartialColorFormatter(
+        "%(log_color)s%(levelname)s: %(name)s  - %(message)s - %(asctime)s ",
+        log_colors=log_colors
     )
     
     console_handler = logging.StreamHandler(sys.stdout)

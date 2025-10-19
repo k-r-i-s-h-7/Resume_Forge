@@ -228,16 +228,16 @@ Your goal: provide a **short, structured, and professional** assessment.
 
 ### Evaluation Criteria:
      
-1. **Overall Rating (0-10)**
+1. **Overall Rating (0-5)**
      
-2. **Confidence (0-10)**
+2. **Confidence (0-5)**
      
-3. **Knowledge (0-10)**
+3. **Knowledge (0-5)**
      
 4. **Selected:** True/False
      
 5. **Question-by-Question Summary:**
-   - Question: (short version)
+   - Question: Show exact question
    - Expected Answer: (1 line summary of what a strong answer should include)
    - Main Flaw: (1 short line — what was missing or weak)
    - Confidence/Behavior: (brief observation)

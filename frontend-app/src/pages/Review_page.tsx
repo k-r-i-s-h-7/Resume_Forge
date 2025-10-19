@@ -29,6 +29,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/utils/SupabaseClient';
+import remarkGfm from 'remark-gfm'
 
 const SessionResultPage = () => {
   const location = useLocation();
@@ -360,7 +361,7 @@ const SessionResultPage = () => {
             </div>
             <div className="bg-black/20 backdrop-blur-sm rounded-2xl p-8 text-white border border-white/10">
               <div className="prose prose-invert prose-lg max-w-none">
-                <ReactMarkdown>
+                <ReactMarkdown remarkPlugins={[remarkGfm]}>
                   {Feedback || "No feedback provided."}
                 </ReactMarkdown>
               </div>
@@ -442,34 +443,39 @@ const SessionResultPage = () => {
         )}
 
         {/* Enhanced Action Buttons */}
-        <div className="max-w-6xl mx-auto mb-8">
-          <div className="bg-white/10 backdrop-blur-xl rounded-3xl p-8 border border-white/20 shadow-2xl">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <button
-                onClick={handleDownloadResults}
-                className="flex items-center justify-center space-x-3 px-8 py-4 bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white rounded-2xl font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg"
-              >
-                <Download className="w-5 h-5" />
-                <span>Download Results</span>
-              </button>
-              
-              <button
-                onClick={() => navigate('/')}
-                className="flex items-center justify-center space-x-3 px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white rounded-2xl font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg"
-              >
-                <RotateCcw className="w-5 h-5" />
-                <span>New Interview</span>
-              </button>
-              
-              <button
-                onClick={() => navigate('/dashboard')}
-                className="flex items-center justify-center space-x-3 px-8 py-4 bg-gradient-to-r from-violet-500 to-purple-600 hover:from-violet-600 hover:to-purple-700 text-white rounded-2xl font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg"
-              >
-                <Home className="w-5 h-5" />
-                <span>Dashboard</span>
-              </button>
-            </div>
-          </div>
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <button
+            onClick={handleDownloadResults}
+            className="flex items-center justify-center space-x-3 px-8 py-4 bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white rounded-2xl font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg"
+          >
+            <Download className="w-5 h-5" />
+            <span>Download Results</span>
+          </button>
+          
+          {/* Add this new button */}
+          <button
+            onClick={() => navigate('/conversation-history', { state: { sessionId } })}
+            className="flex items-center justify-center space-x-3 px-8 py-4 bg-gradient-to-r from-purple-500 to-pink-600 hover:from-purple-600 hover:to-pink-700 text-white rounded-2xl font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg"
+          >
+            <MessageSquare className="w-5 h-5" />
+            <span>View Conversation</span>
+          </button>
+          
+          <button
+            onClick={() => navigate('/')}
+            className="flex items-center justify-center space-x-3 px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white rounded-2xl font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg"
+          >
+            <RotateCcw className="w-5 h-5" />
+            <span>New Interview</span>
+          </button>
+          
+          <button
+            onClick={() => navigate('/dashboard')}
+            className="flex items-center justify-center space-x-3 px-8 py-4 bg-gradient-to-r from-violet-500 to-purple-600 hover:from-violet-600 hover:to-purple-700 text-white rounded-2xl font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg"
+          >
+            <Home className="w-5 h-5" />
+            <span>Dashboard</span>
+          </button>
         </div>
 
         {/* Enhanced Footer */}

@@ -34,7 +34,7 @@ class Reviewer:
         self.chain = self.prompt | self.model.with_structured_output(Review)
         
     
-    async def get_review(self,data):
+    async def create_review(self,data):
         resume = data["resume"]
         history = data["conversation_history"]
         async with timeout(30):
@@ -42,13 +42,16 @@ class Reviewer:
         self.review = res
         logger.info(res)
         return res
-    async def store_DB(self, user_id:str, session_id:str):
+    async def store_DB(self, user_id:str, session_id:str,review:dict):
 
-        Rating = self.review.get("Rating")
-        Confidence = self.review.get("Confidence")
-        Knowledge=self.review.get("Knowledge")
-        Selected = self.review.get("Selected")
-        Feedback=self.review.get("Feedback")
+        Rating = review.get("Rating")
+        Confidence = review.get("Confidence")
+        Knowledge=review.get("Knowledge")
+        Selected = review.get("Selected")
+        Feedback=review.get("Feedback")
+        Questions = review.get("QuestionBreakdown")
+        await insert_interview_review(session_id=session_id,user_id=user_id,rating=Rating,selected=Selected,confidence=Confidence, knowledge=Knowledge,note=Feedback,question_breakdown=Questions)
 
-        await insert_interview_review(user_id=user_id,rating=Rating,selected=Selected,confidence=Confidence, knowledge=Knowledge,note=Feedback)
-
+    
+    # async def get_review(self, user_id, session_id):
+         

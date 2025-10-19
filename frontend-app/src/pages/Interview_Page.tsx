@@ -2,6 +2,7 @@ import React, { useState, useRef, useCallback, useEffect } from 'react';
 import { Mic, MicOff, Trash2, Volume2, VolumeX, ArrowLeft } from 'lucide-react';
 import { useNavigate, useLocation } from "react-router-dom";
 import { supabase } from '@/utils/SupabaseClient';
+
 interface LocationState {
   sessionId: string;
   serverUrl: string;
@@ -14,6 +15,7 @@ const InterviewPage: React.FC = () => {
   const [isPlaying, setIsPlaying] = useState(false);
   const [status, setStatus] = useState("Connecting to interview session...");
   const [isConnected, setIsConnected] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -52,33 +54,73 @@ const InterviewPage: React.FC = () => {
     try {
       const { data: sessionData } = await supabase.auth.getSession();
       const accessToken = sessionData.session?.access_token;
-      const wsUrl = serverUrl.replace('http://', 'ws://').replace('https://', 'wss://');
-      const ws = new WebSocket(`${wsUrl}/interview/${sessionId}?token=${accessToken}`);
       
+      if (!accessToken) {
+        setStatus("Authentication failed: No token found");
+        return;
+      }
+
+      const wsUrl = serverUrl.replace('http://', 'ws://').replace('https://', 'wss://');
+      const ws = new WebSocket(`${wsUrl}/interview/${sessionId}`);
+      websocketRef.current = ws;
+      
+      let authenticated = false;
+
       ws.onopen = () => {
-        console.log('WebSocket connected');
-        setIsConnected(true);
-        setStatus("Connected - Press and hold SPACE to talk");
+        console.log('WebSocket connected, authenticating...');
+        setStatus("Authenticating...");
+        
+        // Send authentication as first message
+        ws.send(JSON.stringify({
+          type: 'auth',
+          token: accessToken
+        }));
       };
 
       ws.onmessage = async (event) => {
-        if (event.data instanceof Blob) {
-          // Received audio response
-          await playAudio(event.data);
+        if (typeof event.data === 'string') {
+          // Handle text messages (authentication responses)
+          try {
+            const data = JSON.parse(event.data);
+            
+            if (data.type === 'auth_success') {
+              console.log('Authentication successful');
+              authenticated = true;
+              setIsAuthenticated(true);
+              setIsConnected(true);
+              setStatus("Connected - Press SPACE to start/stop recording");
+            } else if (data.type === 'auth_failed') {
+              console.error('Authentication failed');
+              setStatus("Authentication failed - Please refresh the page");
+              ws.close();
+            }
+          } catch (e) {
+            console.error('Error parsing message:', e);
+          }
+        } else if (event.data instanceof Blob) {
+          // Only process audio if we're authenticated
+          if (authenticated) {
+            await playAudio(event.data);
+          }
         }
       };
 
-      ws.onclose = () => {
-        console.log('WebSocket disconnected');
+      ws.onclose = (event) => {
+        console.log('WebSocket disconnected:', event.code, event.reason);
         setIsConnected(false);
-        setStatus("Disconnected - Attempting to reconnect...");
+        setIsAuthenticated(false);
         
-        // Attempt to reconnect after a delay
-        setTimeout(() => {
-          if (websocketRef.current?.readyState === WebSocket.CLOSED) {
-            connectWebSocket();
-          }
-        }, 3000);
+        if (event.code === 4401 || event.code === 4403) {
+          setStatus("Authentication failed - Please refresh the page");
+        } else {
+          setStatus("Disconnected - Attempting to reconnect...");
+          // Attempt to reconnect after a delay
+          setTimeout(() => {
+            if (websocketRef.current?.readyState === WebSocket.CLOSED) {
+              connectWebSocket();
+            }
+          }, 3000);
+        }
       };
 
       ws.onerror = (error) => {
@@ -86,9 +128,8 @@ const InterviewPage: React.FC = () => {
         setStatus("Connection error");
       };
 
-      websocketRef.current = ws;
     } catch (error) {
-      console.error('Error connecting WebSocket:', error);
+      console.error('WebSocket connection failed:', error);
       setStatus("Failed to connect");
     }
   };
@@ -98,6 +139,8 @@ const InterviewPage: React.FC = () => {
       websocketRef.current.close();
       websocketRef.current = null;
     }
+    setIsConnected(false);
+    setIsAuthenticated(false);
   };
 
   // Initialize audio context
@@ -111,35 +154,33 @@ const InterviewPage: React.FC = () => {
     };
   }, []);
 
-  // Keyboard event handlers
+  // Keyboard event handlers - changed to toggle mode
   const handleKeyDown = useCallback((event: KeyboardEvent) => {
-    if (event.code === 'Space' && !event.repeat && !isRecording && !isPlaying && isConnected) {
+    if (event.code === 'Space' && !event.repeat && !isPlaying && isAuthenticated) {
       event.preventDefault();
-      startRecording();
+      
+      if (!isRecording) {
+        // Start recording if not already recording
+        startRecording();
+      } else {
+        // Stop recording if currently recording
+        stopRecording();
+      }
     }
-  }, [isRecording, isPlaying, isConnected]);
-
-  const handleKeyUp = useCallback((event: KeyboardEvent) => {
-    if (event.code === 'Space' && isRecording && isConnected) {
-      event.preventDefault();
-      stopRecording();
-    }
-  }, [isRecording, isConnected]);
+  }, [isRecording, isPlaying, isAuthenticated]);
 
   // Add keyboard listeners
   useEffect(() => {
     window.addEventListener('keydown', handleKeyDown);
-    window.addEventListener('keyup', handleKeyUp);
     
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
-      window.removeEventListener('keyup', handleKeyUp);
     };
-  }, [handleKeyDown, handleKeyUp]);
+  }, [handleKeyDown]);
 
   const startRecording = async () => {
-    if (!websocketRef.current || websocketRef.current.readyState !== WebSocket.OPEN) {
-      setStatus("Not connected to server");
+    if (!websocketRef.current || websocketRef.current.readyState !== WebSocket.OPEN || !isAuthenticated) {
+      setStatus("Not authenticated or connected to server");
       return;
     }
 
@@ -175,7 +216,7 @@ const InterviewPage: React.FC = () => {
         
         // Convert blob to array buffer and send via WebSocket
         const arrayBuffer = await audioBlob.arrayBuffer();
-        if (websocketRef.current && websocketRef.current.readyState === WebSocket.OPEN) {
+        if (websocketRef.current && websocketRef.current.readyState === WebSocket.OPEN && isAuthenticated) {
           websocketRef.current.send(arrayBuffer);
         }
         
@@ -185,11 +226,11 @@ const InterviewPage: React.FC = () => {
 
       mediaRecorder.start();
       setIsRecording(true);
-      setStatus("Recording... (Release SPACE to send)");
+      setStatus("Recording... (Press SPACE to stop)");
 
     } catch (error) {
       console.error('Error accessing microphone:', error);
-      setStatus(`Microphone error: ${error}`);
+      setStatus(`Microphone error: ${error instanceof Error ? error.message : 'Unknown error'}`);
     }
   };
 
@@ -204,7 +245,7 @@ const InterviewPage: React.FC = () => {
   const playAudio = async (audioBlob: Blob) => {
     try {
       setIsPlaying(true);
-      setStatus("Playing response...");
+      setStatus("AI is speaking...");
 
       // Stop any currently playing audio
       if (currentAudioRef.current) {
@@ -218,7 +259,7 @@ const InterviewPage: React.FC = () => {
 
       audio.onended = () => {
         setIsPlaying(false);
-        setStatus("Ready - Press and hold SPACE to talk");
+        setStatus("Ready - Press SPACE to start/stop recording");
         URL.revokeObjectURL(audioUrl);
         currentAudioRef.current = null;
       };
@@ -228,7 +269,7 @@ const InterviewPage: React.FC = () => {
         setStatus("Error playing audio");
         URL.revokeObjectURL(audioUrl);
         currentAudioRef.current = null;
-        setTimeout(() => setStatus("Ready - Press and hold SPACE to talk"), 3000);
+        setTimeout(() => setStatus("Ready - Press SPACE to start/stop recording"), 3000);
       };
 
       await audio.play();
@@ -237,7 +278,7 @@ const InterviewPage: React.FC = () => {
       console.error('Error playing audio:', error);
       setIsPlaying(false);
       setStatus("Audio playback error");
-      setTimeout(() => setStatus("Ready - Press and hold SPACE to talk"), 3000);
+      setTimeout(() => setStatus("Ready - Press SPACE to start/stop recording"), 3000);
     }
   };
 
@@ -255,8 +296,6 @@ const InterviewPage: React.FC = () => {
         body: JSON.stringify({ session_id: sessionId }),
       });
       
-      
-
       if (response.ok) {
         setStatus("Session deleted successfully");
         setTimeout(() => {
@@ -264,12 +303,12 @@ const InterviewPage: React.FC = () => {
         }, 2000);
       } else {
         setStatus(`Failed to delete session: ${response.status}`);
-        setTimeout(() => setStatus("Ready - Press and hold SPACE to talk"), 3000);
+        setTimeout(() => setStatus("Ready - Press SPACE to start/stop recording"), 3000);
       }
     } catch (error) {
       console.error('Error deleting session:', error);
       setStatus("Error deleting session");
-      setTimeout(() => setStatus("Ready - Press and hold SPACE to talk"), 3000);
+      setTimeout(() => setStatus("Ready - Press SPACE to start/stop recording"), 3000);
     }
   };
 
@@ -278,7 +317,7 @@ const InterviewPage: React.FC = () => {
       currentAudioRef.current.pause();
       currentAudioRef.current = null;
       setIsPlaying(false);
-      setStatus("Ready - Press and hold SPACE to talk");
+      setStatus("Ready - Press SPACE to start/stop recording");
     }
   };
 
@@ -324,11 +363,13 @@ const InterviewPage: React.FC = () => {
               </div>
               <div className="flex items-center space-x-4">
                 <div className={`px-3 py-1 rounded-full text-sm font-medium ${
-                  isConnected 
+                  isAuthenticated 
                     ? 'bg-green-500/20 text-green-300 border border-green-500/30' 
+                    : isConnected
+                    ? 'bg-yellow-500/20 text-yellow-300 border border-yellow-500/30'
                     : 'bg-red-500/20 text-red-300 border border-red-500/30'
                 }`}>
-                  {isConnected ? 'Connected' : 'Disconnected'}
+                  {isAuthenticated ? 'Connected' : isConnected ? 'Connecting...' : 'Disconnected'}
                 </div>
                 <div className="text-white/70 text-sm">
                   {hasResume ? '📄 Resume' : ''} {hasJobDescription ? '📋 Job Desc' : ''}
@@ -349,15 +390,17 @@ const InterviewPage: React.FC = () => {
                   ? 'bg-red-500 shadow-lg shadow-red-500/50 animate-pulse' 
                   : isPlaying 
                     ? 'bg-green-500 shadow-lg shadow-green-500/50' 
-                    : isConnected
+                    : isAuthenticated
                       ? 'bg-blue-500/20 border-2 border-blue-400'
+                      : isConnected
+                      ? 'bg-yellow-500/20 border-2 border-yellow-400'
                       : 'bg-gray-500/20 border-2 border-gray-400'
               }`}>
                 {isRecording ? (
                   <Mic className="w-6 h-6 text-white" />
                 ) : isPlaying ? (
                   <Volume2 className="w-6 h-6 text-white animate-bounce" />
-                ) : isConnected ? (
+                ) : isAuthenticated ? (
                   <MicOff className="w-6 h-6 text-blue-400" />
                 ) : (
                   <MicOff className="w-6 h-6 text-gray-400" />
@@ -365,16 +408,39 @@ const InterviewPage: React.FC = () => {
               </div>
             </div>
             
-            <div className="bg-black/30 rounded-lg p-3 mb-4">
-              <p className="text-white text-sm font-medium">{status}</p>
+            {/* All status indicators now inside the control panel */}
+            <div className={`rounded-lg p-3 mb-4 ${
+              status.includes("Processing") || status.includes("Authenticating") || status.includes("Connecting")
+                ? 'bg-blue-500/20 border border-blue-500/30'
+                : status.includes("AI is speaking")
+                ? 'bg-green-500/20 border border-green-500/30'
+                : status.includes("Disconnected") || status.includes("Failed") || status.includes("Error") || status.includes("Recording")
+                ? 'bg-red-500/20 border border-red-500/30'
+                : 'bg-black/30'
+            }`}>
+              <div className="flex items-center justify-center space-x-2">
+                {(status.includes("Processing") || status.includes("Authenticating") || status.includes("Connecting")) && (
+                  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                )}
+                {status.includes("AI is speaking") && (
+                  <div className="w-2 h-2 bg-green-400 rounded-full animate-ping"></div>
+                )}
+                {status.includes("Recording") && (
+                  <div className="w-2 h-2 bg-red-400 rounded-full animate-ping"></div>
+                )}
+                {(status.includes("Disconnected") || status.includes("Failed") || status.includes("Error")) && (
+                  <div className="w-2 h-2 bg-red-400 rounded-full"></div>
+                )}
+                <p className="text-white text-sm font-medium">{status}</p>
+              </div>
             </div>
 
             {/* Instructions */}
-            {isConnected && (
+            {isAuthenticated && !isRecording && !isPlaying && !status.includes("Processing") && (
               <div className="space-y-2 text-white/80 text-sm">
                 <p className="flex items-center justify-center space-x-2">
                   <kbd className="px-2 py-1 bg-white/20 rounded text-xs font-mono">SPACE</kbd>
-                  <span>Hold to record</span>
+                  <span>Press to start/stop recording</span>
                 </p>
               </div>
             )}
@@ -411,41 +477,7 @@ const InterviewPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Recording Indicator */}
-      {isRecording && (
-        <div className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50">
-          <div className="bg-red-500 text-white px-8 py-4 rounded-2xl shadow-2xl border-2 border-red-300">
-            <div className="flex items-center space-x-3">
-              <div className="w-3 h-3 bg-white rounded-full animate-ping"></div>
-              <span className="font-bold text-lg">Recording in Progress</span>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Processing Indicator */}
-      {(status.includes("Processing") || status.includes("Sending")) && !isRecording && !isPlaying && (
-        <div className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50">
-          <div className="bg-blue-500 text-white px-8 py-4 rounded-2xl shadow-2xl border-2 border-blue-300">
-            <div className="flex items-center space-x-3">
-              <div className="w-6 h-6 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-              <span className="font-bold text-lg">Processing...</span>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Connection Status Indicator */}
-      {!isConnected && (
-        <div className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50">
-          <div className="bg-yellow-500 text-white px-8 py-4 rounded-2xl shadow-2xl border-2 border-yellow-300">
-            <div className="flex items-center space-x-3">
-              <div className="w-6 h-6 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-              <span className="font-bold text-lg">Connecting...</span>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* REMOVED ALL MIDDLE SCREEN OVERLAYS - No floating indicators anymore */}
     </div>
   );
 };

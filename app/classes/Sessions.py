@@ -2,16 +2,21 @@ import secrets
 from redis.asyncio import Redis,ConnectionPool
 import redis.asyncio as redis
 import json
+from app.config import config, setup_logging,get_logger
 
+setup_logging()
+logger = get_logger(__name__)
+
+redis_pool = ConnectionPool.from_url(config.REDIS_URL, decode_responses=True)
+redis_client = redis.Redis(connection_pool=redis_pool)
 class InterviewSessions:
-    def __init__(self, redis_url="redis://localhost:6379/0", ttl=1200):
+    def __init__(self, ttl=1200):
         """
         :param redis_url: Redis connection URL
         :param ttl: Session time-to-live in seconds (default 20 minutes)
         """
-        redis_pool = ConnectionPool.from_url(redis_url, decode_responses=True)
-        self.redis = redis.Redis(connection_pool=redis_pool)
-        # self.redis = redis.from_url(redis_url)
+        
+        self.redis = redis_client
         self.ttl = ttl  
 
     async def create_session(self, user_id: str, resume: str = "", job_desc: str = "") -> str:
@@ -67,11 +72,11 @@ class InterviewSessions:
         if not meta:
             return None
         meta = {k: v for k, v in meta.items()}
-        
+        # logger.info(f"Session history:\n{meta}")
         conv_raw = await self.redis.lrange(f"session:{session_id}:history", 0, -1)
         conv = [json.loads(msg) for msg in conv_raw]
         meta["conversation_history"] = conv
-        # print(meta)
+        
         return meta
     
     async def delete_session(self, session_id: str) -> bool:

@@ -209,18 +209,18 @@ const SessionSetup: React.FC<SessionSetupProps> = ({
   // Show loading screen while creating session
   if (isCreatingSession || !sessionId) {
     return (
-      <div className="relative min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800">
+      <div className="relative min-h-screen bg-gradient-to-br from-background via-primary/30 to-background">
         <div className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-60"
              style={{backgroundImage: 'url("/Interviewer_image.png")'}} />
-        <div className="absolute inset-0 bg-black opacity-40" />
+        <div className="absolute inset-0 bg-foreground opacity-40" />
         
         <div className="relative z-10 min-h-screen flex items-center justify-center">
-          <div className="bg-white/10 backdrop-blur-md rounded-3xl p-8 max-w-md w-full border border-white/20 shadow-2xl text-center">
+          <div className="bg-primary-foreground/10 backdrop-blur-md rounded-3xl p-8 max-w-md w-full border border-primary-foreground/20 shadow-2xl text-center">
             <div className="flex items-center justify-center space-x-3 mb-4">
               <div className="w-8 h-8 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-              <span className="text-white text-xl font-bold">Creating Session</span>
+              <span className="text-primary-foreground text-xl font-bold">Creating Session</span>
             </div>
-            <p className="text-white/80 text-sm">{status}</p>
+            <p className="text-primary-foreground/80 text-sm">{status}</p>
           </div>
         </div>
       </div>
@@ -228,7 +228,7 @@ const SessionSetup: React.FC<SessionSetupProps> = ({
   }
 
   return (
-    <div className="relative min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800">
+    <div className="relative min-h-screen bg-gradient-to-br from-background via-primary/30 to-background">
       {/* Background Image Overlay */}
       <div 
         className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-60"
@@ -236,32 +236,32 @@ const SessionSetup: React.FC<SessionSetupProps> = ({
       />
       
       {/* Dark overlay for better contrast */}
-      <div className="absolute inset-0 bg-black opacity-40" />
+      <div className="absolute inset-0 bg-foreground opacity-40" />
 
       <div className="relative z-10 min-h-screen flex flex-col">
         {/* Header */}
         <div className="p-6">
-          <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 max-w-4xl mx-auto border border-white/20">
+          <div className="bg-primary-foreground/10 backdrop-blur-md rounded-2xl p-6 max-w-4xl mx-auto border border-primary-foreground/20">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-4">
                 <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
                   <User className="w-6 h-6 text-white" />
                 </div>
                 <div>
-                  <h1 className="text-2xl font-bold text-white">AI Interview Session</h1>
-                  <p className="text-blue-200">Interactive Voice Interview Platform</p>
+                  <h1 className="text-2xl font-bold text-primary-foreground">AI Interview Session</h1>
+                  <p className="text-primary-foreground/70">Interactive Voice Interview Platform</p>
                 </div>
               </div>
               <div className="text-right">
-                <div className="flex items-center space-x-2 text-white mb-1">
+                <div className="flex items-center space-x-2 text-primary-foreground mb-1">
                   <Calendar className="w-4 h-4" />
                   <span className="text-sm">{formatDate(sessionStartTime)}</span>
                 </div>
-                <div className="flex items-center space-x-2 text-white">
+                <div className="flex items-center space-x-2 text-primary-foreground">
                   <Clock className="w-4 h-4" />
                   <span className="text-sm">Started: {formatTime(sessionStartTime)}</span>
                 </div>
-                <div className="flex items-center space-x-2 text-white">
+                <div className="flex items-center space-x-2 text-primary-foreground">
                   <span className="text-sm">Sessions Remaining: {remainingSessions}</span>
                 </div>
               </div>
@@ -271,25 +271,25 @@ const SessionSetup: React.FC<SessionSetupProps> = ({
 
         {/* Resume Upload Section */}
         <div className="px-6 mb-6">
-          <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 max-w-4xl mx-auto border border-white/20">
+          <div className="bg-primary-foreground/10 backdrop-blur-md rounded-2xl p-6 max-w-4xl mx-auto border border-primary-foreground/20">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center space-x-4">
                 <div className="flex items-center space-x-2">
                   <FileText className="w-5 h-5 text-blue-300" />
-                  <span className="text-white font-medium">Resume</span>
+                  <span className="text-primary-foreground font-medium">Resume</span>
                 </div>
                 {resumeFile && (
-                  <div className="flex items-center space-x-2 bg-white/20 rounded-lg px-3 py-1">
+                  <div className="flex items-center space-x-2 bg-primary-foreground/20 rounded-lg px-3 py-1">
                     {resumeUploaded ? (
                       <Check className="w-4 h-4 text-green-400" />
                     ) : (
-                      <div className="w-4 h-4 border-2 border-blue-400 border-t-transparent rounded-full animate-spin"></div>
+                      <div className="w-4 h-4 border-2 border-primary border-t-transparent rounded-full animate-spin"></div>
                     )}
-                    <span className="text-white text-sm">{resumeFile.name}</span>
+                    <span className="text-primary-foreground text-sm">{resumeFile.name}</span>
                     <button
                       onClick={removeResume}
                       disabled={isUploadingResume}
-                      className="text-red-400 hover:text-red-300 disabled:opacity-50"
+                      className="text-destructive hover:text-destructive/80 disabled:opacity-50"
                     >
                       <X className="w-4 h-4" />
                     </button>
@@ -298,7 +298,7 @@ const SessionSetup: React.FC<SessionSetupProps> = ({
               </div>
               
               {!resumeFile && (
-                <label className="flex items-center space-x-2 px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg cursor-pointer transition-colors">
+                <label className="flex items-center space-x-2 px-4 py-2 bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg cursor-pointer transition-colors">
                   <Upload className="w-4 h-4" />
                   <span>Upload Resume PDF</span>
                   <input
@@ -314,7 +314,7 @@ const SessionSetup: React.FC<SessionSetupProps> = ({
             </div>
             
             {!resumeFile && (
-              <p className="text-white/70 text-sm">
+              <p className="text-primary-foreground/70 text-sm">
                 Upload your resume to get personalized interview questions based on your experience
               </p>
             )}
@@ -323,20 +323,20 @@ const SessionSetup: React.FC<SessionSetupProps> = ({
 
         {/* Job Description Section */}
         <div className="px-6 mb-6">
-          <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 max-w-4xl mx-auto border border-white/20">
+          <div className="bg-primary-foreground/10 backdrop-blur-md rounded-2xl p-6 max-w-4xl mx-auto border border-primary-foreground/20">
             <div className="flex items-center space-x-2 mb-4">
               <FileText className="w-5 h-5 text-green-300" />
-              <span className="text-white font-medium">Job Description</span>
-              <span className="text-white/60 text-sm">(Optional)</span>
+              <span className="text-primary-foreground font-medium">Job Description</span>
+              <span className="text-primary-foreground/60 text-sm">(Optional)</span>
             </div>
             <textarea
               value={jobDescription}
               onChange={(e) => setJobDescription(e.target.value)}
               placeholder="Paste the job description here to get role-specific interview questions..."
-              className="w-full h-32 bg-white/20 border border-white/30 rounded-lg px-4 py-3 text-white placeholder-white/60 focus:outline-none focus:border-blue-400 focus:bg-white/25 transition-colors resize-none"
+              className="w-full h-32 bg-primary-foreground/20 border border-primary-foreground/30 rounded-lg px-4 py-3 text-primary-foreground placeholder-primary-foreground/60 focus:outline-none focus:border-primary focus:bg-primary-foreground/25 transition-colors resize-none"
               disabled={isUploadingResume}
             />
-            <p className="text-white/70 text-sm mt-2">
+            <p className="text-primary-foreground/70 text-sm mt-2">
               Adding a job description helps the AI ask more targeted questions relevant to the role
             </p>
           </div>
@@ -344,23 +344,23 @@ const SessionSetup: React.FC<SessionSetupProps> = ({
 
         {/* Start Interview Section */}
         <div className="flex-1 flex items-center justify-center px-6 pb-6">
-          <div className="bg-white/10 backdrop-blur-md rounded-3xl p-8 max-w-md w-full border border-white/20 shadow-2xl text-center">
-            <h2 className="text-white text-xl font-bold mb-4">Ready to Start?</h2>
-            <p className="text-white/80 text-sm mb-6">
+          <div className="bg-primary-foreground/10 backdrop-blur-md rounded-3xl p-8 max-w-md w-full border border-primary-foreground/20 shadow-2xl text-center">
+            <h2 className="text-primary-foreground text-xl font-bold mb-4">Ready to Start?</h2>
+            <p className="text-primary-foreground/80 text-sm mb-6">
               {resumeFile ? "Resume uploaded" : "No resume uploaded"} • 
               {jobDescription.trim() ? " Job description added" : " No job description"}
             </p>
             
             {status.includes("Starting") || status.includes("Uploading") ? (
               <div className="flex items-center justify-center space-x-3 py-3">
-                <div className="w-6 h-6 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                <span className="text-white font-medium">{status}</span>
+                <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin"></div>
+                <span className="text-primary-foreground font-medium">{status}</span>
               </div>
             ) : (
               <button
                 onClick={startInterview}
                 disabled={isUploadingResume}
-                className="w-full py-4 bg-gradient-to-r from-green-500 to-blue-500 hover:from-green-600 hover:to-blue-600 disabled:from-gray-500 disabled:to-gray-600 disabled:cursor-not-allowed text-white rounded-xl font-bold text-lg transition-all transform hover:scale-105 disabled:hover:scale-100"
+                className="w-full py-4 bg-primary hover:bg-primary/90 disabled:bg-muted disabled:text-muted-foreground disabled:cursor-not-allowed text-primary-foreground rounded-xl font-bold text-lg transition-all transform hover:scale-105 disabled:hover:scale-100"
               >
                 Start Interview Session
               </button>
@@ -370,8 +370,8 @@ const SessionSetup: React.FC<SessionSetupProps> = ({
 
         {/* Footer */}
         <div className="p-6">
-          <div className="bg-white/10 backdrop-blur-md rounded-xl p-4 max-w-4xl mx-auto border border-white/20">
-            <div className="flex items-center justify-between text-white/70 text-sm">
+          <div className="bg-primary-foreground/10 backdrop-blur-md rounded-xl p-4 max-w-4xl mx-auto border border-primary-foreground/20">
+            <div className="flex items-center justify-between text-primary-foreground/70 text-sm">
               <span>Session ID: {sessionId}</span>
               <span>Server: {serverUrl.includes('localhost') ? 'Local Development' : 'Production'}</span>
             </div>

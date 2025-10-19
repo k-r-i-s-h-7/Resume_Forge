@@ -9,7 +9,8 @@ from redis.asyncio import ConnectionPool
 from app.config import config
 redis_pool = ConnectionPool.from_url(config.REDIS_URL, decode_responses=True)
 redis_client = redis.Redis(connection_pool=redis_pool)
-
+import json
+from datetime import datetime,timedelta
 setup_logging()
 logger = get_logger(__name__)
 
@@ -38,17 +39,57 @@ async def is_request_allowed(redis_client, user_id, endpoint, rate_limits):
         logger.error(f"Rate limiter failed: {e}")
         return False, {}
     
-async def rate_limiter_dependency(
-    request: Request,
-    user: dict = Depends(get_current_user),
+# async def rate_limiter_dependency(
+#     request: Request,
+#     user: dict = Depends(get_current_user),
     
+# ):
+#     endpoint = request.url.path
+#     logger.info(f"[ENDPOINT] : {endpoint}")
+#     # logger.info(user)
+    
+#     tier_info = await fetch_user_tier_info(user["sub"])
+#     allowed, meta = await is_request_allowed(redis_client, user["sub"], endpoint, tier_info["rate_limits"])
+
+#     if not allowed:
+#         raise HTTPException(429, "Rate limit exceeded", headers={"X-RateLimit-Reset": str(meta.get("reset_time", ""))})
+#     return {"user": user, "meta": meta}
+
+async def rate_limiter_dependency(
+        request: Request, 
+        user: dict = Depends(get_current_user)
 ):
     endpoint = request.url.path
     logger.info(f"[ENDPOINT] : {endpoint}")
-    # logger.info(user)
-    tier_info = await fetch_user_tier_info(user["sub"])
-    allowed, meta = await is_request_allowed(redis_client, user["sub"], endpoint, tier_info["rate_limits"])
 
+    user_id = user["sub"]
+    redis_key = f"user_tier:{user_id}"
+
+    # Try fetching from Redis cache first
+    tier_info_raw = await redis_client.get(redis_key)
+    if tier_info_raw:
+        tier_info = json.loads(tier_info_raw)
+        logger.info(f"Using cached tier info for user {user_id}")
+    else:
+        # Cache miss, fetch from DB
+        tier_info = await fetch_user_tier_info(user_id)
+
+        # Calculate seconds until end of day
+        now = datetime.utcnow()
+        end_of_day = datetime.combine(now.date() + timedelta(days=1), datetime.min.time())
+        seconds_until_eod = int((end_of_day - now).total_seconds())
+
+        # Store in Redis with expiry
+        await redis_client.set(redis_key, json.dumps(tier_info), ex=seconds_until_eod)
+        logger.info(f"Cached tier info for user {user_id} for {seconds_until_eod} seconds")
+
+    # Check rate limits
+    allowed, meta = await is_request_allowed(redis_client, user_id, endpoint, tier_info["rate_limits"])
     if not allowed:
-        raise HTTPException(429, "Rate limit exceeded", headers={"X-RateLimit-Reset": str(meta.get("reset_time", ""))})
+        raise HTTPException(
+            status_code=429,
+            detail="Rate limit exceeded",
+            headers={"X-RateLimit-Reset": str(meta.get("reset_time", ""))}
+        )
+
     return {"user": user, "meta": meta}

@@ -1,13 +1,19 @@
 version: '3'
+
 services:
   prometheus:
     image: prom/prometheus
+    container_name: prometheus
     ports:
       - "9090:9090"
     volumes:
-      - ${PWD}/prometheus.yml
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    networks:
+      - monitor
+
   grafana:
     image: grafana/grafana
+    container_name: grafana
     ports:
       - "3000:3000"
     environment:
@@ -16,6 +22,12 @@ services:
       - prometheus
     volumes:
       - grafana_data:/var/lib/grafana
+    networks:
+      - monitor
 
 volumes:
   grafana_data:
+
+networks:
+  monitor:
+    driver: bridge

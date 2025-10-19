@@ -1,11 +1,23 @@
+// src/components/RazorpayPayment.js
 import React, { useState } from 'react';
 import axios from 'axios';
+import { Shield, CheckCircle, XCircle, Loader } from 'lucide-react';
+import { supabase } from '@/utils/SupabaseClient'; // Import your Supabase client
 
-const RazorpayPayment = () => {
-  const [amount, setAmount] = useState(0);
+const RazorpayPayment = ({ amount, onSuccess, onClose, plan = 'pro' }) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
+
+  const getAccessToken = async () => {
+    try {
+      const { data: sessionData } = await supabase.auth.getSession();
+      return sessionData.session?.access_token;
+    } catch (error) {
+      console.error('Error getting access token:', error);
+      throw new Error('Unable to authenticate');
+    }
+  };
 
   const handlePayment = async () => {
     if (!amount || amount <= 0) {
@@ -18,18 +30,26 @@ const RazorpayPayment = () => {
     setSuccess('');
 
     try {
-      // Step 1: Create order on backend
-      const token = localStorage.getItem('token'); // Get your JWT token
-      
+      // Get access token from Supabase
+      const accessToken = await getAccessToken();
+      if (!accessToken) {
+        throw new Error('Please log in to continue');
+      }
+
+      // Step 1: Create order on backend with access token
       const orderResponse = await axios.post(
         'http://localhost:8000/razorpay/create-order',
         {
           amount: parseInt(amount) * 100, // Convert rupees to paise
-          currency: 'INR'
+          currency: 'INR',
+          notes: {
+            plan: plan,
+            type: 'subscription'
+          }
         },
         {
           headers: {
-            'Authorization': `Bearer ${token}`,
+            'Authorization': `Bearer ${accessToken}`,
             'Content-Type': 'application/json'
           }
         }
@@ -39,18 +59,18 @@ const RazorpayPayment = () => {
 
       // Step 2: Configure Razorpay options
       const options = {
-        key: key_id, // Razorpay Key ID from backend
-        amount: orderAmount, // Amount in paise
+        key: key_id,
+        amount: orderAmount,
         currency: currency,
-        name: 'Your Company Name',
-        description: 'Payment for services',
-        image: '/your-logo.png', // Optional: your company logo
-        order_id: order_id, // Order ID from backend
+        name: 'CareerPrep Pro',
+        description: `${plan.charAt(0).toUpperCase() + plan.slice(1)} Plan Subscription`,
+        image: '/logo.png',
+        order_id: order_id,
         
         // Handler function for successful payment
         handler: async function (response) {
           try {
-            // Step 3: Verify payment on backend
+            // Step 3: Verify payment on backend with access token
             const verifyResponse = await axios.post(
               'http://localhost:8000/razorpay/verify-payment',
               {
@@ -60,22 +80,30 @@ const RazorpayPayment = () => {
               },
               {
                 headers: {
-                  'Authorization': `Bearer ${token}`,
+                  'Authorization': `Bearer ${accessToken}`,
                   'Content-Type': 'application/json'
                 }
               }
             );
 
             if (verifyResponse.data.success) {
-              setSuccess('Payment successful! Payment ID: ' + response.razorpay_payment_id);
-              setAmount('');
+              setSuccess('Payment successful! Welcome to CareerPrep Pro!');
               
-              // TODO: Update UI, redirect, or show success message
-              console.log('Payment verified:', verifyResponse.data);
+              // Update user plan in local storage or context
+              const userData = JSON.parse(localStorage.getItem('user') || '{}');
+              userData.plan = plan;
+              userData.subscription_status = 'active';
+              localStorage.setItem('user', JSON.stringify(userData));
+              
+              // Call success callback after a delay
+              setTimeout(() => {
+                if (onSuccess) onSuccess();
+              }, 2000);
             }
           } catch (error) {
             console.error('Payment verification failed:', error);
-            setError('Payment verification failed. Please contact support.');
+            const errorMessage = error.response?.data?.detail || 'Payment verification failed. Please contact support.';
+            setError(errorMessage);
           } finally {
             setLoading(false);
           }
@@ -83,19 +111,21 @@ const RazorpayPayment = () => {
         
         // Prefill customer details (optional but recommended)
         prefill: {
-          name: 'Customer Name',
-          email: '[email protected]',
+          name: 'Customer Name', // You can get this from user profile
+          email: 'customer@example.com', // You can get this from user profile
           contact: '9999999999'
         },
         
-        // Notes (optional)
+        // Notes for the payment
         notes: {
-          purpose: 'Subscription payment'
+          plan: plan,
+          type: 'subscription',
+          user_id: 'user_id_here' // You can get this from auth context
         },
         
-        // Theme customization (optional)
+        // Theme customization
         theme: {
-          color: '#3399cc'
+          color: '#4f46e5'
         },
         
         // Modal options
@@ -103,7 +133,10 @@ const RazorpayPayment = () => {
           ondismiss: function() {
             setLoading(false);
             setError('Payment cancelled by user');
-          }
+            if (onClose) onClose();
+          },
+          escape: true,
+          handleback: true
         }
       };
 
@@ -113,36 +146,81 @@ const RazorpayPayment = () => {
 
     } catch (error) {
       console.error('Error creating order:', error);
-      setError('Failed to initiate payment. Please try again.');
+      const errorMessage = error.response?.data?.detail || 
+                          error.message || 
+                          'Failed to initiate payment. Please try again.';
+      setError(errorMessage);
       setLoading(false);
     }
   };
 
   return (
-    <div className="razorpay-payment-container">
-      <h2>Make Payment</h2>
-      
-      <div className="payment-form">
-        <label htmlFor="amount">Enter Amount (₹):</label>
-        <input
-          type="number"
-          id="amount"
-          value={amount}
-          onChange={(e) => setAmount(e.target.value)}
-          placeholder="Enter amount in rupees"
-          disabled={loading}
-        />
-        
-        <button 
-          onClick={handlePayment} 
-          disabled={loading || !amount}
-        >
-          {loading ? 'Processing...' : 'Pay Now'}
-        </button>
+    <div className="razorpay-payment-container space-y-4">
+      {/* Payment Summary */}
+      <div className="bg-gray-50 rounded-lg p-4 border border-gray-200">
+        <div className="flex justify-between items-center mb-2">
+          <span className="text-gray-600">Plan:</span>
+          <span className="font-semibold text-gray-900">
+            {plan === 'pro' ? 'Pro Monthly' : 
+             plan === 'enterprise' ? 'Enterprise' : 'Free'}
+          </span>
+        </div>
+        <div className="flex justify-between items-center">
+          <span className="text-gray-600">Amount:</span>
+          <span className="font-bold text-lg text-gray-900">₹{amount}</span>
+        </div>
+        {plan === 'pro' && (
+          <div className="mt-2 text-sm text-green-600 font-medium">
+            Includes 7-day free trial
+          </div>
+        )}
       </div>
 
-      {error && <div className="error-message">{error}</div>}
-      {success && <div className="success-message">{success}</div>}
+      {/* Payment Button */}
+      <button 
+        onClick={handlePayment} 
+        disabled={loading}
+        className="w-full bg-green-600 hover:bg-green-700 disabled:bg-gray-400 text-white py-4 px-6 rounded-xl font-semibold transition-all duration-200 disabled:cursor-not-allowed flex items-center justify-center space-x-2 shadow-lg hover:shadow-xl disabled:hover:shadow-lg"
+      >
+        {loading ? (
+          <>
+            <Loader className="w-5 h-5 animate-spin" />
+            <span>Processing...</span>
+          </>
+        ) : (
+          <>
+            <Shield className="w-5 h-5" />
+            <span>Pay Securely with Razorpay</span>
+          </>
+        )}
+      </button>
+
+      {/* Error Message */}
+      {error && (
+        <div className="flex items-center space-x-2 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg">
+          <XCircle className="w-5 h-5 flex-shrink-0" />
+          <span className="text-sm">{error}</span>
+        </div>
+      )}
+
+      {/* Success Message */}
+      {success && (
+        <div className="flex items-center space-x-2 bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg">
+          <CheckCircle className="w-5 h-5 flex-shrink-0" />
+          <span className="text-sm">{success}</span>
+        </div>
+      )}
+
+      {/* Security Badge */}
+      <div className="text-center pt-2">
+        <div className="flex items-center justify-center text-gray-500 text-sm space-x-2">
+          <Shield className="w-4 h-4" />
+          <span>Secure payment powered by Razorpay</span>
+        </div>
+        <p className="text-gray-400 text-xs mt-1">
+          Your payment information is encrypted and secure
+        </p>
+      </div>
     </div>
   );
 };

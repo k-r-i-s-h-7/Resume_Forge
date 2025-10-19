@@ -18,7 +18,15 @@ async def lifespan(app: FastAPI):
 
     # await redis_client.close(True)
     # await redis_pool.disconnect()
-app = FastAPI(lifespan=lifespan) 
+
+
+app = FastAPI(
+    lifespan=lifespan,
+    title="Resume Forge",
+    description="API for managing medicines, distributors, and pharmacists.",
+    version="1.0.0",
+    
+    ) 
 
 # Allow CORS
 origins = [ 
@@ -45,7 +53,7 @@ app.include_router(payments.router)
 
 @app.exception_handler(Exception)
 async def global_exception_handler(request: Request, exc: Exception):
-    logger.error(f"Global exception: {str(exc)}", exc_info=True)
+    # logger.error(f"Global exception: {str(exc)}")
     return JSONResponse(
         status_code=500,
         content={"detail": "Internal server error"}

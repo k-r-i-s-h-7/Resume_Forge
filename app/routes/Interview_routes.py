@@ -1,22 +1,27 @@
-from app.middleware import rate_limiter_dependency
+
 from fastapi import APIRouter, Form, Depends, UploadFile, File, HTTPException, WebSocket, WebSocketDisconnect, WebSocketException
-from fastapi.responses import JSONResponse
-from app.config import config, get_logger, setup_logging
+from app.utils import fetch_review_by_session_id, fetch_reviews_by_user_id, insert_interview_session, fetch_interview_session
 from app.classes import ConnectionManager, InterviewSessions, ResumeProcessor, Reviewer
+from app.middleware import rate_limiter_dependency, verify_jwt_token
+from app.config import config, get_logger, setup_logging
 from app.utils import Prompts, insert_resume
-import time
-from asyncio import timeout
-import io
-import httpx
-from groq import AsyncGroq
+from fastapi.responses import JSONResponse
 from langchain_cerebras import ChatCerebras
+from datetime import datetime
+from groq import AsyncGroq
+from asyncio import timeout
+import asyncio
+import httpx
+import time
+import io
+
+
+
 import traceback
 from pydantic import BaseModel
 
 setup_logging()
 logger = get_logger(__name__)
-
-
 
 session_manager = InterviewSessions(ttl=1800)
 manager = ConnectionManager()
@@ -44,13 +49,13 @@ async def upload_resume(
     user_id = user["sub"]
     session_user = await session_manager.get_session_user_id(session_id)
     if session_user!=user_id:
+        
         raise HTTPException(403, "Not authorized to access this session")
     file_bytes = await resume.read()
     await resume.close()
 
     if len(file_bytes) > config.MAX_FILE_SIZE:
         raise HTTPException(status_code=400, detail="File too large. Maximum allowed size is 2MB.")
-
     
     if resume.content_type != "application/pdf":
         raise HTTPException(status_code=400, detail="Only PDF files are allowed.")
@@ -58,19 +63,26 @@ async def upload_resume(
     text = await resume_processor.process_resume(file_bytes)
     await session_manager.add_resume(session_id=session_id,resume=text)
 
-
 @router.post("/upload_desc")
 async def upload_desc(
     session_id:str= Form(...),
     job_desc:str=Form(...),
     resp = Depends(rate_limiter_dependency)
     ):
-    user = resp["user"]
-    user_id = user["sub"]
-    session_user = await session_manager.get_session_user_id(session_id)
-    if session_user!=user_id:
-        raise HTTPException(403, "Not authorized to access this session")
-    await session_manager.add_jobdescription(session_id=session_id,job_desc=job_desc) 
+    try:
+        user = resp["user"]
+        user_id = user["sub"]
+        session_user = await session_manager.get_session_user_id(session_id)
+        if session_user!=user_id:
+            raise HTTPException(403, "Not authorized to access this session")
+        if len(job_desc)>2000:
+            raise HTTPException(400,"Job description too large")
+        await session_manager.add_jobdescription(session_id=session_id,job_desc=job_desc) 
+    except:
+        return JSONResponse(
+            status_code=500,
+            content = {"detail":"Internal server error"}
+        )
 
 
 @router.post("/get_remaining_sessions")
@@ -97,30 +109,35 @@ async def create_session(
 async def websocket_interview(
     websocket: WebSocket, 
     session_id: str,
-    ):
+):
     await manager.connect(session_id, websocket)
-    
+
     try:
-        while True:
-            try:
-                data = await websocket.receive_bytes()
-            except WebSocketDisconnect:
-                await manager.disconnect(session_id)
-                break
-            except Exception as e:
-                logger.exception(f"Error in WebSocket loop: {e}")
-                await websocket.close()
-                break
-            finally:
-                await manager.disconnect(session_id)
+        # Start a 15-minute (900 seconds) timeout context
+        async with timeout(900):  # 900 seconds = 15 minutes
+            while True:
+                try:
+                    data = await websocket.receive_bytes()
+                except WebSocketDisconnect:
+                    await manager.disconnect(session_id)
+                    break
+                except Exception as e:
+                    logger.exception(f"Error in WebSocket loop: {e}")
+                    await websocket.close()
+                    break
 
-            start_time = time.perf_counter()
-            processed_audio = await process_audio_data(session_id, data)
-            end_time = time.perf_counter()
+                start_time = time.perf_counter()
+                processed_audio = await process_audio_data(session_id, data)
+                end_time = time.perf_counter()
 
-            logger.info(f"[TIME] Total Time -> {end_time - start_time:.3f}s")
+                logger.info(f"[TIME] Total Time -> {end_time - start_time:.3f}s")
+                await manager.send_to_client(session_id, processed_audio["audio"])
 
-            await manager.send_to_client(session_id, processed_audio["audio"])
+    except asyncio.TimeoutError:
+        # Triggered automatically after 15 minutes
+        logger.info(f"[TIMEOUT] Session {session_id} disconnected after 15 minutes.")
+        await websocket.close()
+        await manager.disconnect(session_id)
 
     except WebSocketDisconnect:
         await manager.disconnect(session_id)
@@ -130,7 +147,6 @@ async def process_audio_data(session_id,audio_data):
     start_time = time.perf_counter()
 
     try:
-
         audio_file = io.BytesIO(audio_data)
         audio_file.name = "audio.mp3"
         
@@ -204,18 +220,65 @@ async def end_session(
     user_id:str=Form(...),
     resp:dict = Depends(rate_limiter_dependency)
     ):
-    user = resp["user"]
-    user_id = user["sub"]
-    session_user = await session_manager.get_session_user_id(session_id)
-    if session_user!=user_id:
-        raise HTTPException(403, "Not authorized to access this session")
-    data = await session_manager.get_session(session_id=session_id)
-    # logger.info(data)
-    review = await reviewer.get_review(data)
-    await reviewer.store_DB(user_id=user_id,session_id=session_id)
-    insert_resume(user_id=user_id,resume_text=data.get("resume"))
-    return JSONResponse(review)
+    try:
+        user = resp["user"]
+        user_id = user["sub"]
+        session_user = await session_manager.get_session_user_id(session_id)
+        if session_user!=user_id:
+            raise HTTPException(403, "Not authorized to access this session")
+        
+        review = await fetch_review_by_session_id(session_id=session_id)
+        if not review:
 
+            data = await session_manager.get_session(session_id=session_id)
+            
+            review = await reviewer.create_review(data)
+            await reviewer.store_DB(user_id=user_id,session_id=session_id,review=review)
+
+            await insert_resume(user_id=user_id,resume_text=data.get("resume"))
+            if data:
+                await insert_interview_session(
+                    session_id=session_id,
+                    user_id=data["user_id"],
+                    meta={
+                        "resume": data.get("resume", ""),
+                        "job_description": data.get("job_description", ""),
+                        "created_at": datetime.now().isoformat()
+                    },
+                    conversation_history=data["conversation_history"]
+                )
+
+        return JSONResponse(review)
+        
+    except Exception as e:
+        return JSONResponse(
+            status_code=500,
+            content={"detail": "Internal server error"}
+        )
+
+class GetReviews(BaseModel):
+    user_id:str
+
+@router.post("/get_reviews")
+async def get_reviews(
+    request:GetReviews,
+    # resp:dict = Depends(verify_jwt_token)
+):
+    user_id = request.user_id
+    reviews = await fetch_reviews_by_user_id(user_id=user_id)
+    return JSONResponse(
+        reviews
+    )
+
+class GetConversation(BaseModel):
+    session_id:str
+
+@router.post("/get_conversation")
+async def get_conversation(
+    request:GetConversation
+):
+    data = await fetch_interview_session(session_id=request.session_id)
+    return JSONResponse(data)
 
 class SessionDeleteRequest(BaseModel):
     session_id: str
@@ -224,4 +287,4 @@ class SessionDeleteRequest(BaseModel):
 
 @router.post("/delete_session")
 async def del_session(req: SessionDeleteRequest):
-    session_manager.delete_session(session_id=req.session_id)
+    await session_manager.delete_session(session_id=req.session_id)

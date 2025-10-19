@@ -22,17 +22,10 @@ class ResumeProcessor:
         """
         Asynchronously process a resume PDF and return Markdown.
         """
-        # if not file_path:
-        #     file_path= "./app/Resume.pdf"
-        # file_io = BytesIO(file)
-        # file_io.name = "resume.pdf"
-
-        # Load data from BytesIO object
+        
         result = await self.parser.aload_data(file,extra_info={"file_name": "resume.pdf"})
-        # result = self.parser.load_data(file)
-        # print(result)
+        
         all_text = "\n\n".join(doc.text_resource.text for doc in result)
 
-        # print(all_text)
-          # show first 300 chars
+        
         return all_text

@@ -12,10 +12,11 @@
   transition: filter 300ms;
 }
 .logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
+  /* blue glow */
+  filter: drop-shadow(0 0 2em rgba(59, 130, 246, 0.67));
 }
 .logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+  filter: drop-shadow(0 0 2em rgba(37, 99, 235, 0.67));
 }
 
 @keyframes logo-spin {
@@ -38,5 +39,5 @@
 }
 
 .read-the-docs {
-  color: #888;
+  color: #4b5563; /* neutral readable on white */
 }

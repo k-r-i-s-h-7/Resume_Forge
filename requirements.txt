@@ -29,3 +29,4 @@ murf
 redis
 prometheus-client
 razorpay
+colorlog

@@ -11,12 +11,13 @@
    
 
 - Essentials:- 
-   - Async everyhing 
-   - Session id verification 
-   - session_id in header
+   - Impose setup rule on 
    - Fix UI 
    - Supabase protections 
-   - Update Database
+   - Update Database on payment (Cron jobs)
+   - Implement direct client-database connections 
+   - Switch to kubernetes instead of docker compose
+   - SEO Optimization
 
 - Timestamping in interview responses 
 
@@ -26,12 +27,8 @@
 ### 🎯 Features :- 
 
 
-- Session expiry setup - only frontend remaining 
-
-- Make Everything Async 
-
 - Interviewer: 
-   - More interactive Questioning with advanced reasoning (can repeat questions, etc) 
+   
    - Canvas (Look into this) 
    - Use video taken from a middle-aged man (Parmar sir if possible) 
    - Likely one of your contacts 

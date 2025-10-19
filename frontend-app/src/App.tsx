@@ -1,3 +1,4 @@
+// App.tsx
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
@@ -9,8 +10,12 @@ import Login from './components/AuthComponents';
 import SessionSetup from './pages/Session_page';
 import InterviewPage from './pages/Interview_Page';
 import SessionResultPage from './pages/Review_page';
+import ReviewHistoryPage from './pages/ReviewHistoryPage'; // Add this import
+import ReviewDetailPage from './pages/ReviewDetailPage'; // Add this import
 import ProtectedRoute from './components/ProtectedRoute';
-import { Mic, Camera, Home, MessageCircle, LogOut, User } from 'lucide-react';
+import PaymentPage from './pages/PaymentPAge';
+import ConversationHistoryPage from './pages/ConversationHistoryPage';
+import { Mic, Camera, Home, MessageCircle, LogOut, User, History } from 'lucide-react';
 
 const Navigation: React.FC = () => {
   const { user, logout } = useAuth();
@@ -43,10 +48,15 @@ const Navigation: React.FC = () => {
                   className="flex items-center space-x-2 text-white hover:text-gray-300 transition-colors"
                 >
                   <Mic className="w-5 h-5" />
-                  <span className="font-medium">Voice Chat</span>
+                  <span className="font-medium">AI Mock Interview</span>
                 </Link>
-
                 <Link
+                  to="/payment"
+                  className="flex items-center space-x-2 text-white hover:text-gray-300 transition-colors"
+                >
+                  <span className="font-medium">Pricing</span>
+                </Link>
+                {/* <Link
                   to="/websocket-chat"
                   className="flex items-center space-x-2 text-white hover:text-gray-300 transition-colors"
                 >
@@ -60,6 +70,15 @@ const Navigation: React.FC = () => {
                 >
                   <Camera className="w-5 h-5" />
                   <span className="font-medium">Face Detection</span>
+                </Link> */}
+
+                {/* Add Reviews Link */}
+                <Link
+                  to="/reviews"
+                  className="flex items-center space-x-2 text-white hover:text-gray-300 transition-colors"
+                >
+                  <History className="w-5 h-5" />
+                  <span className="font-medium">My Reviews</span>
                 </Link>
               </>
             )}
@@ -96,7 +115,7 @@ const Navigation: React.FC = () => {
     </nav>
   );
 };
-
+// Update your App component routes in App.tsx
 const App: React.FC = () => {
   return (
     <AuthProvider>
@@ -156,11 +175,43 @@ const App: React.FC = () => {
                 </ProtectedRoute>
               }
             />
+            <Route 
+              path="/payment" 
+              element={
+                <ProtectedRoute>
+                  <PaymentPage />
+                </ProtectedRoute>
+              }
+            />
+            {/* Add Review Routes */}
+            <Route 
+              path="/reviews" 
+              element={
+                <ProtectedRoute>
+                  <ReviewHistoryPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route 
+              path="/review-detail" 
+              element={
+                <ProtectedRoute>
+                  <ReviewDetailPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="conversation-history"
+              element={
+                <ProtectedRoute>
+                  <ConversationHistoryPage/>
+                </ProtectedRoute>
+              }
+            />
           </Routes>
         </div>
       </Router>
     </AuthProvider>
   );
 };
-
 export default App;
