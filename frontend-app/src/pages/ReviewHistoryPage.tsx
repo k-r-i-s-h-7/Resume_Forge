@@ -362,129 +362,135 @@ const ReviewHistoryPage: React.FC = () => {
                 </h3>
                 <div className="h-80">
                   <ResponsiveContainer width="100%" height="100%">
-                    {activeChart === 'progress' && (
-                      <LineChart data={getProgressChartData()}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                        <XAxis 
-                          dataKey="session" 
-                          stroke="#6b7280"
-                          fontSize={12}
-                        />
-                        <YAxis 
-                          stroke="#6b7280"
-                          fontSize={12}
-                          domain={[0, 100]}
-                        />
-                        <Tooltip 
-                          contentStyle={{ 
-                            backgroundColor: 'white', 
-                            border: '1px solid #e5e7eb',
-                            borderRadius: '8px',
-                            boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
-                          }}
-                        />
-                        <Legend />
-                        <Line 
-                          type="monotone" 
-                          dataKey="rating" 
-                          stroke="#3b82f6" 
-                          strokeWidth={3}
-                          dot={{ fill: '#3b82f6', strokeWidth: 2, r: 4 }}
-                          name="Rating (x20)"
-                        />
-                        <Line 
-                          type="monotone" 
-                          dataKey="confidence" 
-                          stroke="#10b981" 
-                          strokeWidth={3}
-                          dot={{ fill: '#10b981', strokeWidth: 2, r: 4 }}
-                          name="Confidence %"
-                        />
-                        <Line 
-                          type="monotone" 
-                          dataKey="knowledge" 
-                          stroke="#8b5cf6" 
-                          strokeWidth={3}
-                          dot={{ fill: '#8b5cf6', strokeWidth: 2, r: 4 }}
-                          name="Knowledge %"
-                        />
-                      </LineChart>
-                    )}
-                    {activeChart === 'distribution' && (
-                      <BarChart data={getRatingDistributionData()}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                        <XAxis 
-                          dataKey="rating" 
-                          stroke="#6b7280"
-                          fontSize={12}
-                        />
-                        <YAxis 
-                          stroke="#6b7280"
-                          fontSize={12}
-                        />
-                        <Tooltip 
-                          contentStyle={{ 
-                            backgroundColor: 'white', 
-                            border: '1px solid #e5e7eb',
-                            borderRadius: '8px',
-                            boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
-                          }}
-                        />
-                        <Bar 
-                          dataKey="count" 
-                          fill="#3b82f6"
-                          radius={[4, 4, 0, 0]}
-                        >
-                          {getRatingDistributionData().map((entry, index) => (
-                            <Cell key={`cell-${index}`} fill={[
-                              '#ef4444',
-                              '#f97316',
-                              '#eab308',
-                              '#84cc16',
-                              '#10b981'
-                            ][index]} />
-                          ))}
-                        </Bar>
-                      </BarChart>
-                    )}
-                    {activeChart === 'comparison' && (
-                      <BarChart data={getMetricComparisonData()}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                        <XAxis 
-                          dataKey="metric" 
-                          stroke="#6b7280"
-                          fontSize={12}
-                        />
-                        <YAxis 
-                          stroke="#6b7280"
-                          fontSize={12}
-                          domain={[0, 100]}
-                        />
-                        <Tooltip 
-                          contentStyle={{ 
-                            backgroundColor: 'white', 
-                            border: '1px solid #e5e7eb',
-                            borderRadius: '8px',
-                            boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
-                          }}
-                        />
-                        <Bar 
-                          dataKey="value" 
-                          radius={[4, 4, 0, 0]}
-                        >
-                          {getMetricComparisonData().map((entry, index) => (
-                            <Cell key={`cell-${index}`} fill={entry.color} />
-                          ))}
-                        </Bar>
-                        <Bar 
-                          dataKey="target" 
-                          radius={[4, 4, 0, 0]}
-                          fill="none"
-                          stroke="#6b7280"
-                          strokeDasharray="5 5"
-                        />
-                      </BarChart>
-                    )}
+                    {(() => {
+                      if (activeChart === 'progress') {
+                        return (
+                          <LineChart data={getProgressChartData()}>
+                            <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                            <XAxis 
+                              dataKey="session" 
+                              stroke="#6b7280"
+                              fontSize={12}
+                            />
+                            <YAxis 
+                              stroke="#6b7280"
+                              fontSize={12}
+                              domain={[0, 100]}
+                            />
+                            <Tooltip 
+                              contentStyle={{ 
+                                backgroundColor: 'white', 
+                                border: '1px solid #e5e7eb',
+                                borderRadius: '8px',
+                                boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
+                              }}
+                            />
+                            <Legend />
+                            <Line 
+                              type="monotone" 
+                              dataKey="rating" 
+                              stroke="#3b82f6" 
+                              strokeWidth={3}
+                              dot={{ fill: '#3b82f6', strokeWidth: 2, r: 4 }}
+                              name="Rating (x20)"
+                            />
+                            <Line 
+                              type="monotone" 
+                              dataKey="confidence" 
+                              stroke="#10b981" 
+                              strokeWidth={3}
+                              dot={{ fill: '#10b981', strokeWidth: 2, r: 4 }}
+                              name="Confidence %"
+                            />
+                            <Line 
+                              type="monotone" 
+                              dataKey="knowledge" 
+                              stroke="#8b5cf6" 
+                              strokeWidth={3}
+                              dot={{ fill: '#8b5cf6', strokeWidth: 2, r: 4 }}
+                              name="Knowledge %"
+                            />
+                          </LineChart>
+                        );
+                      } else if (activeChart === 'distribution') {
+                        return (
+                          <BarChart data={getRatingDistributionData()}>
+                            <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                            <XAxis 
+                              dataKey="rating" 
+                              stroke="#6b7280"
+                              fontSize={12}
+                            />
+                            <YAxis 
+                              stroke="#6b7280"
+                              fontSize={12}
+                            />
+                            <Tooltip 
+                              contentStyle={{ 
+                                backgroundColor: 'white', 
+                                border: '1px solid #e5e7eb',
+                                borderRadius: '8px',
+                                boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
+                              }}
+                            />
+                            <Bar 
+                              dataKey="count" 
+                              fill="#3b82f6"
+                              radius={[4, 4, 0, 0]}
+                            >
+                              {getRatingDistributionData().map((entry, index) => (
+                                <Cell key={`cell-${index}`} fill={[
+                                  '#ef4444',
+                                  '#f97316',
+                                  '#eab308',
+                                  '#84cc16',
+                                  '#10b981'
+                                ][index]} />
+                              ))}
+                            </Bar>
+                          </BarChart>
+                        );
+                      } else {
+                        return (
+                          <BarChart data={getMetricComparisonData()}>
+                            <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                            <XAxis 
+                              dataKey="metric" 
+                              stroke="#6b7280"
+                              fontSize={12}
+                            />
+                            <YAxis 
+                              stroke="#6b7280"
+                              fontSize={12}
+                              domain={[0, 100]}
+                            />
+                            <Tooltip 
+                              contentStyle={{ 
+                                backgroundColor: 'white', 
+                                border: '1px solid #e5e7eb',
+                                borderRadius: '8px',
+                                boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
+                              }}
+                            />
+                            <Bar 
+                              dataKey="value" 
+                              radius={[4, 4, 0, 0]}
+                            >
+                              {getMetricComparisonData().map((entry, index) => (
+                                <Cell key={`cell-${index}`} fill={entry.color} />
+                              ))}
+                            </Bar>
+                            <Bar 
+                              dataKey="target" 
+                              radius={[4, 4, 0, 0]}
+                              fill="none"
+                              stroke="#6b7280"
+                              strokeDasharray="5 5"
+                            />
+                          </BarChart>
+                        );
+                      }
+                    })()}
                   </ResponsiveContainer>
                 </div>
               </div>
