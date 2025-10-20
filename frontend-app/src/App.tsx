@@ -13,7 +13,7 @@ import SessionResultPage from './pages/Review_page';
 import ReviewHistoryPage from './pages/ReviewHistoryPage';
 import ReviewDetailPage from './pages/ReviewDetailPage';
 import ProtectedRoute from './components/ProtectedRoute';
-import PaymentPage from './pages/PaymentPAge';
+import PaymentPage from './pages/PaymentPage';
 import ConversationHistoryPage from './pages/ConversationHistoryPage';
 import { Mic, Camera, Home, MessageCircle, LogOut, User, History, Crown, ChevronDown } from 'lucide-react';
 

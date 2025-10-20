@@ -1659,3 +1659,5 @@ razorpay.errors.BadRequestError: Authentication failed
 [32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-21 01:51:11,391 [0m
 [32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-21 01:51:15,722 [0m
 [32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-21 01:51:15,726 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-21 01:51:47,734 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-21 01:51:47,739 [0m
