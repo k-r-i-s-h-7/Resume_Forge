@@ -37,8 +37,9 @@ class Reviewer:
     async def create_review(self,data):
         resume = data["resume"]
         history = data["conversation_history"]
+        job = data["job_description"]
         async with timeout(30):
-            res = await self.chain.ainvoke({"resume":resume,"Conversation":history})
+            res = await self.chain.ainvoke({"resume":resume,"Conversation":history,"job":job})
         self.review = res
         logger.info(res)
         return res
@@ -52,6 +53,6 @@ class Reviewer:
         Questions = review.get("QuestionBreakdown")
         await insert_interview_review(session_id=session_id,user_id=user_id,rating=Rating,selected=Selected,confidence=Confidence, knowledge=Knowledge,note=Feedback,question_breakdown=Questions)
 
-    
+
     # async def get_review(self, user_id, session_id):
          

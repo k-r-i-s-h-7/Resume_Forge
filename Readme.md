@@ -11,13 +11,12 @@
    
 
 - Essentials:- 
-   - Impose setup rule on 
-   - Fix UI 
-   - Supabase protections 
-   - Update Database on payment (Cron jobs)
+   - Supabase protections -> Give access tokens in query
+   - Update Database on payment (Cron jobs) 
    - Implement direct client-database connections 
-   - Switch to kubernetes instead of docker compose
-   - SEO Optimization
+   - Switch to kubernetes instead of docker compose 
+   - SEO Optimization 
+   - Background -> Sparkles from lucide react
 
 - Timestamping in interview responses 
 

@@ -1165,3 +1165,484 @@ groq.RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached
 [32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 04:52:31,454 [0m
 [32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 04:52:59,132 [0m
 [32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 04:52:59,137 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 05:05:52,639 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 05:05:52,645 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 11:57:18,638 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 11:57:18,644 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-20 12:22:25,865 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/user_subscriptions?select=%2A%2Csubscription_tiers%28%2A%29&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f&status=eq.active&order=subscription_start.desc&limit=1 "HTTP/2 [92m200 OK[0m" - 2025-10-20 12:22:26,804 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Cached tier info for user dbe63367-caac-4e90-85c6-83ff30c3e04f for 61653 seconds - 2025-10-20 12:22:26,822 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 69 - 2025-10-20 12:22:26,826 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 10000 - 2025-10-20 12:22:26,828 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 9931 - 2025-10-20 12:22:26,828 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 12:22:32,430 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 12:22:32,436 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 12:26:24,465 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 12:26:24,470 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-20 12:26:45,690 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 12:26:45,693 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 70 - 2025-10-20 12:26:45,695 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 10000 - 2025-10-20 12:26:45,696 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 9930 - 2025-10-20 12:26:45,697 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 12:26:46,657 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 12:26:46,664 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 12:27:15,665 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 12:27:15,672 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-20 12:32:00,353 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 12:32:00,356 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 71 - 2025-10-20 12:32:00,359 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 10000 - 2025-10-20 12:32:00,360 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 9929 - 2025-10-20 12:32:00,360 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 12:32:01,406 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 12:32:01,411 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 12:32:21,942 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 12:32:21,951 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 12:32:28,775 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 12:32:28,780 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 12:32:41,991 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 12:32:42,000 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 12:41:15,713 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 12:41:15,719 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 12:41:28,055 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 12:41:28,063 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 12:41:44,577 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 12:41:44,594 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 12:45:50,251 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 12:45:50,260 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 12:46:07,219 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 12:46:07,225 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 12:46:24,644 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 12:46:24,651 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-20 12:51:20,732 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 12:51:20,736 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 72 - 2025-10-20 12:51:20,738 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 10000 - 2025-10-20 12:51:20,739 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 9928 - 2025-10-20 12:51:20,740 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 14:30:54,186 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 14:30:54,214 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 14:31:15,202 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 14:31:15,213 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-20 16:14:23,245 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 16:14:23,269 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 73 - 2025-10-20 16:14:23,278 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 10000 - 2025-10-20 16:14:23,279 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 9927 - 2025-10-20 16:14:23,281 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 16:14:37,755 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 16:14:37,794 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-20 16:18:16,113 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 16:18:16,122 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 74 - 2025-10-20 16:18:16,129 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 10000 - 2025-10-20 16:18:16,130 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 9926 - 2025-10-20 16:18:16,132 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-20 16:24:09,733 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 16:24:09,741 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 75 - 2025-10-20 16:24:09,751 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 10000 - 2025-10-20 16:24:09,752 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 9925 - 2025-10-20 16:24:09,753 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-20 16:25:20,777 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 16:25:20,782 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 76 - 2025-10-20 16:25:20,785 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 10000 - 2025-10-20 16:25:20,787 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 9924 - 2025-10-20 16:25:20,787 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-20 16:26:55,822 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 16:26:55,828 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 77 - 2025-10-20 16:26:55,834 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 10000 - 2025-10-20 16:26:55,836 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 9923 - 2025-10-20 16:26:55,837 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 16:27:02,505 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 16:27:02,531 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-20 16:28:40,702 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 16:28:40,708 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 78 - 2025-10-20 16:28:40,713 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 10000 - 2025-10-20 16:28:40,715 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 9922 - 2025-10-20 16:28:40,716 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 16:29:01,083 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 16:29:01,096 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-20 16:50:25,072 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 16:50:25,080 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 79 - 2025-10-20 16:50:25,087 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 10000 - 2025-10-20 16:50:25,089 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 9921 - 2025-10-20 16:50:25,090 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 16:50:27,534 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 16:50:27,555 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 16:51:01,318 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 16:51:01,330 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 17:01:16,891 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 17:01:16,907 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 17:01:37,379 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 17:01:37,389 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 17:01:51,495 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 17:01:51,506 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 17:02:17,207 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 17:02:17,226 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 17:03:14,727 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 17:03:14,738 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 17:03:29,831 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 17:03:29,845 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 17:03:57,830 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 17:03:57,838 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-20 17:04:01,206 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 17:04:01,212 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 80 - 2025-10-20 17:04:01,216 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 10000 - 2025-10-20 17:04:01,217 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 9920 - 2025-10-20 17:04:01,218 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-20 17:51:48,999 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 17:51:49,003 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 81 - 2025-10-20 17:51:49,005 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 10000 - 2025-10-20 17:51:49,005 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 9919 - 2025-10-20 17:51:49,006 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 17:51:50,495 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 17:51:50,505 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 17:52:21,866 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 17:52:21,874 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 17:52:51,175 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 17:52:51,183 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 17:53:49,866 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 17:53:49,873 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 18:35:01,464 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 18:35:01,473 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 18:42:10,926 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 18:42:10,948 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 18:42:25,419 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 18:42:25,427 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/interview_sessions?select=%2A&session_id=eq.Um_j6ratAZsnJs4DVTWVUIpAkufDCnij1llpEea3ijk "HTTP/2 [92m200 OK[0m" - 2025-10-20 18:43:31,283 [0m
+[33mWARNING: app.utils.Supabase_tool  - No session found for session_id: Um_j6ratAZsnJs4DVTWVUIpAkufDCnij1llpEea3ijk - 2025-10-20 18:43:31,287 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/interview_sessions?select=%2A&session_id=eq.Um_j6ratAZsnJs4DVTWVUIpAkufDCnij1llpEea3ijk "HTTP/2 [92m200 OK[0m" - 2025-10-20 18:43:32,301 [0m
+[33mWARNING: app.utils.Supabase_tool  - No session found for session_id: Um_j6ratAZsnJs4DVTWVUIpAkufDCnij1llpEea3ijk - 2025-10-20 18:43:32,303 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/interview_sessions?select=%2A&session_id=eq.Um_j6ratAZsnJs4DVTWVUIpAkufDCnij1llpEea3ijk "HTTP/2 [92m200 OK[0m" - 2025-10-20 18:43:33,381 [0m
+[33mWARNING: app.utils.Supabase_tool  - No session found for session_id: Um_j6ratAZsnJs4DVTWVUIpAkufDCnij1llpEea3ijk - 2025-10-20 18:43:33,383 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/interview_sessions?select=%2A&session_id=eq.Um_j6ratAZsnJs4DVTWVUIpAkufDCnij1llpEea3ijk "HTTP/2 [92m200 OK[0m" - 2025-10-20 18:43:43,803 [0m
+[33mWARNING: app.utils.Supabase_tool  - No session found for session_id: Um_j6ratAZsnJs4DVTWVUIpAkufDCnij1llpEea3ijk - 2025-10-20 18:43:43,807 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/interview_sessions?select=%2A&session_id=eq.Um_j6ratAZsnJs4DVTWVUIpAkufDCnij1llpEea3ijk "HTTP/2 [92m200 OK[0m" - 2025-10-20 18:43:57,137 [0m
+[33mWARNING: app.utils.Supabase_tool  - No session found for session_id: Um_j6ratAZsnJs4DVTWVUIpAkufDCnij1llpEea3ijk - 2025-10-20 18:43:57,139 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 18:44:05,913 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 18:44:05,922 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/interview_sessions?select=%2A&session_id=eq.23ycsQCgcKr4lL2eciqSZLz9g2fLv0mTrX5aQziecaI "HTTP/2 [92m200 OK[0m" - 2025-10-20 18:44:10,726 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched interview session: 23ycsQCgcKr4lL2eciqSZLz9g2fLv0mTrX5aQziecaI - 2025-10-20 18:44:10,732 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 18:44:15,316 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 18:44:15,321 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-20 18:44:29,720 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 18:44:29,730 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 82 - 2025-10-20 18:44:29,735 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 10000 - 2025-10-20 18:44:29,736 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 9918 - 2025-10-20 18:44:29,736 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 18:44:31,270 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 18:44:31,278 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 18:46:14,849 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 18:46:14,857 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 18:53:21,977 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 18:53:21,990 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 18:54:17,779 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 18:54:17,783 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 18:56:09,668 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 18:56:09,678 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 18:56:19,611 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 18:56:19,616 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 18:56:26,738 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 18:56:26,745 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 18:57:27,194 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 18:57:27,200 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 19:03:20,000 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 19:03:20,009 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 19:03:38,269 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 19:03:38,275 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 19:04:52,831 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 19:04:52,839 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 19:07:27,996 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 19:07:28,003 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 19:07:59,649 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 19:07:59,656 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 19:50:38,422 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 19:50:38,436 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 19:55:40,063 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 19:55:40,081 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 19:56:33,183 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 19:56:33,198 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 19:56:36,810 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 19:56:36,820 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 20:07:44,988 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 20:07:45,008 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 20:08:03,002 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 20:08:03,011 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 20:18:58,712 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 20:18:58,732 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 20:19:16,842 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 20:19:16,856 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/interview_sessions?select=%2A&session_id=eq.FSlOxiA1baa6yzk6tmWEPTtJyUraxSY3bmJ4fUq0E4w "HTTP/2 [92m200 OK[0m" - 2025-10-20 20:21:38,645 [0m
+[33mWARNING: app.utils.Supabase_tool  - No session found for session_id: FSlOxiA1baa6yzk6tmWEPTtJyUraxSY3bmJ4fUq0E4w - 2025-10-20 20:21:38,651 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-20 20:21:46,123 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 20:21:46,135 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 83 - 2025-10-20 20:21:46,143 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 10000 - 2025-10-20 20:21:46,144 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 9917 - 2025-10-20 20:21:46,145 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 20:21:59,659 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 20:21:59,671 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 20:22:35,772 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 20:22:35,788 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/interview_sessions?select=%2A&session_id=eq.-A2ikG44JElTEy7Lk9Zlk7jkDmqdTmv1snrkfKXAHxM "HTTP/2 [92m200 OK[0m" - 2025-10-20 20:22:44,661 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched interview session: -A2ikG44JElTEy7Lk9Zlk7jkDmqdTmv1snrkfKXAHxM - 2025-10-20 20:22:44,668 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/interview_sessions?select=%2A&session_id=eq.-A2ikG44JElTEy7Lk9Zlk7jkDmqdTmv1snrkfKXAHxM "HTTP/2 [92m200 OK[0m" - 2025-10-20 20:27:00,213 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched interview session: -A2ikG44JElTEy7Lk9Zlk7jkDmqdTmv1snrkfKXAHxM - 2025-10-20 20:27:00,220 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 20:31:28,389 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 20:31:28,406 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 20:31:50,587 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 20:31:50,602 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 20:32:03,463 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 20:32:03,473 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/interview_sessions?select=%2A&session_id=eq.-A2ikG44JElTEy7Lk9Zlk7jkDmqdTmv1snrkfKXAHxM "HTTP/2 [92m200 OK[0m" - 2025-10-20 20:32:37,853 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched interview session: -A2ikG44JElTEy7Lk9Zlk7jkDmqdTmv1snrkfKXAHxM - 2025-10-20 20:32:37,861 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-20 20:33:32,823 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 20:33:32,829 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 84 - 2025-10-20 20:33:32,833 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 10000 - 2025-10-20 20:33:32,835 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 9916 - 2025-10-20 20:33:32,836 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-20 20:36:37,778 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 20:36:37,785 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 85 - 2025-10-20 20:36:37,790 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 10000 - 2025-10-20 20:36:37,791 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 9915 - 2025-10-20 20:36:37,793 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-20 20:40:09,723 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 20:40:09,730 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 86 - 2025-10-20 20:40:09,736 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 10000 - 2025-10-20 20:40:09,737 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 9914 - 2025-10-20 20:40:09,739 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-20 20:40:23,449 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 20:40:23,454 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 87 - 2025-10-20 20:40:23,458 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 10000 - 2025-10-20 20:40:23,459 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 9913 - 2025-10-20 20:40:23,460 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-20 20:40:37,157 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 20:40:37,162 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 88 - 2025-10-20 20:40:37,166 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 10000 - 2025-10-20 20:40:37,167 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 9912 - 2025-10-20 20:40:37,168 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-20 20:40:54,044 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 20:40:54,049 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 89 - 2025-10-20 20:40:54,053 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 10000 - 2025-10-20 20:40:54,054 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 9911 - 2025-10-20 20:40:54,056 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-20 20:41:24,624 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 20:41:24,630 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 90 - 2025-10-20 20:41:24,634 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 10000 - 2025-10-20 20:41:24,635 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 9910 - 2025-10-20 20:41:24,635 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-20 20:42:05,758 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 20:42:05,762 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 91 - 2025-10-20 20:42:05,766 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 10000 - 2025-10-20 20:42:05,767 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 9909 - 2025-10-20 20:42:05,768 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-20 20:42:27,258 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 20:42:27,263 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 92 - 2025-10-20 20:42:27,270 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 10000 - 2025-10-20 20:42:27,272 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 9908 - 2025-10-20 20:42:27,273 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-20 20:43:11,733 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 20:43:11,736 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 93 - 2025-10-20 20:43:11,740 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 10000 - 2025-10-20 20:43:11,741 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 9907 - 2025-10-20 20:43:11,742 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-20 20:43:43,525 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 20:43:43,529 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 94 - 2025-10-20 20:43:43,533 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 10000 - 2025-10-20 20:43:43,534 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 9906 - 2025-10-20 20:43:43,535 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-20 20:43:54,237 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 20:43:54,241 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 95 - 2025-10-20 20:43:54,244 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 10000 - 2025-10-20 20:43:54,245 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 9905 - 2025-10-20 20:43:54,246 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-20 20:44:14,808 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 20:44:14,814 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 96 - 2025-10-20 20:44:14,818 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 10000 - 2025-10-20 20:44:14,819 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 9904 - 2025-10-20 20:44:14,820 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-20 20:44:35,539 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 20:44:35,547 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 97 - 2025-10-20 20:44:35,552 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 10000 - 2025-10-20 20:44:35,553 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 9903 - 2025-10-20 20:44:35,554 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-20 20:46:24,272 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 20:46:24,277 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 98 - 2025-10-20 20:46:24,282 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 10000 - 2025-10-20 20:46:24,283 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 9902 - 2025-10-20 20:46:24,284 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 20:46:26,852 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 20:46:26,867 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 21:06:09,762 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 21:06:09,776 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/interview_sessions?select=%2A&session_id=eq.-A2ikG44JElTEy7Lk9Zlk7jkDmqdTmv1snrkfKXAHxM "HTTP/2 [92m200 OK[0m" - 2025-10-20 21:06:16,009 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched interview session: -A2ikG44JElTEy7Lk9Zlk7jkDmqdTmv1snrkfKXAHxM - 2025-10-20 21:06:16,018 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/interview_sessions?select=%2A&session_id=eq.-A2ikG44JElTEy7Lk9Zlk7jkDmqdTmv1snrkfKXAHxM "HTTP/2 [92m200 OK[0m" - 2025-10-20 21:07:06,211 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched interview session: -A2ikG44JElTEy7Lk9Zlk7jkDmqdTmv1snrkfKXAHxM - 2025-10-20 21:07:06,218 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/interview_sessions?select=%2A&session_id=eq.-A2ikG44JElTEy7Lk9Zlk7jkDmqdTmv1snrkfKXAHxM "HTTP/2 [92m200 OK[0m" - 2025-10-20 21:07:57,984 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched interview session: -A2ikG44JElTEy7Lk9Zlk7jkDmqdTmv1snrkfKXAHxM - 2025-10-20 21:07:57,988 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/interview_sessions?select=%2A&session_id=eq.-A2ikG44JElTEy7Lk9Zlk7jkDmqdTmv1snrkfKXAHxM "HTTP/2 [92m200 OK[0m" - 2025-10-20 21:08:26,169 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched interview session: -A2ikG44JElTEy7Lk9Zlk7jkDmqdTmv1snrkfKXAHxM - 2025-10-20 21:08:26,178 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 21:26:21,279 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 21:26:21,296 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-20 21:26:51,524 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 21:26:51,530 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 99 - 2025-10-20 21:26:51,534 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 10000 - 2025-10-20 21:26:51,534 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 9901 - 2025-10-20 21:26:51,536 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 21:26:52,693 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 21:26:52,707 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-20 21:27:57,228 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 21:27:57,234 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 100 - 2025-10-20 21:27:57,240 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 10000 - 2025-10-20 21:27:57,242 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 9900 - 2025-10-20 21:27:57,243 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 21:27:58,391 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 21:27:58,408 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-20 21:28:01,937 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 21:28:01,943 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 101 - 2025-10-20 21:28:01,949 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 10000 - 2025-10-20 21:28:01,951 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 9899 - 2025-10-20 21:28:01,952 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 21:28:04,170 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 21:28:04,187 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 21:37:06,971 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 21:37:06,982 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 21:37:35,366 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 21:37:35,394 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 21:38:12,827 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 21:38:12,835 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 21:38:24,811 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 21:38:24,824 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 21:39:24,507 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 21:39:24,525 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 21:40:16,836 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 21:40:16,846 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 21:41:12,030 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 21:41:12,043 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 21:41:19,622 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 21:41:19,635 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 21:41:39,068 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 21:41:39,078 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 21:41:49,897 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 21:41:49,908 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-20 21:42:55,780 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 21:42:55,787 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 102 - 2025-10-20 21:42:55,793 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 10000 - 2025-10-20 21:42:55,795 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 9898 - 2025-10-20 21:42:55,796 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-20 21:43:30,513 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 21:43:30,520 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 103 - 2025-10-20 21:43:30,526 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 10000 - 2025-10-20 21:43:30,529 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 9897 - 2025-10-20 21:43:30,531 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 21:43:32,828 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 21:43:32,841 [0m
+[32m[92mINFO[0m: app.utils.SupabaseConnectionManager  - Supabase client created successfully - 2025-10-20 22:15:31,816 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 22:15:34,228 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 22:15:34,243 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/interview_sessions?select=%2A&session_id=eq.-A2ikG44JElTEy7Lk9Zlk7jkDmqdTmv1snrkfKXAHxM "HTTP/2 [92m200 OK[0m" - 2025-10-20 22:16:26,876 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched interview session: -A2ikG44JElTEy7Lk9Zlk7jkDmqdTmv1snrkfKXAHxM - 2025-10-20 22:16:27,148 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/interview_sessions?select=%2A&session_id=eq.-A2ikG44JElTEy7Lk9Zlk7jkDmqdTmv1snrkfKXAHxM "HTTP/2 [92m200 OK[0m" - 2025-10-20 22:19:48,367 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched interview session: -A2ikG44JElTEy7Lk9Zlk7jkDmqdTmv1snrkfKXAHxM - 2025-10-20 22:19:48,370 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-20 22:21:57,846 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 22:21:57,874 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 104 - 2025-10-20 22:21:57,879 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 10000 - 2025-10-20 22:21:57,880 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 9896 - 2025-10-20 22:21:57,881 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 22:21:59,464 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 22:21:59,483 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-20 22:22:16,503 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 22:22:16,511 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 105 - 2025-10-20 22:22:16,519 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 10000 - 2025-10-20 22:22:16,521 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 9895 - 2025-10-20 22:22:16,523 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 22:22:17,920 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 22:22:17,936 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 22:25:37,898 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 22:25:37,906 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 22:26:53,544 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 22:26:53,559 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /razorpay/create-order - 2025-10-20 22:33:46,463 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 22:33:46,466 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 2 - 2025-10-20 22:33:46,470 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 10000 - 2025-10-20 22:33:46,471 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 9998 - 2025-10-20 22:33:46,472 [0m
+[31mERROR: app.routes.payments  - Error creating Razorpay order: Authentication failed - 2025-10-20 22:33:47,688 [0m
+Traceback (most recent call last):
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\app\routes\payments.py", line 46, in create_razorpay_order
+    order = razorpay_client.order.create(data=order_data)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\razorpay\resources\order.py", line 71, in create
+    return self.post_url(url, data, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\razorpay\resources\base.py", line 20, in post_url
+    return self.client.post(url, data, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\razorpay\client.py", line 252, in post
+    return self.request('post', path, data=data, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\razorpay\client.py", line 200, in request
+    raise BadRequestError(msg)
+razorpay.errors.BadRequestError: Authentication failed
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-20 23:15:52,294 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 23:15:52,298 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 106 - 2025-10-20 23:15:52,300 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 10000 - 2025-10-20 23:15:52,300 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 9894 - 2025-10-20 23:15:52,301 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 23:19:19,632 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 23:19:19,639 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 23:21:02,449 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 23:21:02,456 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 23:21:07,965 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 23:21:07,972 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 23:21:50,315 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 23:21:50,320 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 23:22:09,048 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 23:22:09,056 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 23:23:03,191 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 23:23:03,198 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 23:23:46,633 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 23:23:46,641 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 23:26:57,571 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 23:26:57,577 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 23:27:49,798 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 23:27:49,805 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 23:27:56,088 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 23:27:56,090 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 23:28:24,532 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 23:28:24,541 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 23:28:53,568 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 23:28:53,574 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 23:29:07,191 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 23:29:07,200 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 23:29:15,797 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 23:29:15,802 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 23:29:34,866 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 23:29:34,877 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 23:30:45,733 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 23:30:45,739 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 23:31:47,111 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 23:31:47,120 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 23:32:14,266 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 23:32:14,278 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 23:32:23,266 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 23:32:23,279 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 23:33:10,269 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 23:33:10,274 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-20 23:34:20,097 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-20 23:34:20,108 [0m
+[33mWARNING: dotenv.main  - python-dotenv could not parse statement starting at line 1 - 2025-10-20 23:38:22,219 [0m
+[32m[92mINFO[0m: app.utils.SupabaseConnectionManager  - Supabase client created successfully - 2025-10-21 01:23:03,346 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-21 01:23:04,861 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-21 01:23:04,872 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-21 01:23:28,997 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-21 01:23:29,004 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-21 01:23:39,995 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-21 01:23:40,000 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-21 01:40:30,956 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-21 01:40:30,975 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 107 - 2025-10-21 01:40:30,978 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 10000 - 2025-10-21 01:40:30,979 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 9893 - 2025-10-21 01:40:30,979 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-21 01:40:50,571 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-21 01:40:50,577 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-21 01:43:42,537 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-21 01:43:42,545 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/interview_sessions?select=%2A&session_id=eq.23ycsQCgcKr4lL2eciqSZLz9g2fLv0mTrX5aQziecaI "HTTP/2 [92m200 OK[0m" - 2025-10-21 01:46:37,429 [0m
+[32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched interview session: 23ycsQCgcKr4lL2eciqSZLz9g2fLv0mTrX5aQziecaI - 2025-10-21 01:46:37,432 [0m

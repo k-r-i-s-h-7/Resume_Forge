@@ -93,3 +93,7 @@ async def rate_limiter_dependency(
         )
 
     return {"user": user, "meta": meta}
+
+async def shutdown():
+    redis_client.close()
+    redis_pool.disconnect()

@@ -1,132 +1,162 @@
-// Update your Dashboard component
+// Updated Professional Dashboard Component
 import React from 'react';
-import { Mic, FileText, CheckCircle, MessageCircle, Camera, Clock, Crown } from 'lucide-react';
+import { Mic, FileText, CheckCircle, MessageCircle, Camera, Clock, Crown, Users, Award, Shield } from 'lucide-react';
 import { Link } from 'react-router-dom';
+
 const Dashboard = () => {
   const mainFeatures = [
     {
       id: 'ai-interviewer',
       title: 'AI Mock Interviewer',
-      description: 'Practice interviews with AI-powered feedback. Real-time voice interaction to help you prepare for your next job interview.',
+      description: 'Practice with realistic AI interviews and receive detailed feedback on your responses and communication skills.',
       icon: Mic,
       route: '/voice-chat',
       status: 'Available',
-      bgColor: 'bg-primary',
+      bgColor: 'bg-blue-600',
       available: true,
       premium: false
     },
     {
       id: 'resume-generator', 
       title: 'Resume Generator',
-      description: 'Create professional resumes with AI assistance. Generate tailored content based on your experience and target role.',
+      description: 'Create professional, ATS-optimized resumes tailored to your target roles and industries.',
       icon: FileText,
       route: '/resume-generator',
       status: 'Premium',
-      bgColor: 'bg-amber-500',
+      bgColor: 'bg-blue-800',
       available: true,
       premium: true
     },
     {
       id: 'resume-grader',
       title: 'Resume Grader',
-      description: 'Get detailed feedback on your resume. AI analysis provides scores and suggestions for improvement.',
+      description: 'Get comprehensive analysis and actionable feedback to improve your resume effectiveness.',
       icon: CheckCircle,
       route: '/resume-grader', 
       status: 'Premium',
-      bgColor: 'bg-amber-500',
+      bgColor: 'bg-blue-800',
       available: true,
       premium: true
     }
   ];
 
-  // ... rest of your existing dashboard code
+  const stats = [
+    { value: '10,000+', label: 'Users Trained', icon: Users },
+    { value: '95%', label: 'Success Rate', icon: Award },
+    { value: '24/7', label: 'AI Support', icon: Shield }
+  ];
 
   return (
-    <div className="min-h-screen bg-primary">
-      <div className="min-h-screen bg-black/10 backdrop-blur-sm">
-        <div className="max-w-7xl mx-auto px-6 py-16">
-          {/* Header - Add upgrade button */}
-          <div className="text-center mb-16 relative">
-            <div className="inline-flex items-center bg-primary-foreground/20 backdrop-blur-md border border-primary-foreground/30 rounded-full px-6 py-3 mb-8">
-              <div className="w-2 h-2 bg-green-400 rounded-full mr-3 animate-pulse"></div>
-              <span className="text-primary-foreground font-medium">Career Prep Platform</span>
-            </div>
-            
-            {/* Upgrade Button */}
-            <div className="absolute top-0 right-0">
-              <Link 
-                to="/payment" 
-                className="inline-flex items-center bg-gradient-to-r from-amber-500 to-orange-600 text-white px-6 py-3 rounded-full font-semibold hover:from-amber-600 hover:to-orange-700 transition-all shadow-lg hover:shadow-xl"
-              >
-                <Crown className="w-5 h-5 mr-2" />
-                Upgrade to Premium
-              </Link>
-            </div>
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-blue-400">
+    {/* //  <div className="min-h-screen bg-[radial-gradient(circle_at_center,_#bfdbfe,_#ffffff)]">  */}
 
-            <h1 className="text-6xl font-bold text-primary-foreground mb-6 tracking-tight">
-              AI Career Assistant
-            </h1>
-            <p className="text-xl text-primary-foreground/90 max-w-3xl mx-auto leading-relaxed">
-              Prepare for your dream job with AI-powered mock interviews, resume generation, and professional feedback
+      {/* Background Texture */}
+      {/* <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.8),rgba(255,255,255,0.8)),url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmMWY1ZjkiIGZpbGwtb3BhY2l0eT0iMC40Ij48Y2lyY2xlIGN4PSIzMCIgY3k9IjMwIiByPSIyIi8+PC9nPjwvZz48L3N2Zz4=')] opacity-50"></div> */}
+      
+      <div className="relative max-w-7xl mx-auto px-6 py-28">
+        {/* Header Section */}
+        <header className="flex justify-between items-center mb-20">
+          <div className="flex items-center space-x-3">
+            <div className="w-3 h-3 bg-blue-600 rounded-full"></div>
+            <span className="text-blue-800 font-semibold text-lg">CareerPrep AI</span>
+          </div>
+          
+          <Link 
+            to="/payment" 
+            className="inline-flex items-center bg-gradient-to-r from-blue-700 to-blue-800 text-white px-8 py-3 rounded-lg font-semibold hover:from-blue-800 hover:to-blue-900 transition-all shadow-md hover:shadow-lg"
+          >
+            <Crown className="w-5 h-5 mr-2" />
+            Upgrade to Premium
+          </Link>
+        </header>
+
+        {/* Hero Section */}
+        <section className="text-center mb-24">
+          <h1 className="text-5xl font-bold text-gray-900 mb-6 leading-tight">
+            Advance Your Career with 
+            <span className="text-blue-700"> AI-Powered</span> Preparation
+          </h1>
+          <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed mb-12">
+            Comprehensive interview practice, resume optimization, and career coaching powered by advanced artificial intelligence.
+          </p>
+
+          {/* Stats Section */}
+          <div className="grid grid-cols-3 gap-8 max-w-2xl mx-auto">
+            {stats.map((stat, index) => {
+              const IconComponent = stat.icon;
+              return (
+                <div key={index} className="text-center">
+                  <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                    <IconComponent className="w-6 h-6 text-blue-600" />
+                  </div>
+                  <div className="text-2xl font-bold text-gray-900">{stat.value}</div>
+                  <div className="text-gray-500 text-sm">{stat.label}</div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Main Features Section */}
+        <section className="mb-24">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">Professional Tools</h2>
+            <p className="text-gray-600 text-lg max-w-2xl mx-auto">
+              Access our suite of AI-powered career preparation tools designed to help you succeed.
             </p>
           </div>
 
-          {/* Main Features - Updated with premium badges */}
-          <div className="grid lg:grid-cols-3 gap-8 mb-16">
+          <div className="grid lg:grid-cols-3 gap-8">
             {mainFeatures.map((feature, index) => {
               const IconComponent = feature.icon;
               return (
                 <div 
                   key={feature.id}
-                  className={`group relative bg-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 ${
-                    feature.available ? 'cursor-pointer hover:-translate-y-2' : 'opacity-75'
-                  } ${feature.premium ? 'border-2 border-amber-300' : ''}`}
+                  className={`group relative bg-white rounded-xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100 ${
+                    feature.available ? 'cursor-pointer' : 'opacity-75'
+                  } ${feature.premium ? 'ring-2 ring-blue-200' : ''}`}
                   onClick={() => feature.available && (feature.premium ? window.location.href = '/payment' : console.log(`Navigate to: ${feature.route}`))}
-                  style={{ animationDelay: `${index * 150}ms` }}
                 >
                   {feature.premium && (
-                    <div className="absolute -top-3 -right-3 bg-amber-500 text-white px-3 py-1 rounded-full text-xs font-bold flex items-center">
+                    <div className="absolute -top-2 -right-2 bg-gradient-to-r from-blue-700 to-blue-800 text-white px-3 py-1 rounded-full text-xs font-semibold flex items-center shadow-md">
                       <Crown className="w-3 h-3 mr-1" />
                       PREMIUM
                     </div>
                   )}
                   
                   <div className="flex items-start justify-between mb-6">
-                    <div className={`${feature.bgColor} w-14 h-14 rounded-xl flex items-center justify-center shadow-lg`}>
-                      <IconComponent className="w-7 h-7 text-white" />
+                    <div className={`${feature.bgColor} w-12 h-12 rounded-lg flex items-center justify-center shadow-sm`}>
+                      <IconComponent className="w-6 h-6 text-white" />
                     </div>
-                    <div className={`px-3 py-1 rounded-full text-xs font-semibold ${
+                    <div className={`px-3 py-1 rounded-full text-xs font-medium ${
                       feature.premium 
-                        ? 'bg-amber-100 text-amber-700' 
+                        ? 'bg-blue-50 text-blue-700' 
                         : feature.available 
-                        ? 'bg-green-100 text-green-700' 
-                        : 'bg-orange-100 text-orange-700'
+                        ? 'bg-green-50 text-green-700' 
+                        : 'bg-orange-50 text-orange-700'
                     }`}>
                       {feature.status}
                     </div>
                   </div>
                   
-                  <h2 className="text-2xl font-bold text-gray-900 mb-3">{feature.title}</h2>
-                  <p className="text-gray-600 mb-8 leading-relaxed text-sm">
+                  <h3 className="text-xl font-semibold text-gray-900 mb-3">{feature.title}</h3>
+                  <p className="text-gray-600 mb-6 leading-relaxed text-[15px]">
                     {feature.description}
                   </p>
                   
                   <div className="flex items-center justify-between">
                     {feature.available ? (
-                      <button className={`px-6 py-3 rounded-lg font-semibold flex items-center group-hover:translate-x-1 transition-transform ${
+                      <button className={`px-6 py-2.5 rounded-lg font-medium text-[15px] transition-colors ${
                         feature.premium 
-                          ? 'bg-amber-500 text-white hover:bg-amber-600' 
-                          : 'bg-primary text-primary-foreground hover:bg-primary/90'
+                          ? 'bg-blue-600 text-white hover:bg-blue-700' 
+                          : 'bg-blue-50 text-blue-700 hover:bg-blue-100'
                       }`}>
-                        {feature.premium ? 'Upgrade to Access' : 'Start Now'}
-                        <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                        </svg>
+                        {feature.premium ? 'Upgrade to Access' : 'Get Started'}
                       </button>
                     ) : (
                       <div className="flex items-center text-gray-500">
                         <Clock className="w-4 h-4 mr-2" />
-                        <span className="text-sm font-medium">In Development</span>
+                        <span className="text-sm">Coming Soon</span>
                       </div>
                     )}
                   </div>
@@ -134,80 +164,135 @@ const Dashboard = () => {
               );
             })}
           </div>
+        </section>
 
-          {/* Pricing Section */}
-          <div className="bg-white/10 backdrop-blur-md rounded-3xl border border-white/20 p-12 mb-16">
-            <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold text-white mb-4">
-                Choose Your Plan
-              </h2>
-              <p className="text-white/80 text-xl">
-                Flexible pricing to suit your career preparation needs
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-3 gap-8">
-              {/* Free Plan */}
-              <div className="bg-white rounded-2xl p-8 text-center">
-                <h3 className="text-2xl font-bold text-gray-900 mb-4">Free</h3>
-                <div className="text-4xl font-bold text-gray-900 mb-6">₹0</div>
-                <ul className="space-y-4 mb-8">
-                  <li className="text-gray-600">Basic AI Interviews</li>
-                  <li className="text-gray-600">Limited to 3 sessions/month</li>
-                  <li className="text-gray-600">Standard Support</li>
-                  <li className="text-gray-400 line-through">Resume Generator</li>
-                  <li className="text-gray-400 line-through">Advanced Analytics</li>
-                </ul>
-                <button className="w-full bg-gray-200 text-gray-800 py-3 rounded-lg font-semibold">
-                  Current Plan
-                </button>
-              </div>
-
-              {/* Premium Plan */}
-              <div className="bg-gradient-to-br from-amber-500 to-orange-600 rounded-2xl p-8 text-center transform scale-105 relative">
-                <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-amber-500 text-white px-6 py-2 rounded-full font-bold">
-                  MOST POPULAR
-                </div>
-                <h3 className="text-2xl font-bold text-white mb-4">Premium</h3>
-                <div className="text-4xl font-bold text-white mb-6">₹499<span className="text-xl">/month</span></div>
-                <ul className="space-y-4 mb-8 text-white">
-                  <li>Unlimited AI Interviews</li>
-                  <li>Resume Generator Access</li>
-                  <li>Resume Grader</li>
-                  <li>Advanced Analytics</li>
-                  <li>Priority Support</li>
-                </ul>
-                <Link 
-                  to="/payment" 
-                  className="w-full bg-white text-amber-600 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors block"
-                >
-                  Upgrade Now
-                </Link>
-              </div>
-
-              {/* Pro Plan */}
-              <div className="bg-white rounded-2xl p-8 text-center">
-                <h3 className="text-2xl font-bold text-gray-900 mb-4">Pro</h3>
-                <div className="text-4xl font-bold text-gray-900 mb-6">₹999<span className="text-xl">/month</span></div>
-                <ul className="space-y-4 mb-8">
-                  <li className="text-gray-600">Everything in Premium</li>
-                  <li className="text-gray-600">Custom Interview Sets</li>
-                  <li className="text-gray-600">1-on-1 Career Coaching</li>
-                  <li className="text-gray-600">Dedicated Support</li>
-                  <li className="text-gray-600">Export Reports</li>
-                </ul>
-                <Link 
-                  to="/payment" 
-                  className="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors block"
-                >
-                  Get Pro
-                </Link>
-              </div>
-            </div>
+        {/* Pricing Section */}
+        <section className="bg-white rounded-2xl shadow-lg border border-gray-100 p-12 mb-16">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">
+              Choose Your Plan
+            </h2>
+            <p className="text-gray-600 text-lg max-w-2xl mx-auto">
+              Select the plan that best fits your career preparation needs and goals
+            </p>
           </div>
 
-          {/* Rest of your existing dashboard code */}
-        </div>
+          <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+            {/* Free Plan */}
+            <div className="bg-gray-50 rounded-xl p-8 border border-gray-200">
+              <h3 className="text-2xl font-semibold text-gray-900 mb-4">Starter</h3>
+              <div className="text-3xl font-bold text-gray-900 mb-2">₹0</div>
+              <div className="text-gray-500 text-sm mb-6">Forever free</div>
+              <ul className="space-y-4 mb-8">
+                <li className="flex items-center text-gray-600">
+                  <CheckCircle className="w-5 h-5 text-green-500 mr-3" />
+                  Basic AI Interviews
+                </li>
+                <li className="flex items-center text-gray-600">
+                  <CheckCircle className="w-5 h-5 text-green-500 mr-3" />
+                  3 sessions/month
+                </li>
+                <li className="flex items-center text-gray-400">
+                  <CheckCircle className="w-5 h-5 text-gray-300 mr-3" />
+                  Resume Generator
+                </li>
+                <li className="flex items-center text-gray-400">
+                  <CheckCircle className="w-5 h-5 text-gray-300 mr-3" />
+                  Advanced Analytics
+                </li>
+              </ul>
+              <button className="w-full bg-gray-200 text-gray-700 py-3 rounded-lg font-semibold hover:bg-gray-300 transition-colors">
+                Current Plan
+              </button>
+            </div>
+
+            {/* Premium Plan - Highlighted */}
+            <div className="bg-gradient-to-br from-blue-600 to-blue-700 rounded-xl p-8 text-white relative transform scale-105 shadow-xl">
+              <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-blue-800 text-white px-6 py-2 rounded-full font-semibold text-sm">
+                RECOMMENDED
+              </div>
+              <h3 className="text-2xl font-semibold mb-4">Professional</h3>
+              <div className="text-3xl font-bold mb-2">₹499</div>
+              <div className="text-blue-100 text-sm mb-6">per month</div>
+              <ul className="space-y-4 mb-8">
+                <li className="flex items-center">
+                  <CheckCircle className="w-5 h-5 text-white mr-3" />
+                  Unlimited AI Interviews
+                </li>
+                <li className="flex items-center">
+                  <CheckCircle className="w-5 h-5 text-white mr-3" />
+                  Resume Generator
+                </li>
+                <li className="flex items-center">
+                  <CheckCircle className="w-5 h-5 text-white mr-3" />
+                  Resume Grader
+                </li>
+                <li className="flex items-center">
+                  <CheckCircle className="w-5 h-5 text-white mr-3" />
+                  Advanced Analytics
+                </li>
+              </ul>
+              <Link 
+                to="/payment" 
+                className="w-full bg-white text-blue-600 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors block text-center"
+              >
+                Upgrade Now
+              </Link>
+            </div>
+
+            {/* Pro Plan */}
+            <div className="bg-gray-50 rounded-xl p-8 border border-gray-200">
+              <h3 className="text-2xl font-semibold text-gray-900 mb-4">Enterprise</h3>
+              <div className="text-3xl font-bold text-gray-900 mb-2">₹999</div>
+              <div className="text-gray-500 text-sm mb-6">per month</div>
+              <ul className="space-y-4 mb-8">
+                <li className="flex items-center text-gray-600">
+                  <CheckCircle className="w-5 h-5 text-green-500 mr-3" />
+                  All Professional Features
+                </li>
+                <li className="flex items-center text-gray-600">
+                  <CheckCircle className="w-5 h-5 text-green-500 mr-3" />
+                  Custom Interviews
+                </li>
+                <li className="flex items-center text-gray-600">
+                  <CheckCircle className="w-5 h-5 text-green-500 mr-3" />
+                  1-on-1 Coaching
+                </li>
+                <li className="flex items-center text-gray-600">
+                  <CheckCircle className="w-5 h-5 text-green-500 mr-3" />
+                  Dedicated Support
+                </li>
+              </ul>
+              <Link 
+                to="/payment" 
+                className="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors block text-center"
+              >
+                Get Started
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* CTA Section */}
+        <section className="text-center bg-blue-600 rounded-2xl p-12">
+          <h2 className="text-3xl font-bold text-white mb-4">
+            Ready to Advance Your Career?
+          </h2>
+          <p className="text-blue-100 text-lg mb-8 max-w-2xl mx-auto">
+            Join thousands of professionals who have accelerated their career growth with our AI-powered platform.
+          </p>
+          <div className="flex justify-center space-x-4">
+            <Link 
+              to="/payment" 
+              className="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors"
+            >
+              Start Free Trial
+            </Link>
+            <button className="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition-colors">
+              Schedule Demo
+            </button>
+          </div>
+        </section>
       </div>
     </div>
   );

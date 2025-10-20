@@ -6,26 +6,26 @@ from app.config import config,setup_logging,get_logger
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from prometheus_client import Counter, Histogram, generate_latest
-from app.routes import Interview_routes, payments
+from app.routes import Interview_routes, payments, manager
+from app.middleware import shutdown
+from app.utils import conn_manager
 import uuid
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     
     yield
-    # for session_id in list(manager.active_connections.keys()):
-    #     await manager.active_connections[session_id].close(code=1001)
-
-    # await redis_client.close(True)
-    # await redis_pool.disconnect()
-
+    await manager.shutdown()
+    await shutdown()
+    await conn_manager.close()
+    
 
 app = FastAPI(
     lifespan=lifespan,
     title="Resume Forge",
     description="API for managing medicines, distributors, and pharmacists.",
     version="1.0.0",
-    
+
     ) 
 
 # Allow CORS

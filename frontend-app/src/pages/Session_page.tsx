@@ -238,7 +238,7 @@ const SessionSetup: React.FC<SessionSetupProps> = ({
       {/* Dark overlay for better contrast */}
       <div className="absolute inset-0 bg-foreground opacity-40" />
 
-      <div className="relative z-10 min-h-screen flex flex-col">
+      <div className="relative z-10 min-h-screen flex flex-col py-24">
         {/* Header */}
         <div className="p-6">
           <div className="bg-primary-foreground/10 backdrop-blur-md rounded-2xl p-6 max-w-4xl mx-auto border border-primary-foreground/20">

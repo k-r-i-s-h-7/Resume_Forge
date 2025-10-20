@@ -63,3 +63,8 @@ class ConnectionManager:
         websocket = self.active_connections.get(session_id)
         if websocket:
             await websocket.send_bytes(data)
+    
+    async def shutdown(self):
+        self.session_manager.shutdown()
+        for session_id in list(self.active_connections.keys()):
+            await self.active_connections[session_id].close(code=1001)

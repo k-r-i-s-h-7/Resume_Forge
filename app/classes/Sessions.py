@@ -87,3 +87,6 @@ class InterviewSessions:
         keys_to_delete = [f"session:{session_id}", f"session:{session_id}:history"]
         deleted_count = await self.redis.delete(*keys_to_delete)
         return deleted_count > 0
+    async def shutdown(self):
+        redis_client.close()
+        redis_pool.disconnect()

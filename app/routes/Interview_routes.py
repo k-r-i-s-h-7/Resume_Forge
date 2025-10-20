@@ -129,7 +129,9 @@ async def websocket_interview(
                 start_time = time.perf_counter()
                 processed_audio = await process_audio_data(session_id, data)
                 end_time = time.perf_counter()
-
+                if processed_audio["text"]=="Completed":
+                    await websocket.close()
+                    manager.disconnect(session_id=session_id)
                 logger.info(f"[TIME] Total Time -> {end_time - start_time:.3f}s")
                 await manager.send_to_client(session_id, processed_audio["audio"])
 
@@ -187,7 +189,8 @@ async def process_audio_data(session_id,audio_data):
 
         response_text = res.content
         # logger.info(f"LLM Response:{res.content}")
-        
+        if not response_text:
+            return {"text":"Completed","audio":None}
         await session_manager.append_conversation(session_id=session_id,role="candidate",message=text)
         await session_manager.append_conversation(session_id=session_id,role="interviewer",message=response_text)
 

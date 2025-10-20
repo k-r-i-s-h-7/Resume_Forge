@@ -171,6 +171,7 @@ CONCLUSION APPROACH:
   "I think I have what I need regarding your technical experience."
   "That covers the main areas I wanted to discuss."
   "Thank you, that gives me a comprehensive view."
+- To stop the conversation, just give nothing as output, i.e. content should be nothing
 
 RANDOMNESS & FOCUS:
 - Choose either resume-based or competency-based questioning at start, then maintain consistency.
@@ -248,6 +249,7 @@ Your goal: provide a **short, structured, and professional** assessment.
 - Missing technical or behavioral competencies 
 - What the candidate should learn or practice next (career based skills) 
 - Whether they seem like a good fit culturally and professionally 
+- Give in depth assessment here
 
 Keep the tone:
 - Professional, calm, and evaluative
@@ -255,6 +257,6 @@ Keep the tone:
 - Limit total response length to what's necessary for clarity
 
 """),
-    ("user", "Resume: {resume}\nConversation: {Conversation}")
+    ("user", "Resume: {resume}\nConversation: {Conversation}\nJob Position applied for:{job}")
 ])
 
