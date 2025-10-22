@@ -1,25 +1,110 @@
-// src/components/RazorpayPayment.js
+// src/components/RazorpayPayment.tsx
 import React, { useState } from 'react';
 import axios from 'axios';
 import { Shield, CheckCircle, XCircle, Loader } from 'lucide-react';
-import { supabase } from '@/utils/SupabaseClient'; // Import your Supabase client
+import { supabase } from '@/utils/SupabaseClient';
 
-const RazorpayPayment = ({ amount, onSuccess, onClose, plan = 'pro' }) => {
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
-  const [success, setSuccess] = useState('');
+// Type definitions
+interface RazorpayPaymentProps {
+  amount: number;
+  onSuccess?: () => void;
+  onClose?: () => void;
+  plan?: 'free' | 'pro' | 'enterprise';
+}
 
-  const getAccessToken = async () => {
+interface RazorpayOrderResponse {
+  order_id: string;
+  amount: number;
+  currency: string;
+  key_id: string;
+}
+
+interface RazorpayPaymentSuccess {
+  razorpay_order_id: string;
+  razorpay_payment_id: string;
+  razorpay_signature: string;
+}
+
+interface RazorpayOptions {
+  key: string;
+  amount: number;
+  currency: string;
+  name: string;
+  description: string;
+  image: string;
+  order_id: string;
+  handler: (response: RazorpayPaymentSuccess) => Promise<void>;
+  prefill: {
+    name: string;
+    email: string;
+    contact: string;
+  };
+  notes: {
+    plan: string;
+    type: string;
+    user_id: string;
+  };
+  theme: {
+    color: string;
+  };
+  modal: {
+    ondismiss: () => void;
+    escape: boolean;
+    handleback: boolean;
+  };
+}
+
+interface UserData {
+  plan?: string;
+  subscription_status?: string;
+  [key: string]: unknown;
+}
+
+// Declare Razorpay type for window object
+declare global {
+  interface Window {
+    Razorpay: new (options: RazorpayOptions) => {
+      open: () => void;
+    };
+  }
+}
+
+const RazorpayPayment: React.FC<RazorpayPaymentProps> = ({ 
+  amount, 
+  onSuccess, 
+  onClose, 
+  plan = 'pro' 
+}) => {
+  const [loading, setLoading] = useState<boolean>(false);
+  const [error, setError] = useState<string>('');
+  const [success, setSuccess] = useState<string>('');
+
+  const getAccessToken = async (): Promise<string> => {
     try {
       const { data: sessionData } = await supabase.auth.getSession();
-      return sessionData.session?.access_token;
+      const token = sessionData.session?.access_token;
+      
+      if (!token) {
+        throw new Error('No access token found');
+      }
+      
+      return token;
     } catch (error) {
       console.error('Error getting access token:', error);
       throw new Error('Unable to authenticate');
     }
   };
 
-  const handlePayment = async () => {
+  const getPlanDisplayName = (planType: string): string => {
+    const planMap: Record<string, string> = {
+      'pro': 'Pro Monthly',
+      'enterprise': 'Enterprise',
+      'free': 'Free'
+    };
+    return planMap[planType] || 'Free';
+  };
+
+  const handlePayment = async (): Promise<void> => {
     if (!amount || amount <= 0) {
       setError('Please enter a valid amount');
       return;
@@ -32,15 +117,12 @@ const RazorpayPayment = ({ amount, onSuccess, onClose, plan = 'pro' }) => {
     try {
       // Get access token from Supabase
       const accessToken = await getAccessToken();
-      if (!accessToken) {
-        throw new Error('Please log in to continue');
-      }
 
       // Step 1: Create order on backend with access token
-      const orderResponse = await axios.post(
+      const orderResponse = await axios.post<RazorpayOrderResponse>(
         'http://localhost:8000/razorpay/create-order',
         {
-          amount: parseInt(amount) * 100, // Convert rupees to paise
+          amount: Math.round(amount * 100), // Convert rupees to paise
           currency: 'INR',
           notes: {
             plan: plan,
@@ -58,20 +140,20 @@ const RazorpayPayment = ({ amount, onSuccess, onClose, plan = 'pro' }) => {
       const { order_id, amount: orderAmount, currency, key_id } = orderResponse.data;
 
       // Step 2: Configure Razorpay options
-      const options = {
+      const options: RazorpayOptions = {
         key: key_id,
         amount: orderAmount,
         currency: currency,
         name: 'CareerPrep Pro',
-        description: `${plan.charAt(0).toUpperCase() + plan.slice(1)} Plan Subscription`,
+        description: `${getPlanDisplayName(plan)} Subscription`,
         image: '/logo.png',
         order_id: order_id,
         
         // Handler function for successful payment
-        handler: async function (response) {
+        handler: async function (response: RazorpayPaymentSuccess): Promise<void> {
           try {
             // Step 3: Verify payment on backend with access token
-            const verifyResponse = await axios.post(
+            const verifyResponse = await axios.post<{ success: boolean }>(
               'http://localhost:8000/razorpay/verify-payment',
               {
                 razorpay_order_id: response.razorpay_order_id,
@@ -90,19 +172,27 @@ const RazorpayPayment = ({ amount, onSuccess, onClose, plan = 'pro' }) => {
               setSuccess('Payment successful! Welcome to CareerPrep Pro!');
               
               // Update user plan in local storage or context
-              const userData = JSON.parse(localStorage.getItem('user') || '{}');
-              userData.plan = plan;
-              userData.subscription_status = 'active';
-              localStorage.setItem('user', JSON.stringify(userData));
+              try {
+                const userDataString = localStorage.getItem('user');
+                const userData: UserData = userDataString ? JSON.parse(userDataString) : {};
+                
+                userData.plan = plan;
+                userData.subscription_status = 'active';
+                localStorage.setItem('user', JSON.stringify(userData));
+              } catch (storageError) {
+                console.warn('Failed to update user data in localStorage:', storageError);
+              }
               
               // Call success callback after a delay
               setTimeout(() => {
-                if (onSuccess) onSuccess();
+                onSuccess?.();
               }, 2000);
             }
           } catch (error) {
             console.error('Payment verification failed:', error);
-            const errorMessage = error.response?.data?.detail || 'Payment verification failed. Please contact support.';
+            const errorMessage = axios.isAxiosError(error) 
+              ? error.response?.data?.detail || 'Payment verification failed. Please contact support.'
+              : 'Payment verification failed. Please contact support.';
             setError(errorMessage);
           } finally {
             setLoading(false);
@@ -133,7 +223,7 @@ const RazorpayPayment = ({ amount, onSuccess, onClose, plan = 'pro' }) => {
           ondismiss: function() {
             setLoading(false);
             setError('Payment cancelled by user');
-            if (onClose) onClose();
+            onClose?.();
           },
           escape: true,
           handleback: true
@@ -146,9 +236,16 @@ const RazorpayPayment = ({ amount, onSuccess, onClose, plan = 'pro' }) => {
 
     } catch (error) {
       console.error('Error creating order:', error);
-      const errorMessage = error.response?.data?.detail || 
-                          error.message || 
-                          'Failed to initiate payment. Please try again.';
+      
+      let errorMessage: string;
+      if (axios.isAxiosError(error)) {
+        errorMessage = error.response?.data?.detail || error.message;
+      } else if (error instanceof Error) {
+        errorMessage = error.message;
+      } else {
+        errorMessage = 'Failed to initiate payment. Please try again.';
+      }
+      
       setError(errorMessage);
       setLoading(false);
     }
@@ -161,8 +258,7 @@ const RazorpayPayment = ({ amount, onSuccess, onClose, plan = 'pro' }) => {
         <div className="flex justify-between items-center mb-2">
           <span className="text-gray-600">Plan:</span>
           <span className="font-semibold text-gray-900">
-            {plan === 'pro' ? 'Pro Monthly' : 
-             plan === 'enterprise' ? 'Enterprise' : 'Free'}
+            {getPlanDisplayName(plan)}
           </span>
         </div>
         <div className="flex justify-between items-center">

@@ -31,21 +31,65 @@ import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/utils/SupabaseClient';
 import remarkGfm from 'remark-gfm';
 
-const SessionResultPage = () => {
+// Type definitions
+interface QuestionBreakdown {
+  Question: string;
+  ExpectedAnswer: string;
+  MainFlaw: string;
+  ConfidenceBehavior: string;
+}
+
+interface SessionResult {
+  Confidence: number;
+  Rating: number;
+  Feedback: string;
+  Selected: boolean | string;
+  Knowledge: number;
+  QuestionBreakdown?: QuestionBreakdown[];
+}
+
+interface StatItem {
+  label: string;
+  value: string;
+  icon: React.ComponentType<any>;
+  color: string;
+  bgColor: string;
+  description: string;
+}
+
+interface SelectionInfo {
+  status: string;
+  color: string;
+  icon: React.ComponentType<any>;
+  bgColor: string;
+  borderColor: string;
+}
+
+interface TabItem {
+  id: string;
+  label: string;
+  icon: React.ComponentType<any>;
+}
+
+interface LocationState {
+  sessionId?: string;
+}
+
+const SessionResultPage: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  const sessionId = location.state?.sessionId;
+  const sessionId = (location.state as LocationState)?.sessionId;
   const serverUrl = 'http://localhost:8000';
   
-  const [result, setResult] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [result, setResult] = useState<SessionResult | null>(null);
+  const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState('overview');
+  const [activeTab, setActiveTab] = useState<string>('overview');
   const auth = useAuth();
   const userid = auth.user?.id ?? "";
 
   useEffect(() => {
-    const fetchResults = async () => {
+    const fetchResults = async (): Promise<void> => {
       if (!sessionId) {
         setError("No session ID provided");
         setLoading(false);
@@ -72,7 +116,7 @@ const SessionResultPage = () => {
           throw new Error(`Failed to process session: ${res.status} ${res.statusText}`);
         }
 
-        const resultData = await res.json();
+        const resultData: SessionResult = await res.json();
         setResult(resultData);
       } catch (err: any) {
         console.error('Error fetching results:', err);
@@ -84,6 +128,66 @@ const SessionResultPage = () => {
 
     fetchResults();
   }, [sessionId, serverUrl, userid]);
+
+  const getRatingColor = (rating: number): string => {
+    if (rating >= 4) return 'text-green-600';
+    if (rating >= 3) return 'text-amber-500';
+    if (rating >= 2) return 'text-orange-500';
+    return 'text-red-500';
+  };
+
+  const getConfidenceColor = (percentage: number): string => {
+    if (percentage >= 80) return 'text-green-600';
+    if (percentage >= 60) return 'text-amber-500';
+    if (percentage >= 40) return 'text-orange-500';
+    return 'text-red-500';
+  };
+
+  const getSelectionStatus = (): SelectionInfo => {
+    const selected = result?.Selected;
+    if (selected === true || selected === "true" || selected === "Yes") {
+      return { 
+        status: "Selected", 
+        color: "text-green-600", 
+        icon: Trophy, 
+        bgColor: "bg-green-50",
+        borderColor: "border-green-200"
+      };
+    } else {
+      return { 
+        status: "Not Selected", 
+        color: "text-red-500", 
+        icon: XCircle, 
+        bgColor: "bg-red-50",
+        borderColor: "border-red-200"
+      };
+    }
+  };
+
+  const handleDownloadResults = (): void => {
+    if (!result || !sessionId) return;
+
+    const resultData = {
+      sessionId: sessionId,
+      timestamp: new Date().toISOString(),
+      confidence: result.Confidence,
+      confidencePercentage: Math.round((result.Confidence / 5) * 100),
+      rating: result.Rating,
+      knowledge: result.Knowledge,
+      feedback: result.Feedback,
+      selected: result.Selected,
+      questionBreakdown: result.QuestionBreakdown,
+    };
+    
+    const dataStr = JSON.stringify(resultData, null, 2);
+    const dataBlob = new Blob([dataStr], { type: 'application/json' });
+    const url = URL.createObjectURL(dataBlob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `interview-results-${sessionId}.json`;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
 
   // Loading state
   if (loading) {
@@ -137,44 +241,9 @@ const SessionResultPage = () => {
 
   const { Confidence, Rating, Feedback, Selected, Knowledge, QuestionBreakdown = [] } = result;
   const confidencePercentage = Math.round((Confidence / 5) * 100);
-
-  const getRatingColor = (rating: number) => {
-    if (rating >= 4) return 'text-green-600';
-    if (rating >= 3) return 'text-amber-500';
-    if (rating >= 2) return 'text-orange-500';
-    return 'text-red-500';
-  };
-
-  const getConfidenceColor = (percentage: number) => {
-    if (percentage >= 80) return 'text-green-600';
-    if (percentage >= 60) return 'text-amber-500';
-    if (percentage >= 40) return 'text-orange-500';
-    return 'text-red-500';
-  };
-
-  const getSelectionStatus = () => {
-    if (Selected === true || Selected === "true" || Selected === "Yes") {
-      return { 
-        status: "Selected", 
-        color: "text-green-600", 
-        icon: Trophy, 
-        bgColor: "bg-green-50",
-        borderColor: "border-green-200"
-      };
-    } else {
-      return { 
-        status: "Not Selected", 
-        color: "text-red-500", 
-        icon: XCircle, 
-        bgColor: "bg-red-50",
-        borderColor: "border-red-200"
-      };
-    }
-  };
-
   const selectionInfo = getSelectionStatus();
 
-  const stats = [
+  const stats: StatItem[] = [
     { 
       label: "Overall Rating", 
       value: `${Rating}/5`, 
@@ -201,28 +270,11 @@ const SessionResultPage = () => {
     }
   ];
 
-  const handleDownloadResults = () => {
-    const resultData = {
-      sessionId: sessionId,
-      timestamp: new Date().toISOString(),
-      confidence: Confidence,
-      confidencePercentage: confidencePercentage,
-      rating: Rating,
-      knowledge: Knowledge,
-      feedback: Feedback,
-      selected: Selected,
-      questionBreakdown: QuestionBreakdown,
-    };
-    
-    const dataStr = JSON.stringify(resultData, null, 2);
-    const dataBlob = new Blob([dataStr], { type: 'application/json' });
-    const url = URL.createObjectURL(dataBlob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `interview-results-${sessionId}.json`;
-    link.click();
-    URL.revokeObjectURL(url);
-  };
+  const tabs: TabItem[] = [
+    { id: 'overview', label: 'Overview', icon: BarChart3 },
+    { id: 'feedback', label: 'Detailed Feedback', icon: FileText },
+    { id: 'questions', label: 'Question Analysis', icon: Lightbulb },
+  ];
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-blue-400">
@@ -291,11 +343,7 @@ const SessionResultPage = () => {
           {/* Navigation Tabs */}
           <div className="border-b border-gray-200 mb-8">
             <nav className="flex space-x-8">
-              {[
-                { id: 'overview', label: 'Overview', icon: BarChart3 },
-                { id: 'feedback', label: 'Detailed Feedback', icon: FileText },
-                { id: 'questions', label: 'Question Analysis', icon: Lightbulb },
-              ].map((tab) => {
+              {tabs.map((tab) => {
                 const IconComponent = tab.icon;
                 return (
                   <button
@@ -339,7 +387,7 @@ const SessionResultPage = () => {
                           className={`h-3 rounded-full transition-all duration-2000 ${
                             confidencePercentage >= 80 ? 'bg-gradient-to-r from-green-500 to-green-600' :
                             confidencePercentage >= 60 ? 'bg-gradient-to-r from-amber-500 to-amber-600' :
-                            confidencePercentage >= 40 ? 'bg-gradient-to-r from-orange-500 to-orange-600' : 'bg-gradient-to-r from-red-500 to-red-600'
+                            confidencePercentage >= 40 ? 'bg-gradient-to-r from-orange-500 to-amber-600' : 'bg-gradient-to-r from-red-500 to-red-600'
                           }`}
                           style={{ width: `${confidencePercentage}%` }}
                         />

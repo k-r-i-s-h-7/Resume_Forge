@@ -34,7 +34,7 @@ interface ReviewDetail {
   confidence: number;
   rating: number;
   knowledge: number;
-  selected: boolean;
+  selected: string;
   note: string;
   created_at: string;
   question_breakdown?: any[];
@@ -85,7 +85,7 @@ const ReviewDetailPage: React.FC = () => {
   };
 
   const getSelectionStatus = () => {
-    if (selected === true || selected === "true" || selected === "Yes") {
+    if (selected === "Yes") {
       return { 
         status: "Selected", 
         color: "text-green-600", 

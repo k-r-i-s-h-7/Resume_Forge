@@ -1,14 +1,41 @@
-// src/pages/PaymentPage.js
+// src/pages/PaymentPage.tsx
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, Crown, Zap, Building, Star, Shield, Clock, HelpCircle, ArrowLeft } from 'lucide-react';
 import RazorpayPayment from '../components/Razorpay';
 
-const PaymentPage = () => {
-  const [selectedPlan, setSelectedPlan] = useState('pro');
-  const [showPayment, setShowPayment] = useState(false);
+// Type definitions
+interface PlanFeature {
+  icon: React.ComponentType<any>;
+  title: string;
+  description: string;
+}
 
-  const plans = [
+interface FAQItem {
+  question: string;
+  answer: string;
+}
+
+interface Plan {
+  id: 'free' | 'pro' | 'enterprise';
+  name: string;
+  price: string;
+  duration: string;
+  description: string;
+  icon: React.ComponentType<any>;
+  popular: boolean;
+  features: string[];
+  limitations: string[];
+  buttonText: string;
+  buttonVariant: 'primary' | 'outline';
+  comingSoon?: boolean;
+}
+
+const PaymentPage: React.FC = () => {
+  const [selectedPlan, setSelectedPlan] = useState<'free' | 'pro' | 'enterprise'>('pro');
+  const [showPayment, setShowPayment] = useState<boolean>(false);
+
+  const plans: Plan[] = [
     {
       id: 'free',
       name: 'Starter',
@@ -79,7 +106,7 @@ const PaymentPage = () => {
     }
   ];
 
-  const benefits = [
+  const benefits: PlanFeature[] = [
     {
       icon: Zap,
       title: 'Increase Interview Success',
@@ -97,7 +124,7 @@ const PaymentPage = () => {
     }
   ];
 
-  const faqs = [
+  const faqs: FAQItem[] = [
     {
       question: 'Can I cancel my subscription anytime?',
       answer: 'Yes, you can cancel your Professional subscription at any time. You will maintain access through the end of your current billing period.'
@@ -116,7 +143,7 @@ const PaymentPage = () => {
     }
   ];
 
-  const handleUpgradeClick = (planId) => {
+  const handleUpgradeClick = (planId: 'free' | 'pro' | 'enterprise'): void => {
     if (planId === 'pro') {
       setShowPayment(true);
     } else if (planId === 'enterprise') {
@@ -124,7 +151,7 @@ const PaymentPage = () => {
     }
   };
 
-  const handlePaymentSuccess = () => {
+  const handlePaymentSuccess = (): void => {
     setShowPayment(false);
   };
 
