@@ -2,16 +2,16 @@ import time
 from app.config import setup_logging,get_logger
 from fastapi import HTTPException, WebSocket,Request,Depends
 from app.middleware import get_current_user
-from app.utils.Supabase_tool import fetch_user_tier_info
+from app.database import fetch_user_tier_info, redis_manager
 import redis.asyncio as redis 
 from redis.asyncio import ConnectionPool 
-
-from app.config import config
-redis_pool = ConnectionPool.from_url(config.REDIS_URL, decode_responses=True)
-redis_client = redis.Redis(connection_pool=redis_pool)
 import json
 from datetime import datetime,timedelta
-setup_logging()
+
+from app.config import config
+
+redis_client = redis_manager.get_client()
+
 logger = get_logger(__name__)
 
 async def is_request_allowed(redis_client, user_id, endpoint, rate_limits):
@@ -74,7 +74,6 @@ async def rate_limiter_dependency(
         # Cache miss, fetch from DB
         tier_info = await fetch_user_tier_info(user_id)
 
-        # Calculate seconds until end of day
         now = datetime.utcnow()
         end_of_day = datetime.combine(now.date() + timedelta(days=1), datetime.min.time())
         seconds_until_eod = int((end_of_day - now).total_seconds())
@@ -95,5 +94,5 @@ async def rate_limiter_dependency(
     return {"user": user, "meta": meta}
 
 async def shutdown():
-    redis_client.close()
-    redis_pool.disconnect()
+    await redis_client.close()
+    

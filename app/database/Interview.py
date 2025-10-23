@@ -7,9 +7,9 @@ from typing import Optional, List, Dict, Any
 import asyncio
 from functools import wraps
 from app.config import get_logger, setup_logging
-from app.utils.SupabaseConnectionManager import conn_manager
+from app.database.ConnectionManager import conn_manager, retry_on_failure
 import json
-setup_logging()
+
 logger = get_logger(__name__)
 
 # Singleton connection manager
@@ -19,23 +19,6 @@ logger = get_logger(__name__)
 
 # conn_manager = SupabaseConnectionManager()
 
-def retry_on_failure(max_retries=3, delay=1):
-    """   Defines the Retry logic for the Operations   """
-    def decorator(func):
-        @wraps(func)
-        async def wrapper(*args, **kwargs):
-            for attempt in range(max_retries):
-                try:
-                    return await func(*args, **kwargs)
-                except Exception as e:
-                    if attempt == max_retries - 1:
-                        logger.error(f"Failed after {max_retries} attempts: {e}")
-                        raise
-                    logger.warning(f"Attempt {attempt + 1} failed: {e}. Retrying...")
-                    await asyncio.sleep(delay * (attempt + 1))
-            return None
-        return wrapper
-    return decorator
 
 class ValidationError(Exception):
     pass
@@ -50,75 +33,11 @@ def validate_tier(tier: str) -> bool:
     """Validate user tier"""
     return tier in ['free', 'pro', 'enterprise']
 
-def validate_rating(rating: Optional[int]) -> bool:
-    """Validate rating value"""
-    if rating is None:
-        return True
-    return 1 <= rating <= 5
 
-def validate_confidence(value: float) -> bool:
-    """Validate confidence/knowledge score"""
-    return 0.0 <= value <= 5.0
 
 
 
 # ---------------- USERS ----------------
-
-@retry_on_failure(max_retries=3)
-async def insert_user(user_id: Optional[str] = None, name: str = "", tier: str = "free") -> Optional[str]:
-    """Insert a new user
-    
-    Args:
-        user_id: Optional user ID, will be generated if not provided
-        name: User's name
-        tier: User tier (free, pro, enterprise)
-        
-    Returns:
-        user_id if successful, None otherwise
-    """
-    try:
-        # Validation
-        if not name or not name.strip():
-            raise ValidationError("Name is required")
-        
-        if not validate_tier(tier):
-            raise ValidationError(f"Invalid tier: {tier}")
-        
-        # Generate ID if not provided
-        if not user_id:
-            user_id = str(uuid.uuid4())
-        
-        supabase = await conn_manager.get_client()
-        
-        data = {
-            "user_id": user_id,
-            "name": name.strip(),
-            "tier": tier
-        }
-        
-        result = await supabase.table("Users").insert(data).execute()
-        logger.info(f"User created: {user_id}")
-        return user_id
-    except ValidationError as e:
-        logger.error(f"Validation error: {e}")
-        raise
-    except Exception as e:
-        logger.error(f"Error inserting user: {e}")
-        raise
-
-@retry_on_failure(max_retries=3)
-async def get_user(user_id: str) -> Optional[Dict[str, Any]]:
-    """Get user by ID"""
-    try:
-        supabase = await conn_manager.get_client()
-        result = await supabase.table("Users").select("*").eq("user_id", user_id).execute()
-        
-        if result.data:
-            return result.data[0]
-        return None
-    except Exception as e:
-        logger.error(f"Error fetching user {user_id}: {e}")
-        return None
 
 # ---------------- RESUMES ----------------
 
@@ -193,14 +112,7 @@ async def insert_interview_review(user_id: str,
     """
     try:
         # Validation
-        if rating is not None and not validate_rating(rating):
-            raise ValidationError("Rating must be between 1 and 5")
         
-        if not validate_confidence(confidence):
-            raise ValidationError("Confidence must be between 0.0 and 1.0")
-        
-        if not validate_confidence(knowledge):
-            raise ValidationError("Knowledge must be between 0.0 and 1.0")
 
         supabase = await conn_manager.get_client()
 
@@ -372,104 +284,22 @@ async def fetch_interview_session(session_id: str) -> Optional[Dict[str, Any]]:
 # =========================== UTILITY FUNCTIONS ====================================================
 
 @retry_on_failure(max_retries=3)
-async def get_user_profile(user_id: str) -> Dict[str, Any]:
-    """Get complete user profile including all related data"""
+async def delete_resume(res_id: str) -> bool:
+    """Delete a resume"""
     try:
         supabase = await conn_manager.get_client()
         
-        # Fetch all data in parallel
-        results = await asyncio.gather(
-            supabase.table("Users").select("*").eq("user_id", user_id).execute(),
-            supabase.table("Education").select("*").eq("user_id", user_id).execute(),
-            supabase.table("Internships").select("*").eq("user_id", user_id).execute(),
-            supabase.table("Jobs").select("*").eq("user_id", user_id).execute(),
-            supabase.table("Projects").select("*").eq("user_id", user_id).execute(),
-            supabase.table("Skills").select("*").eq("user_id", user_id).execute(),
-            supabase.table("Resumes").select("*").eq("user_id", user_id).execute(),
-            return_exceptions=True
-        )
-        
-        return {
-            "user": results[0].data if not isinstance(results[0], Exception) else [],
-            "education": results[1].data if not isinstance(results[1], Exception) else [],
-            "internships": results[2].data if not isinstance(results[2], Exception) else [],
-            "jobs": results[3].data if not isinstance(results[3], Exception) else [],
-            "projects": results[4].data if not isinstance(results[4], Exception) else [],
-            "skills": results[5].data if not isinstance(results[5], Exception) else [],
-            "resumes": results[6].data if not isinstance(results[6], Exception) else []
-        }
+        result = await supabase.table("Resumes").delete().eq("res_id", res_id).execute()
+        logger.info(f"Resume deleted: {res_id}")
+        return True
     except Exception as e:
-        logger.error(f"Error fetching user profile: {e}")
-        return {}
-
-@retry_on_failure(max_retries=3)
-async def fetch_user_tier_info(user_id: str) -> Dict[str, Any]:
-    """Fetch user tier information"""
-    try:
-        supabase = await conn_manager.get_client()
-        
-        sub_resp = await supabase.table("user_subscriptions") \
-            .select("*, subscription_tiers(*)") \
-            .eq("user_id", user_id) \
-            .eq("status", "active") \
-            .order("subscription_start", desc=True) \
-            .limit(1) \
-            .execute()
-        
-        if sub_resp.data and len(sub_resp.data) > 0:
-            sub = sub_resp.data[0]
-            tier = sub.get("subscription_tiers", {})
-            return {
-                "tier_name": tier.get("name", "free"),
-                "rate_limits": tier.get("rate_limits", {"default": {"requests": 100, "window": 3600}}),
-                "credits_remaining": sub.get("credits_remaining", 100)
-            }
-        
-        # Fallback: treat as free tier
-        return {
-            "tier_name": "free",
-            "rate_limits": {"default": {"requests": 100, "window": 3600}},
-            "credits_remaining": 100
-        }
-    except Exception as e:
-        logger.error(f"Error fetching user tier info: {e}")
-        return {
-            "tier_name": "free",
-            "rate_limits": {"default": {"requests": 100, "window": 3600}},
-            "credits_remaining": 100
-        }
+        logger.error(f"Error deleting resume: {e}")
+        return False
 
 
 
 # =========================== UPDATE OPERATIONS =================================================
 
-@retry_on_failure(max_retries=3)
-async def update_user(user_id: str, updates: Dict[str, Any]) -> bool:
-    """Update user information
-    
-    Args:
-        user_id: User ID
-        updates: Dict of fields to update (name, tier)
-    """
-    try:
-        if "tier" in updates and not validate_tier(updates["tier"]):
-            raise ValidationError(f"Invalid tier: {updates['tier']}")
-        
-        supabase = await conn_manager.get_client()
-        
-        result = await supabase.table("Users") \
-                 .update(updates) \
-                 .eq("user_id", user_id) \
-                 .execute()
-        
-        logger.info(f"User updated: {user_id}")
-        return True
-    except ValidationError as e:
-        logger.error(f"Validation error: {e}")
-        raise
-    except Exception as e:
-        logger.error(f"Error updating user: {e}")
-        return False
 
 @retry_on_failure(max_retries=3)
 async def update_resume(res_id: str, updates: Dict[str, Any]) -> bool:
@@ -507,54 +337,7 @@ async def update_session(session_id: int, updates: Dict[str, Any]) -> bool:
 
 # =========================== DELETE OPERATIONS ==================================================
 
-@retry_on_failure(max_retries=3)
-async def delete_user(user_id: str) -> bool:
-    """Delete user and all related data (cascades automatically)"""
-    try:
-        supabase = await conn_manager.get_client()
-        
-        result = await supabase.table("Users").delete().eq("user_id", user_id).execute()
-        logger.info(f"User deleted: {user_id}")
-        return True
-    except Exception as e:
-        logger.error(f"Error deleting user: {e}")
-        return False
 
-@retry_on_failure(max_retries=3)
-async def delete_resume(res_id: str) -> bool:
-    """Delete a resume"""
-    try:
-        supabase = await conn_manager.get_client()
-        
-        result = await supabase.table("Resumes").delete().eq("res_id", res_id).execute()
-        logger.info(f"Resume deleted: {res_id}")
-        return True
-    except Exception as e:
-        logger.error(f"Error deleting resume: {e}")
-        return False
-
-@retry_on_failure(max_retries=3)
-async def get_recent_activity(user_id: str, days: int = 7) -> Dict[str, List[Dict[str, Any]]]:
-    """Get recent activity for a user within the last N days"""
-    try:
-        supabase = await conn_manager.get_client()
-        from datetime import timedelta
-        
-        cutoff_date = (datetime.now() - timedelta(days=days)).isoformat()
-        
-        results = await asyncio.gather(
-            supabase.table("Sessions").select("*").eq("user_id", user_id).gte("created_at", cutoff_date).execute(),
-            supabase.table("inter_review").select("*").eq("user_id", user_id).gte("created_at", cutoff_date).execute(),
-            return_exceptions=True
-        )
-        
-        return {
-            "recent_sessions": results[0].data if not isinstance(results[0], Exception) else [],
-            "recent_reviews": results[1].data if not isinstance(results[1], Exception) else []
-        }
-    except Exception as e:
-        logger.error(f"Error getting recent activity: {e}")
-        return {}
 
 # =========================== HEALTH CHECK ==========================================================
 

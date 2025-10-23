@@ -1,5 +1,4 @@
-import os
-import logging
+
 import uuid
 from supabase import create_async_client, AsyncClient
 from datetime import datetime
@@ -7,15 +6,13 @@ from typing import Optional, List, Dict, Any
 import asyncio
 from functools import wraps
 from app.config import get_logger, setup_logging
-from app.utils import SupabaseConnectionManager
+from app.database import conn_manager
 
 class ValidationError(Exception):
     pass
 
-setup_logging()
 logger = get_logger(__name__)
 
-conn_manager = SupabaseConnectionManager()
 
 def retry_on_failure(max_retries=3, delay=1):
     """   Defines the Retry logic for the Operations   """
@@ -505,32 +502,3 @@ async def search_users_by_skill(skill_name: str, limit: int = 50) -> List[Dict[s
         logger.error(f"Error searching users by skill: {e}")
         return []
 
-@retry_on_failure(max_retries=3)
-async def get_user_statistics(user_id: str) -> Dict[str, int]:
-    """Get statistics for a user (counts of various entities)"""
-    try:
-        supabase = await conn_manager.get_client()
-        
-        results = await asyncio.gather(
-            supabase.table("Education").select("edu_id", count="exact").eq("user_id", user_id).execute(),
-            supabase.table("Internships").select("intern_id", count="exact").eq("user_id", user_id).execute(),
-            supabase.table("Jobs").select("job_id", count="exact").eq("user_id", user_id).execute(),
-            supabase.table("Projects").select("proj_id", count="exact").eq("user_id", user_id).execute(),
-            supabase.table("Skills").select("skill_id", count="exact").eq("user_id", user_id).execute(),
-            supabase.table("Sessions").select("session_id", count="exact").eq("user_id", user_id).execute(),
-            supabase.table("inter_review").select("inter_id", count="exact").eq("user_id", user_id).execute(),
-            return_exceptions=True
-        )
-        
-        return {
-            "education_count": results[0].count if not isinstance(results[0], Exception) else 0,
-            "internships_count": results[1].count if not isinstance(results[1], Exception) else 0,
-            "jobs_count": results[2].count if not isinstance(results[2], Exception) else 0,
-            "projects_count": results[3].count if not isinstance(results[3], Exception) else 0,
-            "skills_count": results[4].count if not isinstance(results[4], Exception) else 0,
-            "sessions_count": results[5].count if not isinstance(results[5], Exception) else 0,
-            "reviews_count": results[6].count if not isinstance(results[6], Exception) else 0
-        }
-    except Exception as e:
-        logger.error(f"Error getting user statistics: {e}")
-        return {}

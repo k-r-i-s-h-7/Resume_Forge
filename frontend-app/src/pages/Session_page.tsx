@@ -8,7 +8,7 @@ interface SessionSetupProps {
 }
 
 const SessionSetup: React.FC<SessionSetupProps> = ({ 
-  serverUrl = "http://localhost:8000"
+  serverUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000'
 }) => {
   const [sessionStartTime] = useState(new Date());
   const [resumeFile, setResumeFile] = useState<File | null>(null);

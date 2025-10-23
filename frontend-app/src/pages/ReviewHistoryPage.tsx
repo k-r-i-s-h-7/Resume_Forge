@@ -64,7 +64,7 @@ const ReviewHistoryPage: React.FC = () => {
   const [activeChart, setActiveChart] = useState<'progress' | 'distribution' | 'comparison'>('progress');
   const auth = useAuth();
   const navigate = useNavigate();
-  const serverUrl = 'http://localhost:8000';
+  const serverUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
 
   useEffect(() => {
     fetchReviews();
@@ -133,13 +133,13 @@ const ReviewHistoryPage: React.FC = () => {
 
   const getMetricComparisonData = () => {
     const avgRating = reviews.reduce((acc, review) => acc + review.rating, 0) / reviews.length;
-    const avgConfidence = (reviews.reduce((acc, review) => acc + review.confidence, 0) / reviews.length) * 20;
-    const avgKnowledge = reviews.reduce((acc, review) => acc + (review.knowledge || 0), 0) / reviews.length * 20;
+    const avgConfidence = (reviews.reduce((acc, review) => acc + review.confidence, 0) / reviews.length);
+    const avgKnowledge = reviews.reduce((acc, review) => acc + (review.knowledge || 0), 0) / reviews.length;
     
     return [
-      { metric: 'Rating', value: Math.round(avgRating * 20), target: 80, color: '#3b82f6' },
-      { metric: 'Confidence', value: Math.round(avgConfidence), target: 75, color: '#10b981' },
-      { metric: 'Knowledge', value: Math.round(avgKnowledge), target: 70, color: '#8b5cf6' }
+      { metric: 'Rating', value: avgRating * 20, target: 80, color: '#3b82f6' },
+      { metric: 'Confidence', value: avgConfidence, target: 75, color: '#10b981' },
+      { metric: 'Knowledge', value: avgKnowledge, target: 70, color: '#8b5cf6' }
     ];
   };
 
@@ -714,28 +714,7 @@ const ReviewHistoryPage: React.FC = () => {
         </div>
 
         {/* CTA Section */}
-        <section className="text-center bg-blue-600 rounded-2xl p-8 mt-8">
-          <h2 className="text-2xl font-bold text-white mb-4">
-            Ready to Improve Your Interview Skills?
-          </h2>
-          <p className="text-blue-100 text-lg mb-6 max-w-2xl mx-auto">
-            Practice with our AI interviewer and get detailed feedback to ace your next interview.
-          </p>
-          <div className="flex justify-center space-x-4">
-            <button 
-              onClick={() => navigate('/voice-chat')}
-              className="bg-white text-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors shadow-md"
-            >
-              Start New Interview
-            </button>
-            <Link 
-              to="/payment" 
-              className="border-2 border-white text-white px-6 py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition-colors"
-            >
-              Upgrade for Analytics
-            </Link>
-          </div>
-        </section>
+        
       </div>
     </div>
   );

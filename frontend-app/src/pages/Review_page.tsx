@@ -79,7 +79,7 @@ const SessionResultPage: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const sessionId = (location.state as LocationState)?.sessionId;
-  const serverUrl = 'http://localhost:8000';
+  const serverUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';;
   
   const [result, setResult] = useState<SessionResult | null>(null);
   const [loading, setLoading] = useState<boolean>(true);

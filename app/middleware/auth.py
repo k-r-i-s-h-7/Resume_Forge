@@ -4,7 +4,6 @@ from jwt import PyJWTError
 from app.config import get_logger,setup_logging
 from fastapi.security import HTTPBearer 
 from fastapi import HTTPException,Depends
-setup_logging()
 logger = get_logger(__name__)
 
 
@@ -26,7 +25,10 @@ def verify_jwt_token(token: str) -> dict:
             audience="authenticated",
             options={
                 "verify_exp":True,
-                "verify_aud":True
+                "verify_aud":True,
+                "require_exp": True,
+                "require_aud": True,
+                "verify_iss": True
                 },  
         )
         # logger.info(f"Token is :\n{payload}")

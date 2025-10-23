@@ -47,7 +47,8 @@ const Dashboard = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-blue-400">
+    <div className="h-screen bg-gradient-to-br from-white to-blue-400 overflow-hidden">
+      <div className="h-full overflow-y-auto overscroll-contain">
     {/* //  <div className="min-h-screen bg-[radial-gradient(circle_at_center,_#bfdbfe,_#ffffff)]">  */}
 
       {/* Background Texture */}
@@ -293,6 +294,7 @@ const Dashboard = () => {
             </button>
           </div>
         </section>
+      </div>
       </div>
     </div>
   );

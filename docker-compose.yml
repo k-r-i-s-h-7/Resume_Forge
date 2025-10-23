@@ -1,6 +1,22 @@
 version: '3'
 
 services:
+  backend:
+    build: .
+    env_file:
+      - .env
+    container_name: career_forge
+    ports:
+      - "8000:8000"
+    environment:
+      UVICORN_WS_PING_INTERVAL: 30
+      UVICORN_WS_PING_TIMEOUT: 90
+      UVICORN_LIMIT_MAX_REQUEST_SIZE: 3145728
+    networks:
+      - monitor
+    depends_on:
+      - prometheus
+
   prometheus:
     image: prom/prometheus
     container_name: prometheus

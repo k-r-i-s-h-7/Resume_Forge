@@ -5,11 +5,10 @@ from langchain_groq import ChatGroq
 from pydantic import BaseModel
 from typing import TypedDict, List
 from asyncio import timeout
-from app.utils.Supabase_tool import insert_interview_review
+from app.database import insert_interview_review
 from app.config import setup_logging,get_logger
 
 
-setup_logging()
 logger = get_logger(__name__)
 
 class QuestionAnalysis(TypedDict):

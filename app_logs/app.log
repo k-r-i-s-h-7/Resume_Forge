@@ -1661,3 +1661,443 @@ razorpay.errors.BadRequestError: Authentication failed
 [32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-21 01:51:15,726 [0m
 [32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-21 01:51:47,734 [0m
 [32m[92mINFO[0m: app.utils.Supabase_tool  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-21 01:51:47,739 [0m
+[33mWARNING: dotenv.main  - python-dotenv could not parse statement starting at line 1 - 2025-10-22 16:25:12,597 [0m
+[33mWARNING: dotenv.main  - python-dotenv could not parse statement starting at line 1 - 2025-10-22 16:26:05,040 [0m
+[33mWARNING: dotenv.main  - python-dotenv could not parse statement starting at line 1 - 2025-10-22 16:26:35,332 [0m
+[33mWARNING: dotenv.main  - python-dotenv could not parse statement starting at line 1 - 2025-10-22 16:26:56,460 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-22 16:27:00,909 [0m
+[32m[92mINFO[0m: app.database.ConnectionManager  - Supabase client created successfully - 2025-10-22 16:27:01,226 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/user_subscriptions?select=%2A%2Csubscription_tiers%28%2A%29&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f&status=eq.active&order=subscription_start.desc&limit=1 "HTTP/2 [92m200 OK[0m" - 2025-10-22 16:27:02,375 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Cached tier info for user dbe63367-caac-4e90-85c6-83ff30c3e04f for 46977 seconds - 2025-10-22 16:27:02,383 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 109 - 2025-10-22 16:27:02,389 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 10000 - 2025-10-22 16:27:02,390 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 9891 - 2025-10-22 16:27:02,390 [0m
+[33mWARNING: dotenv.main  - python-dotenv could not parse statement starting at line 1 - 2025-10-22 16:54:19,371 [0m
+[32m[92mINFO[0m: app.database.ConnectionManager  - Supabase client created successfully - 2025-10-22 16:54:24,248 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-22 16:54:25,626 [0m
+[32m[92mINFO[0m: app.database.Interview  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-22 16:54:25,632 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.dbe63367-caac-4e90-85c6-83ff30c3e04f "HTTP/2 [92m200 OK[0m" - 2025-10-22 16:55:23,028 [0m
+[32m[92mINFO[0m: app.database.Interview  - Fetched 28 review(s) for user_id: dbe63367-caac-4e90-85c6-83ff30c3e04f - 2025-10-22 16:55:23,035 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/interview_sessions?select=%2A&session_id=eq.23ycsQCgcKr4lL2eciqSZLz9g2fLv0mTrX5aQziecaI "HTTP/2 [92m200 OK[0m" - 2025-10-22 16:55:47,624 [0m
+[32m[92mINFO[0m: app.database.Interview  - Fetched interview session: 23ycsQCgcKr4lL2eciqSZLz9g2fLv0mTrX5aQziecaI - 2025-10-22 16:55:47,626 [0m
+[33mWARNING: dotenv.main  - python-dotenv could not parse statement starting at line 1 - 2025-10-22 22:07:20,122 [0m
+[33mWARNING: dotenv.main  - python-dotenv could not parse statement starting at line 1 - 2025-10-22 22:41:59,483 [0m
+[33mWARNING: dotenv.main  - python-dotenv could not parse statement starting at line 1 - 2025-10-22 22:42:27,509 [0m
+[33mWARNING: dotenv.main  - python-dotenv could not parse statement starting at line 1 - 2025-10-22 22:42:53,678 [0m
+[33mWARNING: dotenv.main  - python-dotenv could not parse statement starting at line 1 - 2025-10-22 22:44:26,566 [0m
+[33mWARNING: dotenv.main  - python-dotenv could not parse statement starting at line 1 - 2025-10-22 22:45:22,948 [0m
+[33mWARNING: dotenv.main  - python-dotenv could not parse statement starting at line 1 - 2025-10-22 22:48:08,709 [0m
+[33mWARNING: dotenv.main  - python-dotenv could not parse statement starting at line 1 - 2025-10-22 22:49:25,596 [0m
+[33mWARNING: dotenv.main  - python-dotenv could not parse statement starting at line 1 - 2025-10-22 22:49:58,381 [0m
+[32m[92mINFO[0m: app.database.ConnectionManager  - Supabase client created successfully - 2025-10-22 23:40:57,411 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/interview_sessions?select=%2A&session_id=eq.23ycsQCgcKr4lL2eciqSZLz9g2fLv0mTrX5aQziecaI "HTTP/2 [92m200 OK[0m" - 2025-10-22 23:40:58,922 [0m
+[32m[92mINFO[0m: app.database.Interview  - Fetched interview session: 23ycsQCgcKr4lL2eciqSZLz9g2fLv0mTrX5aQziecaI - 2025-10-22 23:40:58,931 [0m
+[31mERROR: app.middleware.auth  - Invalid token: Algorithm not supported - 2025-10-22 23:41:02,709 [0m
+Traceback (most recent call last):
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\jwt\api_jws.py", line 97, in get_algorithm_by_name
+    return self._algorithms[alg_name]
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^
+KeyError: 'ES256'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\jwt\api_jws.py", line 322, in _verify_signature
+    alg_obj = self.get_algorithm_by_name(alg)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\jwt\api_jws.py", line 100, in get_algorithm_by_name
+    raise NotImplementedError(
+NotImplementedError: Algorithm 'ES256' could not be found. Do you have cryptography installed?
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\app\middleware\auth.py", line 21, in verify_jwt_token
+    payload = jwt.decode(
+              ^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\jwt\api_jwt.py", line 222, in decode
+    decoded = self.decode_complete(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\jwt\api_jwt.py", line 156, in decode_complete
+    decoded = api_jws.decode_complete(
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\jwt\api_jws.py", line 220, in decode_complete
+    self._verify_signature(signing_input, header, signature, key, algorithms)
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\jwt\api_jws.py", line 324, in _verify_signature
+    raise InvalidAlgorithmError("Algorithm not supported") from e
+jwt.exceptions.InvalidAlgorithmError: Algorithm not supported
+[31mERROR: app.middleware.auth  - Invalid token: The specified alg value is not allowed - 2025-10-22 23:43:08,274 [0m
+Traceback (most recent call last):
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\app\middleware\auth.py", line 21, in verify_jwt_token
+    payload = jwt.decode(
+              ^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\jwt\api_jwt.py", line 222, in decode
+    decoded = self.decode_complete(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\jwt\api_jwt.py", line 156, in decode_complete
+    decoded = api_jws.decode_complete(
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\jwt\api_jws.py", line 220, in decode_complete
+    self._verify_signature(signing_input, header, signature, key, algorithms)
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\jwt\api_jws.py", line 315, in _verify_signature
+    raise InvalidAlgorithmError("The specified alg value is not allowed")
+jwt.exceptions.InvalidAlgorithmError: The specified alg value is not allowed
+[31mERROR: app.middleware.auth  - Invalid token: Signature verification failed - 2025-10-23 00:04:51,825 [0m
+Traceback (most recent call last):
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\app\middleware\auth.py", line 21, in verify_jwt_token
+    payload = jwt.decode(
+              ^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\jwt\api_jwt.py", line 222, in decode
+    decoded = self.decode_complete(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\jwt\api_jwt.py", line 156, in decode_complete
+    decoded = api_jws.decode_complete(
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\jwt\api_jws.py", line 220, in decode_complete
+    self._verify_signature(signing_input, header, signature, key, algorithms)
+  File "C:\Users\ASUS\Documents\Study\ResumeForge\resume_env\Lib\site-packages\jwt\api_jws.py", line 328, in _verify_signature
+    raise InvalidSignatureError("Signature verification failed")
+jwt.exceptions.InvalidSignatureError: Signature verification failed
+[32m[92mINFO[0m: app.database.ConnectionManager  - Supabase client created successfully - 2025-10-23 00:08:28,703 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.ccde296c-7a66-4486-b012-e8666bee0af3 "HTTP/2 [92m200 OK[0m" - 2025-10-23 00:08:30,520 [0m
+[32m[92mINFO[0m: app.database.Interview  - No reviews found for user_id: ccde296c-7a66-4486-b012-e8666bee0af3 - 2025-10-23 00:08:30,533 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-23 00:08:34,117 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/user_subscriptions?select=%2A%2Csubscription_tiers%28%2A%29&user_id=eq.ccde296c-7a66-4486-b012-e8666bee0af3&status=eq.active&order=subscription_start.desc&limit=1 "HTTP/2 [92m200 OK[0m" - 2025-10-23 00:08:34,489 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Cached tier info for user ccde296c-7a66-4486-b012-e8666bee0af3 for 19285 seconds - 2025-10-23 00:08:34,501 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 0 - 2025-10-23 00:08:34,512 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 100 - 2025-10-23 00:08:34,514 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 100 - 2025-10-23 00:08:34,514 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /upload_resume - 2025-10-23 00:08:52,062 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user ccde296c-7a66-4486-b012-e8666bee0af3 - 2025-10-23 00:08:52,068 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 0 - 2025-10-23 00:08:52,073 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 100 - 2025-10-23 00:08:52,075 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 100 - 2025-10-23 00:08:52,076 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: POST https://api.cloud.llamaindex.ai/api/parsing/upload "HTTP/1.1 [92m200 OK[0m" - 2025-10-23 00:08:56,077 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://api.cloud.llamaindex.ai/api/parsing/job/b3060bd7-7f58-4ee8-8fe4-ddea8f4483bc "HTTP/1.1 [92m200 OK[0m" - 2025-10-23 00:08:57,411 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://api.cloud.llamaindex.ai/api/parsing/job/b3060bd7-7f58-4ee8-8fe4-ddea8f4483bc "HTTP/1.1 [92m200 OK[0m" - 2025-10-23 00:08:59,728 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://api.cloud.llamaindex.ai/api/parsing/job/b3060bd7-7f58-4ee8-8fe4-ddea8f4483bc/result/text "HTTP/1.1 [92m200 OK[0m" - 2025-10-23 00:09:00,327 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /upload_desc - 2025-10-23 00:13:14,111 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user ccde296c-7a66-4486-b012-e8666bee0af3 - 2025-10-23 00:13:14,118 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 0 - 2025-10-23 00:13:14,123 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 100 - 2025-10-23 00:13:14,124 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 100 - 2025-10-23 00:13:14,125 [0m
+[32m[92mINFO[0m: app.classes.ConnectionManager  - User verified - 2025-10-23 00:13:14,673 [0m
+[32m[92mINFO[0m: app.classes.ConnectionManager  - [[92mINFO[0m] Client authenticated: HtuEtx_O9L4c78gHxKOkEu9UFDwBfp3ZpZYCzLr9kJI - 2025-10-23 00:13:14,681 [0m
+[32m[92mINFO[0m: app.classes.ConnectionManager  - [[92mINFO[0m] Client connected: HtuEtx_O9L4c78gHxKOkEu9UFDwBfp3ZpZYCzLr9kJI - 2025-10-23 00:13:14,682 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 [92m200 OK[0m" - 2025-10-23 00:13:18,993 [0m
+[32m[92mINFO[0m: app.routes.Interview_routes  - Transcription time:0.5134052000939846 - 2025-10-23 00:13:18,996 [0m
+[32m[92mINFO[0m: app.routes.Interview_routes  - The text is: Hello sir, good morning. - 2025-10-23 00:13:18,997 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: POST https://api.cerebras.ai/v1/chat/completions "HTTP/1.1 [92m200 OK[0m" - 2025-10-23 00:13:19,912 [0m
+[32m[92mINFO[0m: app.routes.Interview_routes  - Response time:0.9363508999813348 - 2025-10-23 00:13:19,934 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: POST https://api.groq.com/openai/v1/audio/speech "HTTP/1.1 [92m200 OK[0m" - 2025-10-23 00:13:20,333 [0m
+[32m[92mINFO[0m: app.routes.Interview_routes  - [TIME]:TTS time - 1.5595143000828102 - 2025-10-23 00:13:21,517 [0m
+[32m[92mINFO[0m: app.routes.Interview_routes  - [TIME] Total Time -> 3.036s - 2025-10-23 00:13:21,519 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 [92m200 OK[0m" - 2025-10-23 00:14:40,285 [0m
+[32m[92mINFO[0m: app.routes.Interview_routes  - Transcription time:0.5738689999561757 - 2025-10-23 00:14:40,287 [0m
+[32m[92mINFO[0m: app.routes.Interview_routes  - The text is: So the app generator website basically what it does is when you input a prompt to it when the user inputs a prompt to it it will generate the entire project configuration of back end and front end together as an entire project with all the configuration files already created and then the user just has to do one click and he can deploy on Vercel and Railway. Also other thing is this was initially made to create apps because during the creation of this app there were not really any good app makers in the market. There were only website makers. So this was made to counteract that and it can also update the project based on user query. - 2025-10-23 00:14:40,287 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: POST https://api.cerebras.ai/v1/chat/completions "HTTP/1.1 [92m200 OK[0m" - 2025-10-23 00:14:41,696 [0m
+[32m[92mINFO[0m: app.routes.Interview_routes  - Response time:1.4110820000059903 - 2025-10-23 00:14:41,699 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: POST https://api.groq.com/openai/v1/audio/speech "HTTP/1.1 [92m200 OK[0m" - 2025-10-23 00:14:42,067 [0m
+[32m[92mINFO[0m: app.routes.Interview_routes  - [TIME]:TTS time - 1.4909062000224367 - 2025-10-23 00:14:43,198 [0m
+[32m[92mINFO[0m: app.routes.Interview_routes  - [TIME] Total Time -> 3.485s - 2025-10-23 00:14:43,198 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 [92m200 OK[0m" - 2025-10-23 00:16:33,888 [0m
+[32m[92mINFO[0m: app.routes.Interview_routes  - Transcription time:0.8091327999718487 - 2025-10-23 00:16:33,890 [0m
+[32m[92mINFO[0m: app.routes.Interview_routes  - The text is: So sir, in the Wave AI website, as you can see there is no connection to deep learning or machine learning in the website based on the resume. So I will go through you what I have made in deep learning in my own way. So the most advanced thing I have made in deep learning is a model that can convert grayscale images to colored images. and this was done using autoencoder model and it had a convolution layer followed by max pooling layers and several of these two layers combined and finally the image was converted to a vector which was then reverse convolution performed reverse convolution zone and upscaling to convert back to an image dimension and it was trained by using a grayscale data and colored image as the output image. - 2025-10-23 00:16:33,890 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: POST https://api.cerebras.ai/v1/chat/completions "HTTP/1.1 [92m200 OK[0m" - 2025-10-23 00:16:34,841 [0m
+[32m[92mINFO[0m: app.routes.Interview_routes  - Response time:0.9527676999568939 - 2025-10-23 00:16:34,845 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: POST https://api.groq.com/openai/v1/audio/speech "HTTP/1.1 [92m200 OK[0m" - 2025-10-23 00:16:35,192 [0m
+[32m[92mINFO[0m: app.routes.Interview_routes  - [TIME]:TTS time - 1.7359135000733659 - 2025-10-23 00:16:36,587 [0m
+[32m[92mINFO[0m: app.routes.Interview_routes  - [TIME] Total Time -> 3.507s - 2025-10-23 00:16:36,588 [0m
+[32m[92mINFO[0m: app.classes.ConnectionManager  - [[92mINFO[0m] Client disconnected: HtuEtx_O9L4c78gHxKOkEu9UFDwBfp3ZpZYCzLr9kJI - 2025-10-23 00:16:59,501 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /end_session - 2025-10-23 00:16:59,830 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user ccde296c-7a66-4486-b012-e8666bee0af3 - 2025-10-23 00:16:59,834 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 0 - 2025-10-23 00:16:59,836 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 100 - 2025-10-23 00:16:59,837 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 100 - 2025-10-23 00:16:59,837 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/inter_review?select=%2A&session_id=eq.HtuEtx_O9L4c78gHxKOkEu9UFDwBfp3ZpZYCzLr9kJI "HTTP/2 [92m200 OK[0m" - 2025-10-23 00:17:00,361 [0m
+[32m[92mINFO[0m: app.database.Interview  - No reviews found for session_id: HtuEtx_O9L4c78gHxKOkEu9UFDwBfp3ZpZYCzLr9kJI - 2025-10-23 00:17:00,364 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 [92m200 OK[0m" - 2025-10-23 00:17:02,664 [0m
+[32m[92mINFO[0m: app.classes.Interview_reviewer  - {'Confidence': 2, 'Feedback': '- Areas of concern: inability to tie machine‑learning experience to the primary Wave project; lack of concrete evaluation metrics; incomplete answer to the last question.\n- Notable moments: candidate demonstrated knowledge of autoencoder architecture for image colorization, indicating solid foundational DL understanding.\n- Missing competencies: prompt engineering/Large Language Model integration, performance evaluation (PSNR/SSIM), discussion of production‑grade ML pipelines.\n- Recommendations: practice articulating how ML components fit into end‑to‑end products; prepare specific metrics and challenges for past projects; rehearse linking resume items to interview questions.\n- Cultural fit: polite but appears uncertain when faced with direct technical probing; may need stronger confidence in communication.\n- Overall assessment: candidate shows basic DL knowledge but lacks the targeted experience and articulation required for an AIML Engineer role; not a strong fit at this time.', 'Knowledge': 3, 'QuestionBreakdown': [{'ConfidenceBehavior': 'Defensive tone, struggled to align answer with question.', 'ExpectedAnswer': 'Explain ML/DL components used in Wave (e.g., LLM prompting, code generation models, any vision models) and role in the product.', 'MainFlaw': 'Did not discuss ML in Wave; pivoted to unrelated grayscale‑to‑color autoencoder.', 'Question': 'Can you walk me through your experience with machine learning and deep learning, particularly in the context of your projects, such as the Wave AI Website & App Generator?'}, {'ConfidenceBehavior': 'Appears unprepared to discuss ML integration for the cited project.', 'ExpectedAnswer': 'Detail integration steps (API calls to LLMs, prompt engineering, handling output, CI/CD), challenges (rate limits, token costs, output validation) and solutions.', 'MainFlaw': 'Again avoided Wave‑specific ML discussion; repeated unrelated project description.', 'Question': 'Describe your approach to integrating these technologies into the Wave AI Website & App Generator, and how you overcame any challenges that arose during the development process.'}, {'ConfidenceBehavior': 'N/A – candidate did not answer.', 'ExpectedAnswer': 'Mention quantitative metrics (PSNR, SSIM, MAE), validation strategy, dataset split, training stability issues, over‑fitting mitigation.', 'MainFlaw': 'No response provided in transcript.', 'Question': 'How did you evaluate the performance of this model? What metrics did you use and what challenges did you face during training?'}], 'Rating': 2, 'Selected': False} - 2025-10-23 00:17:02,686 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: POST https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/inter_review "HTTP/2 409 Conflict" - 2025-10-23 00:17:02,779 [0m
+[31mERROR: app.database.Interview  - Error inserting review: {'message': 'insert or update on table "inter_review" violates foreign key constraint "inter_review_user_id_fkey"', 'code': '23503', 'hint': None, 'details': 'Key (user_id)=(ccde296c-7a66-4486-b012-e8666bee0af3) is not present in table "users".'} - 2025-10-23 00:17:02,785 [0m
+[33mWARNING: app.database.ConnectionManager  - Attempt 1 failed: {'message': 'insert or update on table "inter_review" violates foreign key constraint "inter_review_user_id_fkey"', 'code': '23503', 'hint': None, 'details': 'Key (user_id)=(ccde296c-7a66-4486-b012-e8666bee0af3) is not present in table "users".'}. Retrying... - 2025-10-23 00:17:02,785 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: POST https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/inter_review "HTTP/2 409 Conflict" - 2025-10-23 00:17:03,856 [0m
+[31mERROR: app.database.Interview  - Error inserting review: {'message': 'insert or update on table "inter_review" violates foreign key constraint "inter_review_user_id_fkey"', 'code': '23503', 'hint': None, 'details': 'Key (user_id)=(ccde296c-7a66-4486-b012-e8666bee0af3) is not present in table "users".'} - 2025-10-23 00:17:03,858 [0m
+[33mWARNING: app.database.ConnectionManager  - Attempt 2 failed: {'message': 'insert or update on table "inter_review" violates foreign key constraint "inter_review_user_id_fkey"', 'code': '23503', 'hint': None, 'details': 'Key (user_id)=(ccde296c-7a66-4486-b012-e8666bee0af3) is not present in table "users".'}. Retrying... - 2025-10-23 00:17:03,859 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: POST https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/inter_review "HTTP/2 409 Conflict" - 2025-10-23 00:17:05,917 [0m
+[31mERROR: app.database.Interview  - Error inserting review: {'message': 'insert or update on table "inter_review" violates foreign key constraint "inter_review_user_id_fkey"', 'code': '23503', 'hint': None, 'details': 'Key (user_id)=(ccde296c-7a66-4486-b012-e8666bee0af3) is not present in table "users".'} - 2025-10-23 00:17:05,919 [0m
+[31mERROR: app.database.ConnectionManager  - Failed after 3 attempts: {'message': 'insert or update on table "inter_review" violates foreign key constraint "inter_review_user_id_fkey"', 'code': '23503', 'hint': None, 'details': 'Key (user_id)=(ccde296c-7a66-4486-b012-e8666bee0af3) is not present in table "users".'} - 2025-10-23 00:17:05,920 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-23 00:22:13,336 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user ccde296c-7a66-4486-b012-e8666bee0af3 - 2025-10-23 00:22:13,356 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 1 - 2025-10-23 00:22:13,358 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 100 - 2025-10-23 00:22:13,358 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 99 - 2025-10-23 00:22:13,359 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /upload_resume - 2025-10-23 00:22:42,226 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user ccde296c-7a66-4486-b012-e8666bee0af3 - 2025-10-23 00:22:42,229 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 1 - 2025-10-23 00:22:42,232 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 100 - 2025-10-23 00:22:42,232 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 99 - 2025-10-23 00:22:42,233 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /upload_resume - 2025-10-23 00:24:02,675 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user ccde296c-7a66-4486-b012-e8666bee0af3 - 2025-10-23 00:24:02,693 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 2 - 2025-10-23 00:24:02,696 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 100 - 2025-10-23 00:24:02,697 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 98 - 2025-10-23 00:24:02,697 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /upload_resume - 2025-10-23 00:24:49,327 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user ccde296c-7a66-4486-b012-e8666bee0af3 - 2025-10-23 00:24:49,342 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 3 - 2025-10-23 00:24:49,344 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 100 - 2025-10-23 00:24:49,344 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 97 - 2025-10-23 00:24:49,345 [0m
+[32m[92mINFO[0m: app.routes.Interview_routes  - 
+==========
+User ID is: {'iss': 'https://zhyfjeobgvhfhrkbbwcw.supabase.co/auth/v1', 'sub': 'ccde296c-7a66-4486-b012-e8666bee0af3', 'aud': 'authenticated', 'exp': 1761161898, 'iat': 1761158298, 'email': 'sodhi.krish05@gmail.com', 'phone': '', 'app_metadata': {'provider': 'google', 'providers': ['google']}, 'user_metadata': {'avatar_url': 'https://lh3.googleusercontent.com/a/ACg8ocKVOfrL9GTBGIz5z4qGDaHbwdh2yTxBRbUJ2UhO0HN_5iOQ=s96-c', 'email': 'sodhi.krish05@gmail.com', 'email_verified': True, 'full_name': 'Krish Sodhi', 'iss': 'https://accounts.google.com', 'name': 'Krish Sodhi', 'phone_verified': False, 'picture': 'https://lh3.googleusercontent.com/a/ACg8ocKVOfrL9GTBGIz5z4qGDaHbwdh2yTxBRbUJ2UhO0HN_5iOQ=s96-c', 'provider_id': '115155885552812612800', 'sub': '115155885552812612800'}, 'role': 'authenticated', 'aal': 'aal1', 'amr': [{'method': 'oauth', 'timestamp': 1761158298}], 'session_id': 'b226a1e8-1419-4c0f-acaa-13b7153c789f', 'is_anonymous': False}
+============= - 2025-10-23 00:24:49,348 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: POST https://api.cloud.llamaindex.ai/api/parsing/upload "HTTP/1.1 [92m200 OK[0m" - 2025-10-23 00:24:53,003 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://api.cloud.llamaindex.ai/api/parsing/job/b8b2cd64-8a53-4841-bbf0-914a714f3b37 "HTTP/1.1 [92m200 OK[0m" - 2025-10-23 00:24:54,341 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://api.cloud.llamaindex.ai/api/parsing/job/b8b2cd64-8a53-4841-bbf0-914a714f3b37 "HTTP/1.1 [92m200 OK[0m" - 2025-10-23 00:24:56,652 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://api.cloud.llamaindex.ai/api/parsing/job/b8b2cd64-8a53-4841-bbf0-914a714f3b37/result/text "HTTP/1.1 [92m200 OK[0m" - 2025-10-23 00:24:57,101 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /upload_desc - 2025-10-23 00:25:09,640 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user ccde296c-7a66-4486-b012-e8666bee0af3 - 2025-10-23 00:25:09,644 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 1 - 2025-10-23 00:25:09,647 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 100 - 2025-10-23 00:25:09,648 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 99 - 2025-10-23 00:25:09,648 [0m
+[32m[92mINFO[0m: app.classes.ConnectionManager  - User verified - 2025-10-23 00:25:10,143 [0m
+[32m[92mINFO[0m: app.classes.ConnectionManager  - [[92mINFO[0m] Client authenticated: ptBUIv00i89CNDiw8j-W7vMphkUM3OuEF11-xMh2lD4 - 2025-10-23 00:25:10,146 [0m
+[32m[92mINFO[0m: app.classes.ConnectionManager  - [[92mINFO[0m] Client connected: ptBUIv00i89CNDiw8j-W7vMphkUM3OuEF11-xMh2lD4 - 2025-10-23 00:25:10,146 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 [92m200 OK[0m" - 2025-10-23 00:25:26,929 [0m
+[32m[92mINFO[0m: app.routes.Interview_routes  - Transcription time:0.34705270000267774 - 2025-10-23 00:25:26,932 [0m
+[32m[92mINFO[0m: app.routes.Interview_routes  - The text is: Hello, hello, sir, good morning. - 2025-10-23 00:25:26,933 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: POST https://api.cerebras.ai/v1/chat/completions "HTTP/1.1 [92m200 OK[0m" - 2025-10-23 00:25:28,069 [0m
+[32m[92mINFO[0m: app.routes.Interview_routes  - Response time:1.1501600000774488 - 2025-10-23 00:25:28,083 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: POST https://api.groq.com/openai/v1/audio/speech "HTTP/1.1 [92m200 OK[0m" - 2025-10-23 00:25:28,423 [0m
+[32m[92mINFO[0m: app.routes.Interview_routes  - [TIME]:TTS time - 1.0949678999604657 - 2025-10-23 00:25:29,184 [0m
+[32m[92mINFO[0m: app.routes.Interview_routes  - [TIME] Total Time -> 2.600s - 2025-10-23 00:25:29,185 [0m
+[32m[92mINFO[0m: app.classes.ConnectionManager  - [[92mINFO[0m] Client disconnected: ptBUIv00i89CNDiw8j-W7vMphkUM3OuEF11-xMh2lD4 - 2025-10-23 00:25:41,354 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /end_session - 2025-10-23 00:25:41,368 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user ccde296c-7a66-4486-b012-e8666bee0af3 - 2025-10-23 00:25:41,371 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 1 - 2025-10-23 00:25:41,373 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 100 - 2025-10-23 00:25:41,374 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 99 - 2025-10-23 00:25:41,374 [0m
+[32m[92mINFO[0m: app.database.ConnectionManager  - Supabase client created successfully - 2025-10-23 00:25:42,027 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/inter_review?select=%2A&session_id=eq.ptBUIv00i89CNDiw8j-W7vMphkUM3OuEF11-xMh2lD4 "HTTP/2 [92m200 OK[0m" - 2025-10-23 00:25:43,296 [0m
+[32m[92mINFO[0m: app.database.Interview  - No reviews found for session_id: ptBUIv00i89CNDiw8j-W7vMphkUM3OuEF11-xMh2lD4 - 2025-10-23 00:25:43,302 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 [92m200 OK[0m" - 2025-10-23 00:25:44,105 [0m
+[32m[92mINFO[0m: app.classes.Interview_reviewer  - {'Confidence': 2, 'Feedback': 'The candidate greeted politely but failed to answer the core technical question about Generative AI experience. This leaves a significant gap in assessing relevant knowledge and problem‑solving ability for a GenAI Engineer role. No evidence of practical application, depth of understanding, or communication skills was demonstrated. Recommend further preparation on articulating project details, technical decisions, and results. Not a fit for the position at this time.', 'Knowledge': 1, 'QuestionBreakdown': [{'ConfidenceBehavior': 'No response; unable to assess confidence or communication.', 'ExpectedAnswer': 'Describe specific Generative AI projects, technologies used (e.g., Langchain, LLMs), role, challenges, outcomes, and impact.', 'MainFlaw': 'Candidate did not provide any answer.', 'Question': "Can you walk me through your experience with Generative AI, particularly how you've applied it in your projects?"}], 'Rating': 1, 'Selected': False} - 2025-10-23 00:25:44,136 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: POST https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/inter_review "HTTP/2 409 Conflict" - 2025-10-23 00:25:44,241 [0m
+[31mERROR: app.database.Interview  - Error inserting review: {'message': 'insert or update on table "inter_review" violates foreign key constraint "inter_review_user_id_fkey"', 'code': '23503', 'hint': None, 'details': 'Key (user_id)=(ccde296c-7a66-4486-b012-e8666bee0af3) is not present in table "users".'} - 2025-10-23 00:25:44,243 [0m
+[33mWARNING: app.database.ConnectionManager  - Attempt 1 failed: {'message': 'insert or update on table "inter_review" violates foreign key constraint "inter_review_user_id_fkey"', 'code': '23503', 'hint': None, 'details': 'Key (user_id)=(ccde296c-7a66-4486-b012-e8666bee0af3) is not present in table "users".'}. Retrying... - 2025-10-23 00:25:44,243 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: POST https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/inter_review "HTTP/2 409 Conflict" - 2025-10-23 00:25:45,293 [0m
+[31mERROR: app.database.Interview  - Error inserting review: {'message': 'insert or update on table "inter_review" violates foreign key constraint "inter_review_user_id_fkey"', 'code': '23503', 'hint': None, 'details': 'Key (user_id)=(ccde296c-7a66-4486-b012-e8666bee0af3) is not present in table "users".'} - 2025-10-23 00:25:45,295 [0m
+[33mWARNING: app.database.ConnectionManager  - Attempt 2 failed: {'message': 'insert or update on table "inter_review" violates foreign key constraint "inter_review_user_id_fkey"', 'code': '23503', 'hint': None, 'details': 'Key (user_id)=(ccde296c-7a66-4486-b012-e8666bee0af3) is not present in table "users".'}. Retrying... - 2025-10-23 00:25:45,295 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: POST https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/inter_review "HTTP/2 409 Conflict" - 2025-10-23 00:25:47,355 [0m
+[31mERROR: app.database.Interview  - Error inserting review: {'message': 'insert or update on table "inter_review" violates foreign key constraint "inter_review_user_id_fkey"', 'code': '23503', 'hint': None, 'details': 'Key (user_id)=(ccde296c-7a66-4486-b012-e8666bee0af3) is not present in table "users".'} - 2025-10-23 00:25:47,357 [0m
+[31mERROR: app.database.ConnectionManager  - Failed after 3 attempts: {'message': 'insert or update on table "inter_review" violates foreign key constraint "inter_review_user_id_fkey"', 'code': '23503', 'hint': None, 'details': 'Key (user_id)=(ccde296c-7a66-4486-b012-e8666bee0af3) is not present in table "users".'} - 2025-10-23 00:25:47,358 [0m
+[32m[92mINFO[0m: app.database.ConnectionManager  - Supabase client closed - 2025-10-23 00:27:23,325 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /end_session - 2025-10-23 00:28:27,396 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user ccde296c-7a66-4486-b012-e8666bee0af3 - 2025-10-23 00:28:27,413 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 2 - 2025-10-23 00:28:27,415 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 100 - 2025-10-23 00:28:27,416 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 98 - 2025-10-23 00:28:27,416 [0m
+[32m[92mINFO[0m: app.database.ConnectionManager  - Supabase client created successfully - 2025-10-23 00:28:28,041 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/inter_review?select=%2A&session_id=eq.ptBUIv00i89CNDiw8j-W7vMphkUM3OuEF11-xMh2lD4 "HTTP/2 [92m200 OK[0m" - 2025-10-23 00:28:29,163 [0m
+[32m[92mINFO[0m: app.database.Interview  - No reviews found for session_id: ptBUIv00i89CNDiw8j-W7vMphkUM3OuEF11-xMh2lD4 - 2025-10-23 00:28:29,168 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 [92m200 OK[0m" - 2025-10-23 00:28:30,553 [0m
+[32m[92mINFO[0m: app.classes.Interview_reviewer  - {'Confidence': 1, 'Feedback': 'The candidate started with a courteous greeting but did not answer the core technical question about Generative AI experience. This raises concerns about preparation, communication, and depth of knowledge despite a strong résumé. No evidence of ability to articulate project details, challenges, or impact. Recommend practicing concise, structured storytelling of AI projects and reinforcing confidence in discussing technical work. Cultural fit is uncertain; professionalism in interview setting needs improvement.', 'Knowledge': 1, 'QuestionBreakdown': [{'ConfidenceBehavior': 'Polite greeting but failed to demonstrate knowledge or confidence when asked.', 'ExpectedAnswer': 'Describe AI‑powered projects (Wave AI website/app generator, Personal Assistant app) highlighting use of LLMs, LangChain, RAG, prompt engineering, integration with APIs, and outcomes.', 'MainFlaw': 'No response provided; candidate did not address the question.', 'Question': "Can you walk me through your experience with Generative AI, particularly how you've applied it in your projects?"}], 'Rating': 1, 'Selected': False} - 2025-10-23 00:28:30,563 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: POST https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/inter_review "HTTP/2 409 Conflict" - 2025-10-23 00:28:30,617 [0m
+[31mERROR: app.database.Interview  - Error inserting review: {'message': 'insert or update on table "inter_review" violates foreign key constraint "inter_review_user_id_fkey"', 'code': '23503', 'hint': None, 'details': 'Key (user_id)=(ccde296c-7a66-4486-b012-e8666bee0af3) is not present in table "users".'} - 2025-10-23 00:28:30,619 [0m
+[33mWARNING: app.database.ConnectionManager  - Attempt 1 failed: {'message': 'insert or update on table "inter_review" violates foreign key constraint "inter_review_user_id_fkey"', 'code': '23503', 'hint': None, 'details': 'Key (user_id)=(ccde296c-7a66-4486-b012-e8666bee0af3) is not present in table "users".'}. Retrying... - 2025-10-23 00:28:30,619 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: POST https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/inter_review "HTTP/2 409 Conflict" - 2025-10-23 00:28:31,687 [0m
+[31mERROR: app.database.Interview  - Error inserting review: {'message': 'insert or update on table "inter_review" violates foreign key constraint "inter_review_user_id_fkey"', 'code': '23503', 'hint': None, 'details': 'Key (user_id)=(ccde296c-7a66-4486-b012-e8666bee0af3) is not present in table "users".'} - 2025-10-23 00:28:31,688 [0m
+[33mWARNING: app.database.ConnectionManager  - Attempt 2 failed: {'message': 'insert or update on table "inter_review" violates foreign key constraint "inter_review_user_id_fkey"', 'code': '23503', 'hint': None, 'details': 'Key (user_id)=(ccde296c-7a66-4486-b012-e8666bee0af3) is not present in table "users".'}. Retrying... - 2025-10-23 00:28:31,689 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: POST https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/inter_review "HTTP/2 409 Conflict" - 2025-10-23 00:28:33,756 [0m
+[31mERROR: app.database.Interview  - Error inserting review: {'message': 'insert or update on table "inter_review" violates foreign key constraint "inter_review_user_id_fkey"', 'code': '23503', 'hint': None, 'details': 'Key (user_id)=(ccde296c-7a66-4486-b012-e8666bee0af3) is not present in table "users".'} - 2025-10-23 00:28:33,757 [0m
+[31mERROR: app.database.ConnectionManager  - Failed after 3 attempts: {'message': 'insert or update on table "inter_review" violates foreign key constraint "inter_review_user_id_fkey"', 'code': '23503', 'hint': None, 'details': 'Key (user_id)=(ccde296c-7a66-4486-b012-e8666bee0af3) is not present in table "users".'} - 2025-10-23 00:28:33,758 [0m
+[32m[92mINFO[0m: app.database.ConnectionManager  - Supabase client closed - 2025-10-23 00:28:33,882 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /end_session - 2025-10-23 00:28:45,410 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user ccde296c-7a66-4486-b012-e8666bee0af3 - 2025-10-23 00:28:45,427 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 3 - 2025-10-23 00:28:45,429 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 100 - 2025-10-23 00:28:45,430 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 97 - 2025-10-23 00:28:45,431 [0m
+[32m[92mINFO[0m: app.database.ConnectionManager  - Supabase client created successfully - 2025-10-23 00:28:46,092 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/inter_review?select=%2A&session_id=eq.ptBUIv00i89CNDiw8j-W7vMphkUM3OuEF11-xMh2lD4 "HTTP/2 [92m200 OK[0m" - 2025-10-23 00:28:47,102 [0m
+[32m[92mINFO[0m: app.database.Interview  - No reviews found for session_id: ptBUIv00i89CNDiw8j-W7vMphkUM3OuEF11-xMh2lD4 - 2025-10-23 00:28:47,106 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 [92m200 OK[0m" - 2025-10-23 00:28:48,461 [0m
+[32m[92mINFO[0m: app.classes.Interview_reviewer  - {'Confidence': 2, 'Feedback': 'The interview is at its very early stage; the candidate only offered a greeting and has not yet addressed the core Generative AI question. Based on the resume, they possess relevant experience (LangChain, LLM agents, AI-powered apps) but without verbal articulation we cannot gauge depth, problem‑solving ability, or communication skills. \n- Areas of concern: lack of response prevents evaluation of knowledge and fit. \n- Notable moments: None yet beyond polite greeting. \n- Missing competencies: Ability to explain model selection, data pipelines, performance metrics, and trade‑offs. \n- Recommendations: Practice concise, structured storytelling of AI projects, focusing on challenges, solutions, and impact. \n- Cultural/Professional Fit: Indeterminate at this point; resume suggests strong technical background but interview behavior remains untested.', 'Knowledge': 1, 'QuestionBreakdown': [{'ConfidenceBehavior': 'No substantive answer; cannot assess technical depth or communication.', 'ExpectedAnswer': 'Describe specific Generative AI projects (e.g., Wave AI website generator, Personal Assistant app) detailing model choices, integration via LangChain, RAG, agentic workflows, and measurable outcomes.', 'MainFlaw': 'Candidate has not provided any response yet.', 'Question': "Can you walk me through your experience with Generative AI, particularly how you've applied it in your projects?"}], 'Rating': 1, 'Selected': False} - 2025-10-23 00:28:48,473 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: POST https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/inter_review "HTTP/2 409 Conflict" - 2025-10-23 00:28:48,540 [0m
+[31mERROR: app.database.Interview  - Error inserting review: {'message': 'insert or update on table "inter_review" violates foreign key constraint "inter_review_user_id_fkey"', 'code': '23503', 'hint': None, 'details': 'Key (user_id)=(ccde296c-7a66-4486-b012-e8666bee0af3) is not present in table "users".'} - 2025-10-23 00:28:48,542 [0m
+[33mWARNING: app.database.ConnectionManager  - Attempt 1 failed: {'message': 'insert or update on table "inter_review" violates foreign key constraint "inter_review_user_id_fkey"', 'code': '23503', 'hint': None, 'details': 'Key (user_id)=(ccde296c-7a66-4486-b012-e8666bee0af3) is not present in table "users".'}. Retrying... - 2025-10-23 00:28:48,542 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: POST https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/inter_review "HTTP/2 409 Conflict" - 2025-10-23 00:28:49,576 [0m
+[31mERROR: app.database.Interview  - Error inserting review: {'message': 'insert or update on table "inter_review" violates foreign key constraint "inter_review_user_id_fkey"', 'code': '23503', 'hint': None, 'details': 'Key (user_id)=(ccde296c-7a66-4486-b012-e8666bee0af3) is not present in table "users".'} - 2025-10-23 00:28:49,576 [0m
+[33mWARNING: app.database.ConnectionManager  - Attempt 2 failed: {'message': 'insert or update on table "inter_review" violates foreign key constraint "inter_review_user_id_fkey"', 'code': '23503', 'hint': None, 'details': 'Key (user_id)=(ccde296c-7a66-4486-b012-e8666bee0af3) is not present in table "users".'}. Retrying... - 2025-10-23 00:28:49,577 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: POST https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/inter_review "HTTP/2 409 Conflict" - 2025-10-23 00:28:51,643 [0m
+[31mERROR: app.database.Interview  - Error inserting review: {'message': 'insert or update on table "inter_review" violates foreign key constraint "inter_review_user_id_fkey"', 'code': '23503', 'hint': None, 'details': 'Key (user_id)=(ccde296c-7a66-4486-b012-e8666bee0af3) is not present in table "users".'} - 2025-10-23 00:28:51,644 [0m
+[31mERROR: app.database.ConnectionManager  - Failed after 3 attempts: {'message': 'insert or update on table "inter_review" violates foreign key constraint "inter_review_user_id_fkey"', 'code': '23503', 'hint': None, 'details': 'Key (user_id)=(ccde296c-7a66-4486-b012-e8666bee0af3) is not present in table "users".'} - 2025-10-23 00:28:51,645 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /end_session - 2025-10-23 00:33:46,604 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user ccde296c-7a66-4486-b012-e8666bee0af3 - 2025-10-23 00:33:46,607 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 4 - 2025-10-23 00:33:46,610 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 100 - 2025-10-23 00:33:46,610 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 96 - 2025-10-23 00:33:46,611 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/inter_review?select=%2A&session_id=eq.ptBUIv00i89CNDiw8j-W7vMphkUM3OuEF11-xMh2lD4 "HTTP/2 [92m200 OK[0m" - 2025-10-23 00:33:47,075 [0m
+[32m[92mINFO[0m: app.database.Interview  - No reviews found for session_id: ptBUIv00i89CNDiw8j-W7vMphkUM3OuEF11-xMh2lD4 - 2025-10-23 00:33:47,079 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 [92m200 OK[0m" - 2025-10-23 00:33:48,058 [0m
+[32m[92mINFO[0m: app.classes.Interview_reviewer  - {'Confidence': 2, 'Feedback': 'The interview transcript ends before the candidate answers the core technical question, making it impossible to evaluate their Generative AI expertise, problem‑solving ability, or communication skills. Without a response, the candidate cannot be recommended for selection. Recommend a follow‑up interview to obtain substantive answers and assess fit.', 'Knowledge': 1, 'QuestionBreakdown': [{'ConfidenceBehavior': 'No observable behavior; insufficient data to evaluate communication or confidence.', 'ExpectedAnswer': 'Candidate should describe specific Generative AI projects (e.g., Wave AI website generator, Personal Assistant app) detailing models used, frameworks (Langchain, LLM APIs), integration, outcomes, and challenges.', 'MainFlaw': "Candidate's response not provided in transcript; cannot assess depth or relevance.", 'Question': "Can you walk me through your experience with Generative AI, particularly how you've applied it in your projects?"}], 'Rating': 1, 'Selected': False} - 2025-10-23 00:33:48,061 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: POST https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/inter_review "HTTP/2 201 Created" - 2025-10-23 00:33:48,115 [0m
+[32m[92mINFO[0m: app.database.Interview  - Interview review created: 0598fe5f-cbdd-41b2-8339-ac070df7ac86 for user: ccde296c-7a66-4486-b012-e8666bee0af3, session: ptBUIv00i89CNDiw8j-W7vMphkUM3OuEF11-xMh2lD4 - 2025-10-23 00:33:48,117 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: POST https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/resumes "HTTP/2 201 Created" - 2025-10-23 00:33:48,162 [0m
+[32m[92mINFO[0m: app.database.Interview  - resume created: 35692357-f823-4f57-8d98-c5e55e43a0d5 for user: ccde296c-7a66-4486-b012-e8666bee0af3 - 2025-10-23 00:33:48,281 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: POST https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/interview_sessions "HTTP/2 201 Created" - 2025-10-23 00:33:48,324 [0m
+[32m[92mINFO[0m: app.database.Interview  - Interview session inserted: ptBUIv00i89CNDiw8j-W7vMphkUM3OuEF11-xMh2lD4 for user: ccde296c-7a66-4486-b012-e8666bee0af3 - 2025-10-23 00:33:48,326 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.ccde296c-7a66-4486-b012-e8666bee0af3 "HTTP/2 [92m200 OK[0m" - 2025-10-23 00:35:08,087 [0m
+[32m[92mINFO[0m: app.database.Interview  - Fetched 1 review(s) for user_id: ccde296c-7a66-4486-b012-e8666bee0af3 - 2025-10-23 00:35:08,091 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/interview_sessions?select=%2A&session_id=eq.ptBUIv00i89CNDiw8j-W7vMphkUM3OuEF11-xMh2lD4 "HTTP/2 [92m200 OK[0m" - 2025-10-23 00:35:11,065 [0m
+[32m[92mINFO[0m: app.database.Interview  - Fetched interview session: ptBUIv00i89CNDiw8j-W7vMphkUM3OuEF11-xMh2lD4 - 2025-10-23 00:35:11,067 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.ccde296c-7a66-4486-b012-e8666bee0af3 "HTTP/2 [92m200 OK[0m" - 2025-10-23 00:35:18,874 [0m
+[32m[92mINFO[0m: app.database.Interview  - Fetched 1 review(s) for user_id: ccde296c-7a66-4486-b012-e8666bee0af3 - 2025-10-23 00:35:18,878 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.ccde296c-7a66-4486-b012-e8666bee0af3 "HTTP/2 [92m200 OK[0m" - 2025-10-23 12:07:40,659 [0m
+[32m[92mINFO[0m: app.database.Interview  - Fetched 1 review(s) for user_id: ccde296c-7a66-4486-b012-e8666bee0af3 - 2025-10-23 12:07:40,669 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/interview_sessions?select=%2A&session_id=eq.ptBUIv00i89CNDiw8j-W7vMphkUM3OuEF11-xMh2lD4 "HTTP/2 [92m200 OK[0m" - 2025-10-23 12:08:05,947 [0m
+[32m[92mINFO[0m: app.database.Interview  - Fetched interview session: ptBUIv00i89CNDiw8j-W7vMphkUM3OuEF11-xMh2lD4 - 2025-10-23 12:08:05,964 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.ccde296c-7a66-4486-b012-e8666bee0af3 "HTTP/2 [92m200 OK[0m" - 2025-10-23 12:09:35,310 [0m
+[32m[92mINFO[0m: app.database.Interview  - Fetched 1 review(s) for user_id: ccde296c-7a66-4486-b012-e8666bee0af3 - 2025-10-23 12:09:35,312 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-23 12:09:35,682 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/user_subscriptions?select=%2A%2Csubscription_tiers%28%2A%29&user_id=eq.ccde296c-7a66-4486-b012-e8666bee0af3&status=eq.active&order=subscription_start.desc&limit=1 "HTTP/2 [92m200 OK[0m" - 2025-10-23 12:09:35,790 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Cached tier info for user ccde296c-7a66-4486-b012-e8666bee0af3 for 62424 seconds - 2025-10-23 12:09:35,795 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 0 - 2025-10-23 12:09:35,799 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 100 - 2025-10-23 12:09:35,801 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 100 - 2025-10-23 12:09:35,801 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-23 12:13:27,837 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/user_subscriptions?select=%2A%2Csubscription_tiers%28%2A%29&user_id=eq.431afd61-89f4-43ef-a203-1805348c6a46&status=eq.active&order=subscription_start.desc&limit=1 "HTTP/2 [92m200 OK[0m" - 2025-10-23 12:13:27,994 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Cached tier info for user 431afd61-89f4-43ef-a203-1805348c6a46 for 62192 seconds - 2025-10-23 12:13:28,000 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 0 - 2025-10-23 12:13:28,004 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 100 - 2025-10-23 12:13:28,004 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 100 - 2025-10-23 12:13:28,005 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /upload_desc - 2025-10-23 12:13:38,285 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user 431afd61-89f4-43ef-a203-1805348c6a46 - 2025-10-23 12:13:38,288 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 0 - 2025-10-23 12:13:38,291 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 100 - 2025-10-23 12:13:38,292 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 100 - 2025-10-23 12:13:38,292 [0m
+[32m[92mINFO[0m: app.classes.ConnectionManager  - User verified - 2025-10-23 12:13:38,693 [0m
+[32m[92mINFO[0m: app.classes.ConnectionManager  - [[92mINFO[0m] Client authenticated: Ts87dNdxUpuoVXVVDE8MABHLTa8QmDnBzdo3BuyGcgc - 2025-10-23 12:13:38,696 [0m
+[32m[92mINFO[0m: app.classes.ConnectionManager  - [[92mINFO[0m] Client connected: Ts87dNdxUpuoVXVVDE8MABHLTa8QmDnBzdo3BuyGcgc - 2025-10-23 12:13:38,697 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 [92m200 OK[0m" - 2025-10-23 12:13:57,637 [0m
+[32m[92mINFO[0m: app.routes.Interview_routes  - Transcription time:0.42737759998999536 - 2025-10-23 12:13:57,640 [0m
+[32m[92mINFO[0m: app.routes.Interview_routes  - The text is: you - 2025-10-23 12:13:57,641 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: POST https://api.cerebras.ai/v1/chat/completions "HTTP/1.1 [92m200 OK[0m" - 2025-10-23 12:13:58,158 [0m
+[32m[92mINFO[0m: app.routes.Interview_routes  - Response time:0.5550577000249177 - 2025-10-23 12:13:58,197 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: POST https://api.groq.com/openai/v1/audio/speech "HTTP/1.1 [92m200 OK[0m" - 2025-10-23 12:13:58,587 [0m
+[32m[92mINFO[0m: app.routes.Interview_routes  - [TIME]:TTS time - 0.9269235000247136 - 2025-10-23 12:13:59,131 [0m
+[32m[92mINFO[0m: app.routes.Interview_routes  - [TIME] Total Time -> 1.919s - 2025-10-23 12:13:59,132 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 [92m200 OK[0m" - 2025-10-23 12:14:50,013 [0m
+[32m[92mINFO[0m: app.routes.Interview_routes  - Transcription time:0.5634525999194011 - 2025-10-23 12:14:50,014 [0m
+[32m[92mINFO[0m: app.routes.Interview_routes  - The text is: so when i came into my first web engineering uh i did my web development and then i was looking at domains that i could go into and the idea of automating things using here as i am a person who likes building things a lot i have a lot of fun in building uh things uh and uh doing something different and when i thought i understood that using aiml you could make ai do a lot of things that you can't physically do yourself. The idea was very interesting to me and so I got into this field and continued pursuing it till I actually achieved something greater. - 2025-10-23 12:14:50,015 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: POST https://api.cerebras.ai/v1/chat/completions "HTTP/1.1 [92m200 OK[0m" - 2025-10-23 12:14:50,551 [0m
+[32m[92mINFO[0m: app.routes.Interview_routes  - Response time:0.5389369999757037 - 2025-10-23 12:14:50,555 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: POST https://api.groq.com/openai/v1/audio/speech "HTTP/1.1 [92m200 OK[0m" - 2025-10-23 12:14:50,916 [0m
+[32m[92mINFO[0m: app.routes.Interview_routes  - [TIME]:TTS time - 1.215613399981521 - 2025-10-23 12:14:51,778 [0m
+[32m[92mINFO[0m: app.routes.Interview_routes  - [TIME] Total Time -> 2.327s - 2025-10-23 12:14:51,779 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 [92m200 OK[0m" - 2025-10-23 12:15:52,347 [0m
+[32m[92mINFO[0m: app.routes.Interview_routes  - Transcription time:0.7683564000762999 - 2025-10-23 12:15:52,349 [0m
+[32m[92mINFO[0m: app.routes.Interview_routes  - The text is: okay so in using aiml uh as my main domain so the things i have learned is that the main technologies to be useless in gen uh in aiml you lose you use scikit-learn for your basic models that is csv from data or maybe even complex data could also be mapped to that but the data should be small for that on the other hand in deep learning you use pipe by torch or tensorflow and Keras to train models that have larger datasets to be used. And you can also use OpenCV to use image data. And LSTMs and CNNs are different models that you can use to train these models. - 2025-10-23 12:15:52,349 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: POST https://api.cerebras.ai/v1/chat/completions "HTTP/1.1 [92m200 OK[0m" - 2025-10-23 12:15:52,854 [0m
+[32m[92mINFO[0m: app.routes.Interview_routes  - Response time:0.5087415999732912 - 2025-10-23 12:15:52,859 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: POST https://api.groq.com/openai/v1/audio/speech "HTTP/1.1 [92m200 OK[0m" - 2025-10-23 12:15:53,223 [0m
+[32m[92mINFO[0m: app.routes.Interview_routes  - [TIME]:TTS time - 1.2270385000156239 - 2025-10-23 12:15:54,093 [0m
+[32m[92mINFO[0m: app.routes.Interview_routes  - [TIME] Total Time -> 2.515s - 2025-10-23 12:15:54,094 [0m
+[32m[92mINFO[0m: app.classes.ConnectionManager  - [[92mINFO[0m] Client disconnected: Ts87dNdxUpuoVXVVDE8MABHLTa8QmDnBzdo3BuyGcgc - 2025-10-23 12:16:09,912 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /end_session - 2025-10-23 12:16:10,272 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user 431afd61-89f4-43ef-a203-1805348c6a46 - 2025-10-23 12:16:10,275 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 0 - 2025-10-23 12:16:10,277 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 100 - 2025-10-23 12:16:10,278 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 100 - 2025-10-23 12:16:10,278 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/inter_review?select=%2A&session_id=eq.Ts87dNdxUpuoVXVVDE8MABHLTa8QmDnBzdo3BuyGcgc "HTTP/2 [92m200 OK[0m" - 2025-10-23 12:16:10,969 [0m
+[32m[92mINFO[0m: app.database.Interview  - No reviews found for session_id: Ts87dNdxUpuoVXVVDE8MABHLTa8QmDnBzdo3BuyGcgc - 2025-10-23 12:16:10,974 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 [92m200 OK[0m" - 2025-10-23 12:16:12,551 [0m
+[32m[92mINFO[0m: app.classes.Interview_reviewer  - {'Confidence': 2, 'Feedback': 'The candidate demonstrates minimal technical depth and struggles to communicate ideas clearly. Answers are unfocused, contain inaccurate terminology, and lack concrete examples of past work. No evidence of end‑to‑end project ownership or measurable impact. Behavioral cues suggest low confidence and poor preparation. Critical competencies for an AIML Engineer—model design rigor, evaluation metrics, production considerations—are missing. Recommend gaining hands‑on experience with real datasets, practicing clear technical storytelling, and strengthening fundamentals in ML pipelines. Cultural fit is questionable due to communication style; likely not ready for a senior or independent role.', 'Knowledge': 2, 'QuestionBreakdown': [{'ConfidenceBehavior': 'Low confidence, filler language, poor articulation.', 'ExpectedAnswer': 'Clear, chronological overview of education, relevant experience, specific moments that sparked AI/ML interest.', 'MainFlaw': 'Rambling, vague timeline, no concrete achievements or technical details.', 'Question': "Good morning. Let's begin the interview. Can you walk me through your background and how you became interested in working as an AIML Engineer?"}, {'ConfidenceBehavior': 'Hesitant, over‑general, unclear grasp of pipeline.', 'ExpectedAnswer': 'Structured methodology (data collection, preprocessing, model selection, training, evaluation), mention of specific frameworks (e.g., TensorFlow, PyTorch, scikit‑learn) and why they were chosen.', 'MainFlaw': 'Mixed terminology, inaccurate statements (e.g., "aiml" vs. AI/ML), superficial list of tools without rationale.', 'Question': "That's clear. Now, turning to your experience as an AIML Engineer, can you describe your approach to designing and implementing AI models, and what tools or technologies you've found most effective in your work?"}, {'ConfidenceBehavior': 'N/A (no answer yet).', 'ExpectedAnswer': 'Concrete project description, problem statement, model architecture, data challenges, performance metrics, and concrete steps taken to resolve issues.', 'MainFlaw': 'Candidate has not responded yet; no project details provided.', 'Question': "Let's shift focus to a specific project you've worked on. Can you tell me about a challenging AI model you've designed and implemented, and how you overcame any obstacles that arose during the development process?"}], 'Rating': 2, 'Selected': False} - 2025-10-23 12:16:12,557 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: POST https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/inter_review "HTTP/2 201 Created" - 2025-10-23 12:16:12,648 [0m
+[32m[92mINFO[0m: app.database.Interview  - Interview review created: 20695f0e-9e33-42a7-a103-b95b73f520ac for user: 431afd61-89f4-43ef-a203-1805348c6a46, session: Ts87dNdxUpuoVXVVDE8MABHLTa8QmDnBzdo3BuyGcgc - 2025-10-23 12:16:12,652 [0m
+[31mERROR: app.database.Interview  - Validation error: Resume text is required - 2025-10-23 12:16:12,653 [0m
+[33mWARNING: app.database.ConnectionManager  - Attempt 1 failed: Resume text is required. Retrying... - 2025-10-23 12:16:12,654 [0m
+[31mERROR: app.database.Interview  - Validation error: Resume text is required - 2025-10-23 12:16:13,675 [0m
+[33mWARNING: app.database.ConnectionManager  - Attempt 2 failed: Resume text is required. Retrying... - 2025-10-23 12:16:13,676 [0m
+[31mERROR: app.database.Interview  - Validation error: Resume text is required - 2025-10-23 12:16:15,674 [0m
+[31mERROR: app.database.ConnectionManager  - Failed after 3 attempts: Resume text is required - 2025-10-23 12:16:15,674 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.ccde296c-7a66-4486-b012-e8666bee0af3 "HTTP/2 [92m200 OK[0m" - 2025-10-23 12:17:13,729 [0m
+[32m[92mINFO[0m: app.database.Interview  - Fetched 1 review(s) for user_id: ccde296c-7a66-4486-b012-e8666bee0af3 - 2025-10-23 12:17:13,731 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.431afd61-89f4-43ef-a203-1805348c6a46 "HTTP/2 [92m200 OK[0m" - 2025-10-23 12:17:19,676 [0m
+[32m[92mINFO[0m: app.database.Interview  - Fetched 1 review(s) for user_id: 431afd61-89f4-43ef-a203-1805348c6a46 - 2025-10-23 12:17:19,680 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.ccde296c-7a66-4486-b012-e8666bee0af3 "HTTP/2 [92m200 OK[0m" - 2025-10-23 12:18:16,968 [0m
+[32m[92mINFO[0m: app.database.Interview  - Fetched 1 review(s) for user_id: ccde296c-7a66-4486-b012-e8666bee0af3 - 2025-10-23 12:18:16,969 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.ccde296c-7a66-4486-b012-e8666bee0af3 "HTTP/2 [92m200 OK[0m" - 2025-10-23 12:21:21,954 [0m
+[32m[92mINFO[0m: app.database.Interview  - Fetched 1 review(s) for user_id: ccde296c-7a66-4486-b012-e8666bee0af3 - 2025-10-23 12:21:21,958 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.ccde296c-7a66-4486-b012-e8666bee0af3 "HTTP/2 [92m200 OK[0m" - 2025-10-23 12:47:23,918 [0m
+[32m[92mINFO[0m: app.database.Interview  - Fetched 1 review(s) for user_id: ccde296c-7a66-4486-b012-e8666bee0af3 - 2025-10-23 12:47:23,923 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-23 12:56:42,160 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user ccde296c-7a66-4486-b012-e8666bee0af3 - 2025-10-23 12:56:42,175 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 1 - 2025-10-23 12:56:42,182 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 100 - 2025-10-23 12:56:42,183 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 99 - 2025-10-23 12:56:42,184 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-23 12:57:14,497 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user ccde296c-7a66-4486-b012-e8666bee0af3 - 2025-10-23 12:57:14,501 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 2 - 2025-10-23 12:57:14,506 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 100 - 2025-10-23 12:57:14,507 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 98 - 2025-10-23 12:57:14,508 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.ccde296c-7a66-4486-b012-e8666bee0af3 "HTTP/2 [92m200 OK[0m" - 2025-10-23 12:57:16,807 [0m
+[32m[92mINFO[0m: app.database.Interview  - Fetched 1 review(s) for user_id: ccde296c-7a66-4486-b012-e8666bee0af3 - 2025-10-23 12:57:16,815 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.ccde296c-7a66-4486-b012-e8666bee0af3 "HTTP/2 [92m200 OK[0m" - 2025-10-23 12:58:05,752 [0m
+[32m[92mINFO[0m: app.database.Interview  - Fetched 1 review(s) for user_id: ccde296c-7a66-4486-b012-e8666bee0af3 - 2025-10-23 12:58:05,756 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.ccde296c-7a66-4486-b012-e8666bee0af3 "HTTP/2 [92m200 OK[0m" - 2025-10-23 12:58:11,776 [0m
+[32m[92mINFO[0m: app.database.Interview  - Fetched 1 review(s) for user_id: ccde296c-7a66-4486-b012-e8666bee0af3 - 2025-10-23 12:58:11,781 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.ccde296c-7a66-4486-b012-e8666bee0af3 "HTTP/2 [92m200 OK[0m" - 2025-10-23 12:58:46,062 [0m
+[32m[92mINFO[0m: app.database.Interview  - Fetched 1 review(s) for user_id: ccde296c-7a66-4486-b012-e8666bee0af3 - 2025-10-23 12:58:46,065 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.ccde296c-7a66-4486-b012-e8666bee0af3 "HTTP/2 [92m200 OK[0m" - 2025-10-23 12:58:57,309 [0m
+[32m[92mINFO[0m: app.database.Interview  - Fetched 1 review(s) for user_id: ccde296c-7a66-4486-b012-e8666bee0af3 - 2025-10-23 12:58:57,313 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.ccde296c-7a66-4486-b012-e8666bee0af3 "HTTP/2 [92m200 OK[0m" - 2025-10-23 13:01:37,823 [0m
+[32m[92mINFO[0m: app.database.Interview  - Fetched 1 review(s) for user_id: ccde296c-7a66-4486-b012-e8666bee0af3 - 2025-10-23 13:01:37,831 [0m
+[32m[92mINFO[0m: app.database.ConnectionManager  - Supabase client closed - 2025-10-23 15:32:06,406 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-23 15:36:44,468 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user ccde296c-7a66-4486-b012-e8666bee0af3 - 2025-10-23 15:36:44,505 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 3 - 2025-10-23 15:36:44,510 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 100 - 2025-10-23 15:36:44,511 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 97 - 2025-10-23 15:36:44,512 [0m
+[32m[92mINFO[0m: app.database.ConnectionManager  - Supabase client created successfully - 2025-10-23 15:37:02,263 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.ccde296c-7a66-4486-b012-e8666bee0af3 "HTTP/2 [92m200 OK[0m" - 2025-10-23 15:37:03,548 [0m
+[32m[92mINFO[0m: app.database.Interview  - Fetched 1 review(s) for user_id: ccde296c-7a66-4486-b012-e8666bee0af3 - 2025-10-23 15:37:03,553 [0m
+[32m[92mINFO[0m: app.database.ConnectionManager  - Supabase client closed - 2025-10-23 15:38:50,283 [0m
+[32m[92mINFO[0m: app.database.ConnectionManager  - Supabase client created successfully - 2025-10-23 15:44:35,630 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.ccde296c-7a66-4486-b012-e8666bee0af3 "HTTP/2 [92m200 OK[0m" - 2025-10-23 15:44:37,089 [0m
+[32m[92mINFO[0m: app.database.Interview  - Fetched 1 review(s) for user_id: ccde296c-7a66-4486-b012-e8666bee0af3 - 2025-10-23 15:44:37,095 [0m
+[32m[92mINFO[0m: app.database.ConnectionManager  - Supabase client closed - 2025-10-23 15:51:13,168 [0m
+[32m[92mINFO[0m: app.database.ConnectionManager  - ✅ Supabase client created - 2025-10-23 17:08:49,548 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.ccde296c-7a66-4486-b012-e8666bee0af3 "HTTP/2 [92m200 OK[0m" - 2025-10-23 17:08:50,740 [0m
+[32m[92mINFO[0m: app.database.Interview  - Fetched 1 review(s) for user_id: ccde296c-7a66-4486-b012-e8666bee0af3 - 2025-10-23 17:08:50,744 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-23 17:09:09,325 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user ccde296c-7a66-4486-b012-e8666bee0af3 - 2025-10-23 17:09:09,344 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 4 - 2025-10-23 17:09:09,347 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 100 - 2025-10-23 17:09:09,347 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 96 - 2025-10-23 17:09:09,348 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /upload_resume - 2025-10-23 17:09:55,267 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user ccde296c-7a66-4486-b012-e8666bee0af3 - 2025-10-23 17:09:55,273 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 0 - 2025-10-23 17:09:55,276 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 100 - 2025-10-23 17:09:55,278 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 100 - 2025-10-23 17:09:55,279 [0m
+[32m[92mINFO[0m: app.routes.Interview_routes  - 
+==========
+User ID is: {'iss': 'https://zhyfjeobgvhfhrkbbwcw.supabase.co/auth/v1', 'sub': 'ccde296c-7a66-4486-b012-e8666bee0af3', 'aud': 'authenticated', 'exp': 1761223085, 'iat': 1761219485, 'email': 'sodhi.krish05@gmail.com', 'phone': '', 'app_metadata': {'provider': 'google', 'providers': ['google']}, 'user_metadata': {'avatar_url': 'https://lh3.googleusercontent.com/a/ACg8ocKVOfrL9GTBGIz5z4qGDaHbwdh2yTxBRbUJ2UhO0HN_5iOQ=s96-c', 'email': 'sodhi.krish05@gmail.com', 'email_verified': True, 'full_name': 'Krish Sodhi', 'iss': 'https://accounts.google.com', 'name': 'Krish Sodhi', 'phone_verified': False, 'picture': 'https://lh3.googleusercontent.com/a/ACg8ocKVOfrL9GTBGIz5z4qGDaHbwdh2yTxBRbUJ2UhO0HN_5iOQ=s96-c', 'provider_id': '115155885552812612800', 'sub': '115155885552812612800'}, 'role': 'authenticated', 'aal': 'aal1', 'amr': [{'method': 'oauth', 'timestamp': 1761213725}], 'session_id': 'e776d74a-f030-4c18-a8e5-9aaeb40d2b08', 'is_anonymous': False}
+============= - 2025-10-23 17:09:55,285 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: POST https://api.cloud.llamaindex.ai/api/parsing/upload "HTTP/1.1 [92m200 OK[0m" - 2025-10-23 17:09:59,068 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://api.cloud.llamaindex.ai/api/parsing/job/b19cae84-992c-4cb4-9f11-2baa7ffe0b11 "HTTP/1.1 [92m200 OK[0m" - 2025-10-23 17:10:00,384 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://api.cloud.llamaindex.ai/api/parsing/job/b19cae84-992c-4cb4-9f11-2baa7ffe0b11 "HTTP/1.1 [92m200 OK[0m" - 2025-10-23 17:10:02,699 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://api.cloud.llamaindex.ai/api/parsing/job/b19cae84-992c-4cb4-9f11-2baa7ffe0b11 "HTTP/1.1 [92m200 OK[0m" - 2025-10-23 17:10:06,026 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://api.cloud.llamaindex.ai/api/parsing/job/b19cae84-992c-4cb4-9f11-2baa7ffe0b11 "HTTP/1.1 [92m200 OK[0m" - 2025-10-23 17:10:10,330 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://api.cloud.llamaindex.ai/api/parsing/job/b19cae84-992c-4cb4-9f11-2baa7ffe0b11 "HTTP/1.1 [92m200 OK[0m" - 2025-10-23 17:10:16,289 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://api.cloud.llamaindex.ai/api/parsing/job/b19cae84-992c-4cb4-9f11-2baa7ffe0b11/result/text "HTTP/1.1 [92m200 OK[0m" - 2025-10-23 17:10:16,741 [0m
+[33mWARNING: dotenv.main  - python-dotenv could not parse statement starting at line 1 - 2025-10-23 18:05:48,127 [0m
+[33mWARNING: dotenv.main  - python-dotenv could not parse statement starting at line 13 - 2025-10-23 18:05:48,129 [0m
+[32m[92mINFO[0m: hypercorn.error  - Running on http://0.0.0.0:8000 (CTRL + C to quit) - 2025-10-23 18:05:52,547 [0m
+[32m[92mINFO[0m: app.database.ConnectionManager  - ✅ Supabase client created - 2025-10-23 18:07:13,949 [0m
+[32m[92mINFO[0m: httpx  - HTTP Request: GET https://esyacypmdvymgbkrnwuh.supabase.co/rest/v1/inter_review?select=%2A&user_id=eq.ccde296c-7a66-4486-b012-e8666bee0af3 "HTTP/2 [92m200 OK[0m" - 2025-10-23 18:07:15,863 [0m
+[32m[92mINFO[0m: app.database.Interview  - No reviews found for user_id: ccde296c-7a66-4486-b012-e8666bee0af3 - 2025-10-23 18:07:15,866 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [ENDPOINT] : /create_session - 2025-10-23 18:25:43,340 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - Using cached tier info for user ccde296c-7a66-4486-b012-e8666bee0af3 - 2025-10-23 18:25:43,358 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 5 - 2025-10-23 18:25:43,362 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 100 - 2025-10-23 18:25:43,362 [0m
+[32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 95 - 2025-10-23 18:25:43,363 [0m

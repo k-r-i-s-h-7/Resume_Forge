@@ -46,14 +46,26 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     // Get initial session
     const getInitialSession = async () => {
       try {
-        const { data: { session } } = await supabase.auth.getSession();
-        dispatch({ type: 'SET_USER', payload: session?.user
-            ? {
-                id: session.user.id,
-                email: session.user.email ?? '',
-                // Add other properties as needed, mapping from session.user
-              }
-            : null, });
+        const { data: { session }, error } = await supabase.auth.getSession();
+        
+        if (error) {
+          throw error;
+        }
+        
+        if (session?.user) {
+          // Validate user data
+          if (!session.user.id || !session.user.email) {
+            throw new Error('Invalid user data');
+          }
+          
+          dispatch({ type: 'SET_USER', payload: {
+            id: session.user.id,
+            email: session.user.email,
+            user_metadata: session.user.user_metadata || {}
+          }});
+        } else {
+          dispatch({ type: 'SET_USER', payload: null });
+        }
       } catch (error) {
         console.error('Error getting session:', error);
         dispatch({ type: 'SET_ERROR', payload: 'Failed to get session' });

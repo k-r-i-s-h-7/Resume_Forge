@@ -1,12 +1,12 @@
 
-from fastapi import APIRouter, Form, Depends, UploadFile, File, HTTPException, WebSocket, WebSocketDisconnect, WebSocketException
-from app.utils import fetch_review_by_session_id, fetch_reviews_by_user_id, insert_interview_session, fetch_interview_session
-from app.classes import ConnectionManager, InterviewSessions, ResumeProcessor, Reviewer
-from app.middleware import rate_limiter_dependency, verify_jwt_token
+from fastapi import APIRouter, Form, Depends, UploadFile, File, HTTPException, WebSocket, WebSocketDisconnect, WebSocketException 
+from app.database import fetch_review_by_session_id, fetch_reviews_by_user_id, insert_interview_session, fetch_interview_session , insert_resume
+from app.classes import ConnectionManager, InterviewSessions, ResumeProcessor, Reviewer 
+from app.middleware import rate_limiter_dependency, verify_jwt_token 
 from app.config import config, get_logger, setup_logging
-from app.utils import Prompts, insert_resume
-from fastapi.responses import JSONResponse
-from langchain_cerebras import ChatCerebras
+from app.utils import Prompts 
+from fastapi.responses import JSONResponse 
+from langchain_cerebras import ChatCerebras 
 from datetime import datetime
 from groq import AsyncGroq
 from asyncio import timeout
@@ -14,13 +14,9 @@ import asyncio
 import httpx
 import time
 import io
-
-
-
 import traceback
 from pydantic import BaseModel
 
-setup_logging()
 logger = get_logger(__name__)
 
 session_manager = InterviewSessions(ttl=1800)
@@ -39,13 +35,16 @@ chain_speed = Prompts.interview_prompt_base | model_speed
 
 reviewer = Reviewer()
 
+
 @router.post("/upload_resume")
 async def upload_resume(
     session_id:str= Form(...),
     resume:UploadFile=File(...),
     resp = Depends(rate_limiter_dependency)
     ):
+    
     user = resp["user"]
+    logger.info(f"\n==========\nUser ID is: {user}\n=============")
     user_id = user["sub"]
     session_user = await session_manager.get_session_user_id(session_id)
     if session_user!=user_id:
@@ -225,9 +224,9 @@ async def end_session(
     ):
     try:
         user = resp["user"]
-        user_id = user["sub"]
+        user_id_actual = user["sub"]
         session_user = await session_manager.get_session_user_id(session_id)
-        if session_user!=user_id:
+        if session_user!=user_id_actual:
             raise HTTPException(403, "Not authorized to access this session")
         
         review = await fetch_review_by_session_id(session_id=session_id)
@@ -236,13 +235,13 @@ async def end_session(
             data = await session_manager.get_session(session_id=session_id)
             
             review = await reviewer.create_review(data)
-            await reviewer.store_DB(user_id=user_id,session_id=session_id,review=review)
+            await reviewer.store_DB(user_id=user_id_actual,session_id=session_id,review=review)
 
-            await insert_resume(user_id=user_id,resume_text=data.get("resume"))
+            await insert_resume(user_id=user_id_actual,resume_text=data.get("resume"))
             if data:
                 await insert_interview_session(
                     session_id=session_id,
-                    user_id=data["user_id"],
+                    user_id=user_id_actual,
                     meta={
                         "resume": data.get("resume", ""),
                         "job_description": data.get("job_description", ""),

@@ -6,9 +6,9 @@ from app.config import config,setup_logging,get_logger
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from prometheus_client import Counter, Histogram, generate_latest
-from app.routes import Interview_routes, payments, manager
+from app.routes import Interview_routes, payments,utility, manager
 from app.middleware import shutdown
-from app.utils import conn_manager
+from app.database import conn_manager
 import uuid
 
 @asynccontextmanager
@@ -19,6 +19,7 @@ async def lifespan(app: FastAPI):
     await shutdown()
     await conn_manager.close()
     
+
 
 app = FastAPI(
     lifespan=lifespan,
@@ -43,17 +44,16 @@ app.add_middleware(
     allow_headers=["*","Authorization"],
 )
 
-setup_logging()
 logger = get_logger(__name__)
 
 
 app.include_router(Interview_routes.router)
 app.include_router(payments.router)
-
+app.include_router(utility.router)
 
 @app.exception_handler(Exception)
 async def global_exception_handler(request: Request, exc: Exception):
-    # logger.error(f"Global exception: {str(exc)}")
+    logger.exception(f"Unhandled error in {request.url.path}: {exc}")
     return JSONResponse(
         status_code=500,
         content={"detail": "Internal server error"}
@@ -85,24 +85,6 @@ async def add_request_id(request: Request, call_next):
     return response
 
 # ==========  Interviewer Routes ============
-
-
-@app.get("/")
-async def root():
-    return {"message": "Voice Chat Server is running"}
-
-@app.get("/health")
-async def health_check():
-    return {"status": "healthy"}
-
-# @app.get("/health/redis")
-# async def redis_health():
-#     try:
-#         await redis_client.ping()
-#         return {"status": "healthy"}
-#     except Exception as e:
-#         # logger.error(f"Redis health check failed: {str(e)}")
-#         return {"status": "unhealthy"}, 503
 
 # @app.websocket("/ws")
 # async def websocket_endpoint(websocket: WebSocket):

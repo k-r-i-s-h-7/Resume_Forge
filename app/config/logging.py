@@ -54,3 +54,6 @@ def setup_logging():
 def get_logger(name: str):
     """Get a logger instance"""
     return logging.getLogger(name)
+
+setup_logging()
+logger = get_logger(__name__)

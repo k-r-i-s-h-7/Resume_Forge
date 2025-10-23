@@ -51,7 +51,7 @@ const ConversationHistoryPage = () => {
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
-
+  const serverUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
   const sessionId = location.state?.session_id;
 
   useEffect(() => {
@@ -66,7 +66,7 @@ const ConversationHistoryPage = () => {
         const sessionResponse = await supabase.auth.getSession();
         const accessToken = sessionResponse.data.session?.access_token;
 
-        const response = await fetch('http://localhost:8000/get_conversation', {
+        const response = await fetch(`${serverUrl}/get_conversation`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',

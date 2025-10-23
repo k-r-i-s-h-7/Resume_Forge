@@ -7,7 +7,6 @@ from app.utils import razorpay_client
 import razorpay
 from app.config import config, get_logger,setup_logging
 
-setup_logging()
 logger = get_logger(__name__)
 
 router = APIRouter(tags=["razorpay"])

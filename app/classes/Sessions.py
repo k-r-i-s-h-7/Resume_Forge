@@ -3,12 +3,10 @@ from redis.asyncio import Redis,ConnectionPool
 import redis.asyncio as redis
 import json
 from app.config import config, setup_logging,get_logger
-
-setup_logging()
+from app.database import redis_manager
 logger = get_logger(__name__)
 
-redis_pool = ConnectionPool.from_url(config.REDIS_URL, decode_responses=True)
-redis_client = redis.Redis(connection_pool=redis_pool)
+redis_client = redis_manager.get_client()
 class InterviewSessions:
     def __init__(self, ttl=1200):
         """
@@ -88,5 +86,5 @@ class InterviewSessions:
         deleted_count = await self.redis.delete(*keys_to_delete)
         return deleted_count > 0
     async def shutdown(self):
-        redis_client.close()
-        redis_pool.disconnect()
+        await redis_client.close()
+        
