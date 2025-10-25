@@ -1,15 +1,15 @@
 // src/pages/ReviewHistoryPage.tsx
 import React, { useState, useEffect } from 'react';
-import { useNavigate,Link } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/utils/SupabaseClient';
-import { 
-  Calendar, 
-  Clock, 
-  Star, 
-  TrendingUp, 
-  Brain, 
-  Trophy, 
+import {
+  Calendar,
+  Clock,
+  Star,
+  TrendingUp,
+  Brain,
+  Trophy,
   XCircle,
   ChevronRight,
   Search,
@@ -77,25 +77,22 @@ const ReviewHistoryPage: React.FC = () => {
         throw new Error('User not authenticated');
       }
 
-      const sessionResponse = await supabase.auth.getSession();
-      const accessToken = sessionResponse.data.session?.access_token;
+      // Fetch reviews directly from Supabase
+      const { data, error } = await supabase
+        .from('inter_review')        // just a string, no generic
+        .select('*')
+        .eq('user_id', userid)
+        .order('created_at', { ascending: false });
 
-      const response = await fetch(`${serverUrl}/get_reviews`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${accessToken}`
-        },
-        body: JSON.stringify({ user_id: userid })
-      });
-
-      if (!response.ok) {
-        throw new Error(`Failed to fetch reviews: ${response.status}`);
+      if (error) {
+        console.error('Error fetching reviews:', error.message);
+        setError(error.message);
+        return;
       }
 
-      const reviewsData = await response.json();
-      const safeReviewsData = Array.isArray(reviewsData) ? reviewsData : [];
-      setReviews(safeReviewsData);
+      // Cast to Review[] safely
+      const reviewsData: Review[] = (data ?? []) as Review[];
+      setReviews(reviewsData);
     } catch (err: any) {
       console.error('Error fetching reviews:', err);
       setError(err.message || 'Failed to load reviews');
@@ -103,7 +100,6 @@ const ReviewHistoryPage: React.FC = () => {
       setLoading(false);
     }
   };
-
   // Chart Data Calculations
   const getProgressChartData = () => {
     return reviews
@@ -123,7 +119,7 @@ const ReviewHistoryPage: React.FC = () => {
     reviews.forEach(review => {
       distribution[review.rating as keyof typeof distribution]++;
     });
-    
+
     return Object.entries(distribution).map(([rating, count]) => ({
       rating: `${rating} Star${rating !== '1' ? 's' : ''}`,
       count,
@@ -135,7 +131,7 @@ const ReviewHistoryPage: React.FC = () => {
     const avgRating = reviews.reduce((acc, review) => acc + review.rating, 0) / reviews.length;
     const avgConfidence = (reviews.reduce((acc, review) => acc + review.confidence, 0) / reviews.length);
     const avgKnowledge = reviews.reduce((acc, review) => acc + (review.knowledge || 0), 0) / reviews.length;
-    
+
     return [
       { metric: 'Rating', value: avgRating * 20, target: 80, color: '#3b82f6' },
       { metric: 'Confidence', value: avgConfidence, target: 75, color: '#10b981' },
@@ -146,7 +142,7 @@ const ReviewHistoryPage: React.FC = () => {
   const getSelectionData = () => {
     const selected = reviews.filter(review => review.selected === "Yes").length;
     const notSelected = reviews.length - selected;
-    
+
     return [
       { name: 'Selected', value: selected, color: '#10b981' },
       { name: 'Not Selected', value: notSelected, color: '#ef4444' }
@@ -181,14 +177,14 @@ const ReviewHistoryPage: React.FC = () => {
     const safeFeedback = getSafeFeedback(review).toLowerCase();
     const safeSessionId = getSafeSessionId(review).toLowerCase();
     const searchTermLower = searchTerm.toLowerCase();
-    
+
     const matchesSearch = safeFeedback.includes(searchTermLower) ||
-                         safeSessionId.includes(searchTermLower);
-    
-    const matchesFilter = filterSelected === 'all' || 
-                         (filterSelected === 'selected' && review.selected) ||
-                         (filterSelected === 'not-selected' && !review.selected);
-    
+      safeSessionId.includes(searchTermLower);
+
+    const matchesFilter = filterSelected === 'all' ||
+      (filterSelected === 'selected' && review.selected) ||
+      (filterSelected === 'not-selected' && !review.selected);
+
     return matchesSearch && matchesFilter;
   });
 
@@ -198,30 +194,30 @@ const ReviewHistoryPage: React.FC = () => {
 
   // Stats calculations
   const stats = [
-    { 
-      value: reviews.length.toString(), 
-      label: 'Total Interviews', 
+    {
+      value: reviews.length.toString(),
+      label: 'Total Interviews',
       icon: Users,
       change: '+12%',
       trend: 'up'
     },
-    { 
-      value: `${(reviews.reduce((acc, review) => acc + review.rating, 0) / (reviews.length || 1)).toFixed(1)}/5`, 
-      label: 'Avg Rating', 
+    {
+      value: `${(reviews.reduce((acc, review) => acc + review.rating, 0) / (reviews.length || 1)).toFixed(1)}/5`,
+      label: 'Avg Rating',
       icon: Award,
       change: '+0.3',
       trend: 'up'
     },
-    { 
-      value: `${Math.round((reviews.reduce((acc, review) => acc + review.confidence, 0) / (reviews.length || 1) / 5) * 100)}%`, 
-      label: 'Avg Confidence', 
+    {
+      value: `${Math.round((reviews.reduce((acc, review) => acc + review.confidence, 0) / (reviews.length || 1) / 5) * 100)}%`,
+      label: 'Avg Confidence',
       icon: TrendingUpIcon,
       change: '+5%',
       trend: 'up'
     },
-    { 
-      value: `${reviews.filter(r => r.selected === "Yes").length}`, 
-      label: 'Selected', 
+    {
+      value: `${reviews.filter(r => r.selected === "Yes").length}`,
+      label: 'Selected',
       icon: Shield,
       change: '+2',
       trend: 'up'
@@ -259,7 +255,7 @@ const ReviewHistoryPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-white to-blue-400 py-8 px-6">
+    <div className="min-h-screen bg-gradient-to-r from-white to-blue-400 py-8 px-6">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="flex justify-between items-center mb-8">
@@ -267,9 +263,9 @@ const ReviewHistoryPage: React.FC = () => {
             <div className="w-3 h-3 bg-blue-600 rounded-full"></div>
             <span className="text-blue-800 font-semibold text-lg">CareerPrep AI</span>
           </div>
-          
-          <Link 
-            to="/payment" 
+
+          <Link
+            to="/payment"
             className="inline-flex items-center bg-gradient-to-r from-blue-700 to-blue-800 text-white px-6 py-2.5 rounded-lg font-semibold hover:from-blue-800 hover:to-blue-900 transition-all shadow-md text-sm"
           >
             <Crown className="w-4 h-4 mr-2" />
@@ -280,8 +276,8 @@ const ReviewHistoryPage: React.FC = () => {
         {/* Main Content */}
         <div className="space-y-8">
           {/* Analytics Dashboard */}
-          <div className="  rounded-2xl p-8">  
-          {/* bg-white/40 shadow-lg border border-blue-400 */}
+          <div className="  rounded-2xl p-8">
+            {/* bg-white/40 shadow-lg border border-blue-400 */}
             <div className="flex items-center justify-between mb-8">
               <div>
                 <h1 className="text-3xl font-bold text-gray-900 mb-2">Interview Analytics</h1>
@@ -303,9 +299,8 @@ const ReviewHistoryPage: React.FC = () => {
                       <div className="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center">
                         <IconComponent className="w-6 h-6 text-blue-100" />
                       </div>
-                      <div className={`flex items-center text-sm font-semibold ${
-                        stat.trend === 'up' ? 'text-green-600' : 'text-red-600'
-                      }`}>
+                      <div className={`flex items-center text-sm font-semibold ${stat.trend === 'up' ? 'text-green-600' : 'text-red-600'
+                        }`}>
                         <TrendingUpIcon className="w-4 h-4 mr-1" />
                         {stat.change}
                       </div>
@@ -321,31 +316,28 @@ const ReviewHistoryPage: React.FC = () => {
             <div className="flex space-x-4 mb-6">
               <button
                 onClick={() => setActiveChart('progress')}
-                className={`px-6 py-3 rounded-xl font-semibold transition-all duration-300 ${
-                  activeChart === 'progress'
+                className={`px-6 py-3 rounded-xl font-semibold transition-all duration-300 ${activeChart === 'progress'
                     ? 'bg-blue-600 text-white shadow-md'
                     : 'bg-white text-gray-700 hover:bg-blue-200'
-                }`}
+                  }`}
               >
                 Progress Over Time
               </button>
               <button
                 onClick={() => setActiveChart('distribution')}
-                className={`px-6 py-3 rounded-xl font-semibold transition-all duration-300 ${
-                  activeChart === 'distribution'
+                className={`px-6 py-3 rounded-xl font-semibold transition-all duration-300 ${activeChart === 'distribution'
                     ? 'bg-blue-600 text-white shadow-md'
                     : 'bg-white text-gray-700 hover:bg-blue-200'
-                }`}
+                  }`}
               >
                 Rating Distribution
               </button>
               <button
                 onClick={() => setActiveChart('comparison')}
-                className={`px-6 py-3 rounded-xl font-semibold transition-all duration-300 ${
-                  activeChart === 'comparison'
+                className={`px-6 py-3 rounded-xl font-semibold transition-all duration-300 ${activeChart === 'comparison'
                     ? 'bg-blue-600 text-white shadow-md'
                     : 'bg-white text-gray-700 hover:bg-blue-200'
-                }`}
+                  }`}
               >
                 Metric Comparison
               </button>
@@ -367,45 +359,45 @@ const ReviewHistoryPage: React.FC = () => {
                         return (
                           <LineChart data={getProgressChartData()}>
                             <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                            <XAxis 
-                              dataKey="session" 
+                            <XAxis
+                              dataKey="session"
                               stroke="#6b7280"
                               fontSize={12}
                             />
-                            <YAxis 
+                            <YAxis
                               stroke="#6b7280"
                               fontSize={12}
                               domain={[0, 100]}
                             />
-                            <Tooltip 
-                              contentStyle={{ 
-                                backgroundColor: 'white', 
+                            <Tooltip
+                              contentStyle={{
+                                backgroundColor: 'white',
                                 border: '1px solid #e5e7eb',
                                 borderRadius: '8px',
                                 boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
                               }}
                             />
                             <Legend />
-                            <Line 
-                              type="monotone" 
-                              dataKey="rating" 
-                              stroke="#3b82f6" 
+                            <Line
+                              type="monotone"
+                              dataKey="rating"
+                              stroke="#3b82f6"
                               strokeWidth={3}
                               dot={{ fill: '#3b82f6', strokeWidth: 2, r: 4 }}
                               name="Rating (x20)"
                             />
-                            <Line 
-                              type="monotone" 
-                              dataKey="confidence" 
-                              stroke="#10b981" 
+                            <Line
+                              type="monotone"
+                              dataKey="confidence"
+                              stroke="#10b981"
                               strokeWidth={3}
                               dot={{ fill: '#10b981', strokeWidth: 2, r: 4 }}
                               name="Confidence %"
                             />
-                            <Line 
-                              type="monotone" 
-                              dataKey="knowledge" 
-                              stroke="#8b5cf6" 
+                            <Line
+                              type="monotone"
+                              dataKey="knowledge"
+                              stroke="#8b5cf6"
                               strokeWidth={3}
                               dot={{ fill: '#8b5cf6', strokeWidth: 2, r: 4 }}
                               name="Knowledge %"
@@ -416,25 +408,25 @@ const ReviewHistoryPage: React.FC = () => {
                         return (
                           <BarChart data={getRatingDistributionData()}>
                             <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                            <XAxis 
-                              dataKey="rating" 
+                            <XAxis
+                              dataKey="rating"
                               stroke="#6b7280"
                               fontSize={12}
                             />
-                            <YAxis 
+                            <YAxis
                               stroke="#6b7280"
                               fontSize={12}
                             />
-                            <Tooltip 
-                              contentStyle={{ 
-                                backgroundColor: 'white', 
+                            <Tooltip
+                              contentStyle={{
+                                backgroundColor: 'white',
                                 border: '1px solid #e5e7eb',
                                 borderRadius: '8px',
                                 boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
                               }}
                             />
-                            <Bar 
-                              dataKey="count" 
+                            <Bar
+                              dataKey="count"
                               fill="#3b82f6"
                               radius={[4, 4, 0, 0]}
                             >
@@ -454,34 +446,34 @@ const ReviewHistoryPage: React.FC = () => {
                         return (
                           <BarChart data={getMetricComparisonData()}>
                             <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                            <XAxis 
-                              dataKey="metric" 
+                            <XAxis
+                              dataKey="metric"
                               stroke="#6b7280"
                               fontSize={12}
                             />
-                            <YAxis 
+                            <YAxis
                               stroke="#6b7280"
                               fontSize={12}
                               domain={[0, 100]}
                             />
-                            <Tooltip 
-                              contentStyle={{ 
-                                backgroundColor: 'white', 
+                            <Tooltip
+                              contentStyle={{
+                                backgroundColor: 'white',
                                 border: '1px solid #e5e7eb',
                                 borderRadius: '8px',
                                 boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
                               }}
                             />
-                            <Bar 
-                              dataKey="value" 
+                            <Bar
+                              dataKey="value"
                               radius={[4, 4, 0, 0]}
                             >
                               {getMetricComparisonData().map((entry, index) => (
                                 <Cell key={`cell-${index}`} fill={entry.color} />
                               ))}
                             </Bar>
-                            <Bar 
-                              dataKey="target" 
+                            <Bar
+                              dataKey="target"
                               radius={[4, 4, 0, 0]}
                               fill="none"
                               stroke="#6b7280"
@@ -530,7 +522,7 @@ const ReviewHistoryPage: React.FC = () => {
                     {getMetricComparisonData().map((metric, index) => (
                       <div key={index} className="flex items-center justify-between">
                         <div className="flex items-center space-x-3">
-                          <div 
+                          <div
                             className="w-3 h-3 rounded-full"
                             style={{ backgroundColor: metric.color }}
                           ></div>
@@ -584,7 +576,7 @@ const ReviewHistoryPage: React.FC = () => {
                     {reviews.length === 0 ? 'No Reviews Yet' : 'No Matching Reviews'}
                   </h3>
                   <p className="text-gray-600 text-lg mb-8">
-                    {reviews.length === 0 
+                    {reviews.length === 0
                       ? 'Complete your first interview to see your reviews here!'
                       : 'Try adjusting your search or filter criteria.'
                     }
@@ -608,18 +600,17 @@ const ReviewHistoryPage: React.FC = () => {
                     <div className="flex items-center justify-between">
                       {/* Left Section - Session Info */}
                       <div className="flex items-center space-x-6 min-w-0 flex-1">
-                        <div className={`w-12 h-12 rounded-xl flex items-center justify-center shadow-sm ${
-                          review.selected === "Yes" 
-                            ? 'bg-gradient-to-r from-green-500 to-green-600' 
+                        <div className={`w-12 h-12 rounded-xl flex items-center justify-center shadow-sm ${review.selected === "Yes"
+                            ? 'bg-gradient-to-r from-green-500 to-green-600'
                             : 'bg-gradient-to-r from-red-500 to-red-600'
-                        }`}>
+                          }`}>
                           {review.selected === "Yes" ? (
                             <CheckCircle className="w-6 h-6 text-white" />
                           ) : (
                             <XCircle className="w-6 h-6 text-white" />
                           )}
                         </div>
-                        
+
                         <div className="min-w-0 flex-1">
                           <h3 className="text-gray-900 font-semibold text-lg mb-1 truncate">
                             Interview Session #{index + 1}
@@ -689,11 +680,10 @@ const ReviewHistoryPage: React.FC = () => {
 
                       {/* Right Section - Status & Action */}
                       <div className="flex items-center space-x-4 min-w-0">
-                        <div className={`px-4 py-2 rounded-lg font-semibold text-sm ${
-                          review.selected === "Yes"
+                        <div className={`px-4 py-2 rounded-lg font-semibold text-sm ${review.selected === "Yes"
                             ? 'bg-green-50 text-green-700 border border-green-200'
                             : 'bg-red-50 text-red-700 border border-red-200'
-                        }`}>
+                          }`}>
                           {review.selected === "Yes" ? 'Selected' : 'Not Selected'}
                         </div>
                         <ChevronRight className="w-5 h-5 text-blue-600 transform group-hover:translate-x-1 transition-transform duration-300" />
@@ -714,7 +704,7 @@ const ReviewHistoryPage: React.FC = () => {
         </div>
 
         {/* CTA Section */}
-        
+
       </div>
     </div>
   );

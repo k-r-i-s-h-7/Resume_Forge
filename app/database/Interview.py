@@ -257,7 +257,7 @@ async def fetch_interview_session(session_id: str) -> Optional[Dict[str, Any]]:
     """
     try:
         supabase = await conn_manager.get_client()
-
+        
         result = await supabase.table("interview_sessions") \
             .select("*") \
             .eq("session_id", session_id) \

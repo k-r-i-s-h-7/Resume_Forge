@@ -113,7 +113,9 @@ const SessionResultPage: React.FC = () => {
         });
 
         if (!res.ok) {
-          throw new Error(`Failed to process session: ${res.status} ${res.statusText}`);
+          const data = await res.json();
+          const message = data && (data as any).detail ? (data as any).detail : "Error";
+          throw new Error(message);
         }
 
         const resultData: SessionResult = await res.json();

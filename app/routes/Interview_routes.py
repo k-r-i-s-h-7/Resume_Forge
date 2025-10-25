@@ -17,6 +17,7 @@ import io
 import traceback
 from pydantic import BaseModel
 
+
 logger = get_logger(__name__)
 
 session_manager = InterviewSessions(ttl=1800)
@@ -42,25 +43,29 @@ async def upload_resume(
     resume:UploadFile=File(...),
     resp = Depends(rate_limiter_dependency)
     ):
-    
-    user = resp["user"]
-    logger.info(f"\n==========\nUser ID is: {user}\n=============")
-    user_id = user["sub"]
-    session_user = await session_manager.get_session_user_id(session_id)
-    if session_user!=user_id:
-        
-        raise HTTPException(403, "Not authorized to access this session")
-    file_bytes = await resume.read()
-    await resume.close()
+    try:
+        user = resp["user"]
+        # logger.info(f"\n==========\nUser ID is: {user}\n=============")
+        user_id = user["sub"]
+        session_user = await session_manager.get_session_user_id(session_id)
+        if session_user!=user_id:
+            
+            raise HTTPException(403, "Not authorized to access this session")
+        file_bytes = await resume.read()
+        await resume.close()
 
-    if len(file_bytes) > config.MAX_FILE_SIZE:
-        raise HTTPException(status_code=400, detail="File too large. Maximum allowed size is 2MB.")
-    
-    if resume.content_type != "application/pdf":
-        raise HTTPException(status_code=400, detail="Only PDF files are allowed.")
-    resume_processor = ResumeProcessor()
-    text = await resume_processor.process_resume(file_bytes)
-    await session_manager.add_resume(session_id=session_id,resume=text)
+        if len(file_bytes) > config.MAX_FILE_SIZE:
+            raise HTTPException(status_code=400, detail="File too large. Maximum allowed size is 2MB.")
+        
+        if resume.content_type != "application/pdf":
+            raise HTTPException(status_code=400, detail="Only PDF files are allowed.")
+        resume_processor = ResumeProcessor()
+        text = await resume_processor.process_resume(file_bytes)
+        await session_manager.add_resume(session_id=session_id,resume=text)
+    except Exception as e:
+        logger.exception("Error occured:{e}",exc_info=True)
+        raise HTTPException(status_code=500,detail="Internal server error")
+
 
 @router.post("/upload_desc")
 async def upload_desc(
@@ -88,9 +93,13 @@ async def upload_desc(
 async def remain_sessions(
     resp = Depends(rate_limiter_dependency)
 ):
-    remain = resp["meta"]
-    remaining_sessions = remain["remaining"]
-    return JSONResponse({"remaining":remaining_sessions})
+    try:
+        remain = resp["meta"]
+        remaining_sessions = remain["remaining"]
+        return JSONResponse({"remaining":remaining_sessions})
+    except Exception as e:
+        logger.exception("Error occured:{e}",exc_info=True)
+        raise HTTPException(status_code=500,detail="Internal server error")
 
 @router.post("/create_session")
 async def create_session(
@@ -226,6 +235,11 @@ async def end_session(
         user = resp["user"]
         user_id_actual = user["sub"]
         session_user = await session_manager.get_session_user_id(session_id)
+        if not session_user:
+            return JSONResponse(
+                status_code=404,
+                content={"detail":"Session time is over, cannot get review now"}
+            )
         if session_user!=user_id_actual:
             raise HTTPException(403, "Not authorized to access this session")
         
@@ -253,6 +267,7 @@ async def end_session(
         return JSONResponse(review)
         
     except Exception as e:
+        logger.error(f"Error :{e}",exc_info=True)
         return JSONResponse(
             status_code=500,
             content={"detail": "Internal server error"}

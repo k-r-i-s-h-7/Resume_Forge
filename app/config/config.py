@@ -18,6 +18,7 @@ class Config:
     
     SUPABASE_URL = os.getenv("SUPABASE_URL")
     SUPABASE_ANON_KEY = os.getenv("SUPABASE_ANON_KEY")
+    SUPABASE_API_KEY = os.getenv("SUPABASE_API_KEY")
     SUPABASE_JWT_SECRET = os.getenv("SUPABASE_JWT_SECRET")
     
     RAZORPAY_KEY_ID = os.getenv("RAZORPAY_KEY_ID")

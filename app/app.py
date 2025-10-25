@@ -8,7 +8,7 @@ from fastapi import FastAPI
 from prometheus_client import Counter, Histogram, generate_latest
 from app.routes import Interview_routes, payments,utility, manager
 from app.middleware import shutdown
-from app.database import conn_manager
+# from app.database import conn_manager
 import uuid
 
 @asynccontextmanager
@@ -17,28 +17,25 @@ async def lifespan(app: FastAPI):
     yield
     await manager.shutdown()
     await shutdown()
-    await conn_manager.close()
+    # await conn_manager.close()
     
-
 
 app = FastAPI(
     lifespan=lifespan,
     title="Resume Forge",
     description="API for managing medicines, distributors, and pharmacists.",
     version="1.0.0",
-
     ) 
 
-# Allow CORS
 origins = [ 
     "http://localhost:5173", 
     "http://127.0.0.1:5173", 
-    # add your production frontend URL here
+    
 ] 
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=origins,
+    allow_origins=["*"],
     allow_credentials=True,
     allow_methods=["*","OPTIONS"],
     allow_headers=["*","Authorization"],

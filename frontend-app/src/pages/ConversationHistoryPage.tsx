@@ -56,41 +56,38 @@ const ConversationHistoryPage = () => {
 
   useEffect(() => {
     const fetchConversation = async () => {
-      if (!sessionId) {
-        setError("No session ID provided");
-        setLoading(false);
-        return;
+    if (!sessionId) {
+      setError("No session ID provided");
+      setLoading(false);
+      return;
+    }
+
+    try {
+      // Fetch directly from Supabase table
+      const { data, error } = await supabase
+        .from('interview_sessions') // table name as string
+        .select('*')
+        .eq('session_id', sessionId)
+        .single(); // since session_id is unique
+
+      if (error) {
+        throw error;
       }
 
-      try {
-        const sessionResponse = await supabase.auth.getSession();
-        const accessToken = sessionResponse.data.session?.access_token;
+      // Optional: Cast data to ConversationData
+      const conversationData: ConversationData = data as ConversationData;
+      setConversation(conversationData);
 
-        const response = await fetch(`${serverUrl}/get_conversation`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${accessToken}`
-          },
-          body: JSON.stringify({ session_id: sessionId }),
-        });
+    } catch (err: any) {
+      console.error('Error fetching conversation:', err);
+      setError(err.message || 'Failed to load conversation history');
+    } finally {
+      setLoading(false);
+    }
+  };
 
-        if (!response.ok) {
-          throw new Error(`Failed to fetch conversation: ${response.status}`);
-        }
-
-        const data = await response.json();
-        setConversation(data);
-      } catch (err: any) {
-        console.error('Error fetching conversation:', err);
-        setError(err.message || 'Failed to load conversation history');
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchConversation();
-  }, [sessionId]);
+  fetchConversation();
+}, [sessionId]);
 
   useEffect(() => {
     scrollToBottom();

@@ -9,29 +9,25 @@
 # boto3
 # google-cloud-speech
 # murf
-langgraph
 
-langchain
-langchain-google-genai
-langchain-cerebras
-
-cerebras
-langchain-groq
-openai
-
-python-dotenv
-fastapi
-
-supabase
-uvicorn
-llama-cloud-services
-langchain_anthropic
-pydantic 
-numpy
-python-multipart
-
-redis
-prometheus-client
-razorpay
-colorlog
-gunicorn
+langgraph==0.6.6
+langchain==0.3.27
+langchain-google-genai==2.1.10
+langchain-cerebras==0.5.0
+cerebras==0.0.1
+langchain-groq==0.3.8
+openai==1.106.1
+python-dotenv==1.1.1
+fastapi==0.116.1
+supabase==2.18.1
+uvicorn==0.35.0
+llama-cloud-services==0.6.64
+langchain-anthropic==0.3.19
+pydantic==2.11.7
+numpy==2.2.6
+python-multipart==0.0.20
+redis==6.4.0
+prometheus-client==0.23.1
+razorpay==2.0.0
+colorlog==6.10.1
+gunicorn==23.0.0

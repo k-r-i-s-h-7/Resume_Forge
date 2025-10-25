@@ -2,6 +2,7 @@ import React, { useState, useRef, useCallback, useEffect } from 'react';
 import { Mic, MicOff, Trash2, Volume2, VolumeX, ArrowLeft } from 'lucide-react';
 import { useNavigate, useLocation } from "react-router-dom";
 import { supabase } from '@/utils/SupabaseClient';
+import { toast } from 'sonner';
 
 interface LocationState {
   sessionId: string;
@@ -11,6 +12,7 @@ interface LocationState {
 }
 
 const InterviewPage: React.FC = () => {
+
   const [isRecording, setIsRecording] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [status, setStatus] = useState("Connecting to interview session...");
@@ -19,10 +21,10 @@ const InterviewPage: React.FC = () => {
 
   const navigate = useNavigate();
   const location = useLocation();
-  
+
   // Get session data from navigation state
   const sessionData = location.state as LocationState;
-  
+
   // Redirect if no session data
   useEffect(() => {
     if (!sessionData?.sessionId) {
@@ -44,7 +46,7 @@ const InterviewPage: React.FC = () => {
     if (!sessionId || !serverUrl) return;
 
     connectWebSocket();
-    
+
     return () => {
       disconnectWebSocket();
     };
@@ -54,7 +56,7 @@ const InterviewPage: React.FC = () => {
     try {
       const { data: sessionData } = await supabase.auth.getSession();
       const accessToken = sessionData.session?.access_token;
-      
+
       if (!accessToken) {
         setStatus("Authentication failed: No token found");
         return;
@@ -63,13 +65,13 @@ const InterviewPage: React.FC = () => {
       const wsUrl = serverUrl.replace('http://', 'ws://').replace('https://', 'wss://');
       const ws = new WebSocket(`${wsUrl}/interview/${sessionId}`);
       websocketRef.current = ws;
-      
+
       let authenticated = false;
 
       ws.onopen = () => {
         console.log('WebSocket connected, authenticating...');
         setStatus("Authenticating...");
-        
+
         // Send authentication as first message
         ws.send(JSON.stringify({
           type: 'auth',
@@ -82,13 +84,13 @@ const InterviewPage: React.FC = () => {
           // Handle text messages (authentication responses)
           try {
             const data = JSON.parse(event.data);
-            
+
             if (data.type === 'auth_success') {
               console.log('Authentication successful');
               authenticated = true;
               setIsAuthenticated(true);
               setIsConnected(true);
-              setStatus("Connected - Press SPACE to start/stop recording");
+              setStatus("Connected");
             } else if (data.type === 'auth_failed') {
               console.error('Authentication failed');
               setStatus("Authentication failed - Please refresh the page");
@@ -109,11 +111,12 @@ const InterviewPage: React.FC = () => {
         console.log('WebSocket disconnected:', event.code, event.reason);
         setIsConnected(false);
         setIsAuthenticated(false);
-        
+
         if (event.code === 4401 || event.code === 4403) {
           setStatus("Authentication failed - Please refresh the page");
+          toast.error(status)
         } else {
-          setStatus("Disconnected - Attempting to reconnect...");
+          setStatus("Disconnected - Reconnect...");
           // Attempt to reconnect after a delay
           setTimeout(() => {
             if (websocketRef.current?.readyState === WebSocket.CLOSED) {
@@ -146,7 +149,7 @@ const InterviewPage: React.FC = () => {
   // Initialize audio context
   useEffect(() => {
     audioContextRef.current = new (window.AudioContext || (window as any).webkitAudioContext)();
-    
+
     return () => {
       if (audioContextRef.current) {
         audioContextRef.current.close();
@@ -158,7 +161,7 @@ const InterviewPage: React.FC = () => {
   const handleKeyDown = useCallback((event: KeyboardEvent) => {
     if (event.code === 'Space' && !event.repeat && !isPlaying && isAuthenticated) {
       event.preventDefault();
-      
+
       if (!isRecording) {
         // Start recording if not already recording
         startRecording();
@@ -172,7 +175,7 @@ const InterviewPage: React.FC = () => {
   // Add keyboard listeners
   useEffect(() => {
     window.addEventListener('keydown', handleKeyDown);
-    
+
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
     };
@@ -186,14 +189,14 @@ const InterviewPage: React.FC = () => {
 
     try {
       setStatus("Requesting microphone access...");
-      
-      const stream = await navigator.mediaDevices.getUserMedia({ 
+
+      const stream = await navigator.mediaDevices.getUserMedia({
         audio: {
           sampleRate: 44100,
           channelCount: 1,
           echoCancellation: true,
           noiseSuppression: true
-        } 
+        }
       });
 
       const mediaRecorder = new MediaRecorder(stream, {
@@ -210,16 +213,16 @@ const InterviewPage: React.FC = () => {
       };
 
       mediaRecorder.onstop = async () => {
-        const audioBlob = new Blob(audioChunksRef.current, { 
-          type: 'audio/webm;codecs=opus' 
+        const audioBlob = new Blob(audioChunksRef.current, {
+          type: 'audio/webm;codecs=opus'
         });
-        
+
         // Convert blob to array buffer and send via WebSocket
         const arrayBuffer = await audioBlob.arrayBuffer();
         if (websocketRef.current && websocketRef.current.readyState === WebSocket.OPEN && isAuthenticated) {
           websocketRef.current.send(arrayBuffer);
         }
-        
+
         // Stop all tracks
         stream.getTracks().forEach(track => track.stop());
       };
@@ -259,7 +262,7 @@ const InterviewPage: React.FC = () => {
 
       audio.onended = () => {
         setIsPlaying(false);
-        setStatus("Ready - Press SPACE to start/stop recording");
+        setStatus("Ready");
         URL.revokeObjectURL(audioUrl);
         currentAudioRef.current = null;
       };
@@ -269,7 +272,7 @@ const InterviewPage: React.FC = () => {
         setStatus("Error playing audio");
         URL.revokeObjectURL(audioUrl);
         currentAudioRef.current = null;
-        setTimeout(() => setStatus("Ready - Press SPACE to start/stop recording"), 3000);
+        setTimeout(() => setStatus("Ready"), 3000);
       };
 
       await audio.play();
@@ -295,7 +298,7 @@ const InterviewPage: React.FC = () => {
         },
         body: JSON.stringify({ session_id: sessionId }),
       });
-      
+
       if (response.ok) {
         setStatus("Session deleted successfully");
         setTimeout(() => {
@@ -317,7 +320,7 @@ const InterviewPage: React.FC = () => {
       currentAudioRef.current.pause();
       currentAudioRef.current = null;
       setIsPlaying(false);
-      setStatus("Ready - Press SPACE to start/stop recording");
+      setStatus("Ready");
     }
   };
 
@@ -334,68 +337,48 @@ const InterviewPage: React.FC = () => {
   }
 
   return (
-    <div className="relative min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800">
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800">
       {/* Background Image Overlay */}
-      <div 
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-60"
-        style={{backgroundImage: 'url("/Interviewer_image.png")'}}
+      <div
+        className="fixed inset-0 bg-cover bg-center bg-no-repeat opacity-80"
+        style={{ backgroundImage: 'url("/Interviewer_image.png")' }}
       />
-      
+
       {/* Dark overlay for better contrast */}
-      <div className="absolute inset-0 bg-black opacity-40" />
+      {/* <div className="absolute inset-0 bg-black opacity-40" /> */}
 
       <div className="relative z-10 min-h-screen">
         {/* Header - Session Info */}
         <div className="fixed top-6 left-6 right-6 z-20">
-          <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 max-w-4xl mx-auto border border-white/20">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-4">
-                <button
-                  onClick={goBack}
-                  className="flex items-center justify-center w-10 h-10 bg-white/20 hover:bg-white/30 rounded-lg transition-colors"
-                >
-                  <ArrowLeft className="w-5 h-5 text-white" />
-                </button>
-                <div>
-                  <h1 className="text-xl font-bold text-white">Interview in Progress</h1>
-                  <p className="text-blue-200 text-sm">Session ID: {sessionId}</p>
-                </div>
-              </div>
-              <div className="flex items-center space-x-4">
-                <div className={`px-3 py-1 rounded-full text-sm font-medium ${
-                  isAuthenticated 
-                    ? 'bg-green-500/20 text-green-300 border border-green-500/30' 
-                    : isConnected
-                    ? 'bg-yellow-500/20 text-yellow-300 border border-yellow-500/30'
-                    : 'bg-red-500/20 text-red-300 border border-red-500/30'
-                }`}>
-                  {isAuthenticated ? 'Connected' : isConnected ? 'Connecting...' : 'Disconnected'}
-                </div>
-                <div className="text-white/70 text-sm">
-                  {hasResume ? '📄 Resume' : ''} {hasJobDescription ? '📋 Job Desc' : ''}
-                </div>
-              </div>
-            </div>
+          <div className="flex items-center space-x-4">
+            <button
+              onClick={goBack}
+              className="flex items-center justify-center w-10 h-10 
+                        bg-gray-400/30 hover:bg-white/40 
+                        rounded-lg 
+                        transition-colors duration-500 ease-in-out"
+            >
+              <ArrowLeft className="w-5 h-5 text-white" />
+            </button>
           </div>
         </div>
 
         {/* Recording Interface - Bottom Right */}
-        <div className="fixed bottom-6 right-6 bg-white/10 backdrop-blur-md rounded-3xl p-6 w-80 border border-white/20 shadow-2xl">
+        {/* <div className="fixed bottom-6 right-6 bg-white/10 backdrop-blur-md rounded-3xl p-6 w-60 border border-white/20 shadow-2xl">
+
           
-          {/* Status Display */}
-          <div className="text-center mb-6">
-            <div className="mb-4">
-              <div className={`w-16 h-16 mx-auto rounded-full flex items-center justify-center transition-all duration-300 ${
-                isRecording 
-                  ? 'bg-red-500 shadow-lg shadow-red-500/50 animate-pulse' 
-                  : isPlaying 
-                    ? 'bg-green-500 shadow-lg shadow-green-500/50' 
+          <div className="text-center mb-6"> */}
+            {/* <div className="mb-4">
+              <div className={`w-16 h-16 mx-auto rounded-full flex items-center justify-center transition-all duration-300 ${isRecording
+                  ? 'bg-red-500 shadow-lg shadow-red-500/50 animate-pulse'
+                  : isPlaying
+                    ? 'bg-green-500 shadow-lg shadow-green-500/50'
                     : isAuthenticated
                       ? 'bg-blue-500/20 border-2 border-blue-400'
                       : isConnected
-                      ? 'bg-yellow-500/20 border-2 border-yellow-400'
-                      : 'bg-gray-500/20 border-2 border-gray-400'
-              }`}>
+                        ? 'bg-yellow-500/20 border-2 border-yellow-400'
+                        : 'bg-gray-500/20 border-2 border-gray-400'
+                }`}>
                 {isRecording ? (
                   <Mic className="w-6 h-6 text-white" />
                 ) : isPlaying ? (
@@ -406,49 +389,18 @@ const InterviewPage: React.FC = () => {
                   <MicOff className="w-6 h-6 text-gray-400" />
                 )}
               </div>
-            </div>
-            
+            </div> */}
+
             {/* All status indicators now inside the control panel */}
-            <div className={`rounded-lg p-3 mb-4 ${
-              status.includes("Processing") || status.includes("Authenticating") || status.includes("Connecting")
-                ? 'bg-blue-500/20 border border-blue-500/30'
-                : status.includes("AI is speaking")
-                ? 'bg-green-500/20 border border-green-500/30'
-                : status.includes("Disconnected") || status.includes("Failed") || status.includes("Error") || status.includes("Recording")
-                ? 'bg-red-500/20 border border-red-500/30'
-                : 'bg-black/30'
-            }`}>
-              <div className="flex items-center justify-center space-x-2">
-                {(status.includes("Processing") || status.includes("Authenticating") || status.includes("Connecting")) && (
-                  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                )}
-                {status.includes("AI is speaking") && (
-                  <div className="w-2 h-2 bg-green-400 rounded-full animate-ping"></div>
-                )}
-                {status.includes("Recording") && (
-                  <div className="w-2 h-2 bg-red-400 rounded-full animate-ping"></div>
-                )}
-                {(status.includes("Disconnected") || status.includes("Failed") || status.includes("Error")) && (
-                  <div className="w-2 h-2 bg-red-400 rounded-full"></div>
-                )}
-                <p className="text-white text-sm font-medium">{status}</p>
-              </div>
-            </div>
+            
 
             {/* Instructions */}
-            {isAuthenticated && !isRecording && !isPlaying && !status.includes("Processing") && (
-              <div className="space-y-2 text-white/80 text-sm">
-                <p className="flex items-center justify-center space-x-2">
-                  <kbd className="px-2 py-1 bg-white/20 rounded text-xs font-mono">SPACE</kbd>
-                  <span>Press to start/stop recording</span>
-                </p>
-              </div>
-            )}
-          </div>
+{/*             
+          </div> */}
 
           {/* Control Buttons */}
           <div className="space-y-3">
-            {isPlaying && (
+            {/* {isPlaying && (
               <button
                 onClick={stopCurrentAudio}
                 className="w-full flex items-center justify-center space-x-2 py-2 bg-orange-500 hover:bg-orange-600 text-white rounded-xl transition-colors font-medium text-sm"
@@ -456,25 +408,60 @@ const InterviewPage: React.FC = () => {
                 <VolumeX className="w-4 h-4" />
                 <span>Stop Audio</span>
               </button>
-            )}
+            )} */}
 
-            <button
+            {/* <button
               onClick={deleteSession}
               disabled={isRecording || isPlaying}
               className="w-full flex items-center justify-center space-x-2 py-2 bg-red-500 hover:bg-red-600 disabled:bg-gray-600 disabled:cursor-not-allowed text-white rounded-xl transition-colors font-medium text-sm"
             >
               <Trash2 className="w-4 h-4" />
               <span>Delete Session</span>
-            </button>
+            </button> */}
 
-            <button
-              onClick={endSession}
-              className="w-full flex items-center justify-center space-x-2 py-2 bg-purple-500 hover:bg-purple-600 text-white rounded-xl transition-colors font-medium text-sm"
-            >
-              <span>End Session</span>
-            </button>
-          </div>
+            
+          
         </div>
+        <div className='fixed p-3 bottom-0 right-0'>
+        <button
+              onClick={endSession}
+              className="p-4 flex items-center justify-center space-x-2 py-2 bg-red-600/30 hover:bg-red-500/80  text-white rounded-xl transition-colors text-xs shadow-lg duration-300 "
+            >
+              <span>End</span>
+        </button>
+        </div>
+        <div className={`fixed p-3 top-0 right-0`}>
+          {/* ${status.includes("Processing") || status.includes("Authenticating") || status.includes("Connecting") 
+                ? 'bg-blue-500/20 border border-blue-500/30'
+                : (status.includes("AI is speaking") || status.includes("Connected") || status.includes("Ready"))
+                  ? 'bg-green-500/20 border border-green-500/30'
+                  : status.includes("Disconnected") || status.includes("Failed") || status.includes("Error") || status.includes("Recording")
+                    ? 'bg-red-500/20 border border-red-500/30'
+                    : 'bg-black/30' */}
+              <div className="flex items-center justify-center space-x-2">
+                {(status.includes("Processing") || status.includes("Authenticating") || status.includes("Connecting")) && (
+                  <div className="w-4 h-4 bg-green-400 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                )}
+                {(status.includes("AI is speaking") || status.includes("Connected")) && (
+                  <div className="w-2 h-2 bg-green-400 rounded-full"></div>
+                )}
+                {status.includes("Recording") && (
+                  <div className="w-2 h-2 bg-red-400 rounded-full animate-ping"></div>
+                )}
+                {(status.includes("Disconnected") || status.includes("Failed") || status.includes("Error")) && (
+                  <div className="w-2 h-2 bg-red-400 rounded-full"></div>
+                )}
+                <p className={`text-xs font-thin ${status.includes("failed")?"text-white":"text-white"}`}>{status}</p>
+              </div>
+            </div>
+        {isAuthenticated && !isRecording && !isPlaying && !status.includes("Processing") && (
+              <div className="fixed bottom-0 left-0 text-white/80 text-sm">
+                <p className=" p-8 flex items-center justify-center space-x-2">
+                  <kbd className="px-2 py-1 bg-white/20 rounded text-xs font-mono">SPACE</kbd>
+                  <span>Press to start/stop recording</span>
+                </p>
+              </div>
+            )}
       </div>
 
       {/* REMOVED ALL MIDDLE SCREEN OVERLAYS - No floating indicators anymore */}

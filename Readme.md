@@ -11,12 +11,11 @@
    
 
 - Essentials:- 
-   - Supabase protections -> Give access tokens in query
    - Update Database on payment (Cron jobs) 
-   - Implement direct client-database connections 
-   - Switch to kubernetes instead of docker compose 
+   
+   - Background -> Sparkles from lucide react 
+   - Optimise Next frontend 
    - SEO Optimization 
-   - Background -> Sparkles from lucide react
 
 - Timestamping in interview responses 
 
