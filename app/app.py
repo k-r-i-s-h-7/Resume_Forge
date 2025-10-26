@@ -1,11 +1,11 @@
 from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse 
+from fastapi.responses import JSONResponse , Response
 from fastapi.middleware.cors import CORSMiddleware 
 import time 
 from app.config import config,setup_logging,get_logger
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
-from prometheus_client import Counter, Histogram, generate_latest
+from prometheus_client import Counter, Histogram, generate_latest, CONTENT_TYPE_LATEST
 from app.routes import Interview_routes, payments,utility, manager
 from app.middleware import shutdown
 # from app.database import conn_manager
@@ -58,6 +58,11 @@ async def global_exception_handler(request: Request, exc: Exception):
 
 REQUEST_COUNT = Counter('requests_total', 'Total requests', ['method', 'endpoint', 'status'])
 REQUEST_DURATION = Histogram('request_duration_seconds', 'Request duration')
+
+@app.get("/metrics")
+async def metrics():
+    from prometheus_client import generate_latest
+    return Response(generate_latest(), media_type=CONTENT_TYPE_LATEST)
 
 @app.middleware("http")
 async def monitor_requests(request: Request, call_next):

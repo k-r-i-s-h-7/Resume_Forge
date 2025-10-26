@@ -15,4 +15,4 @@ scrape_configs:
           - localhost
         labels:
           job: my_host_app
-          __path__: /app/logs/*.log  # <-- path inside container (mount folder)
+          __path__: /app/logs/*.log  

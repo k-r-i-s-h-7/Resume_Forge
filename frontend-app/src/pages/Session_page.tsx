@@ -210,7 +210,7 @@ const SessionSetup: React.FC<SessionSetupProps> = ({
         
         
         <div className="relative z-10 min-h-screen flex items-center justify-center">
-          <div className="bg-white/80 backdrop-blur-md rounded-3xl p-8 max-w-md w-full border border-blue-200 shadow-2xl text-center">
+          <div className="bg-white/60 backdrop-blur-md rounded-3xl p-8 max-w-md w-full border border-blue-200 shadow-2xl text-center">
             <div className="flex items-center justify-center space-x-3 mb-4">
               <div className="w-8 h-8 border-2 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
               <span className="text-blue-800 text-xl font-bold">Creating Session</span>
@@ -231,7 +231,7 @@ const SessionSetup: React.FC<SessionSetupProps> = ({
       <div className="relative z-10 min-h-screen flex flex-col py-24">
         {/* Header */}
         <div className="p-6">
-          <div className="bg-white/80 backdrop-blur-md rounded-2xl p-6 max-w-4xl mx-auto border border-blue-200 shadow-lg">
+          <div className="bg-white/60 backdrop-blur-md rounded-2xl p-6 max-w-4xl mx-auto border border-blue-200 shadow-lg">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-4">
                 <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-blue-600 rounded-full flex items-center justify-center shadow-lg">
@@ -262,7 +262,7 @@ const SessionSetup: React.FC<SessionSetupProps> = ({
 
         {/* Resume Upload Section */}
         <div className="px-6 mb-6">
-          <div className="bg-white/80 backdrop-blur-md rounded-2xl p-6 max-w-4xl mx-auto border border-blue-200 shadow-lg">
+          <div className="bg-white/60 backdrop-blur-md rounded-2xl p-6 max-w-4xl mx-auto border border-blue-200 shadow-lg">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center space-x-4">
                 <div className="flex items-center space-x-2">
@@ -313,10 +313,10 @@ const SessionSetup: React.FC<SessionSetupProps> = ({
 
         {/* Job Description Section */}
         <div className="px-6 mb-6">
-          <div className="bg-white/80 backdrop-blur-md rounded-2xl p-6 max-w-4xl mx-auto border border-blue-200 shadow-lg">
+          <div className=" backdrop-blur-md rounded-2xl p-6 max-w-4xl mx-auto border border-blue-200 shadow-lg bg bg-white/60">
             <div className="flex items-center space-x-2 mb-4">
               <FileText className="w-5 h-5 text-blue-500" />
-              <span className="text-blue-900 font-semibold">Job Description</span>
+              <span className="text-blue-700 font-semibold">Job Description</span>
               <span className="text-blue-700/60 text-sm">(Optional)</span>
             </div>
             <textarea
@@ -334,7 +334,7 @@ const SessionSetup: React.FC<SessionSetupProps> = ({
 
         {/* Start Interview Section */}
         <div className="flex-1 flex items-center justify-center px-6 pb-6">
-          <div className="bg-gradient-to-r from-blue-600 to-blue-700 rounded-3xl p-8 max-w-md w-full border border-blue-400 shadow-2xl text-center">
+          <div className="bg-gradient-to-br from-blue-600 to-indigo-700 rounded-3xl p-8 max-w-md w-full border border-blue-400 shadow-2xl text-center">
             <h2 className="text-white text-xl font-bold mb-4">Ready to Start?</h2>
             <p className="text-blue-100 text-sm mb-6">
               {resumeFile ? "✓ Resume uploaded" : " No resume uploaded"} • 

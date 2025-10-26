@@ -4,7 +4,7 @@ import { BrowserRouter as Router, Routes, Route, Link, useLocation } from 'react
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import Dashboard from './pages/Dashboard';
 import VoiceClient from './pages/VoiceClient';
-import FaceDetectionApp from './pages/Face_Detection';
+// import FaceDetectionApp from './pages/Face_Detection';
 import WebSocketChat from './pages/WebSocketChat';
 import Login from './components/AuthComponents';
 import SessionSetup from './pages/Session_page';
@@ -36,7 +36,7 @@ const Navigation: React.FC = () => {
   };
 
   return (
-    <nav className="fixed top-4 left-1/2 transform -translate-x-1/2 w-[85%] max-w-7xl bg-white/60 backdrop-blur-md border border-blue-200/60 shadow-2xl rounded-2xl z-50">
+    <nav className="fixed top-4 left-1/2 transform -translate-x-1/2 w-[70%] max-w-7xl bg-white/65 backdrop-blur-md border border-blue-200/60 shadow-2xl rounded-2xl z-50">
       {/* fixed, absolute */}
       {/* Decorative top accent */}
       {/* <div className="h-1 bg-gradient-to-r from-blue-600 via-blue-500 to-blue-400 rounded-t-2xl"></div> */}
@@ -113,14 +113,16 @@ const Navigation: React.FC = () => {
                 <div className="relative group">
                   {/* User Info Button */}
                   <div className="flex items-center space-x-3 bg-transparent  rounded-xl px-4 py-2 hover:bg-white/80 hover:shadow-md transition-all duration-200 cursor-pointer">
-                    <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center shadow-sm">
-                      <User className="w-4 h-4 text-white" />
+                    <div className="w-8 h-8 rounded-full flex items-center justify-center shadow-sm bg-blue-600" >
+                    <div className="text-sm font-semibold text-white">
+                      {user.user_metadata?.name?.split(" ")[0][0]?.toUpperCase() || user.email?.[0]?.toUpperCase()}
                     </div>
-                    <div className="text-right">
-                      <div className="text-sm font-semibold text-gray-800">
-                        {user.user_metadata?.name || user.email?.split('@')[0]}
-                      </div>
-                    </div>
+                  </div>
+                  <div className="text-right">
+                    {/* <div className="text-sm font-semibold text-gray-800">
+                      {user.user_metadata?.name?.split(" ")[0] || user.email?.split('@')[0]}
+                    </div> */}
+                  </div>
                     <ChevronDown className="w-4 h-4 text-gray-400 transition-transform group-hover:rotate-180 duration-200" />
                   </div>
 
@@ -181,14 +183,14 @@ const App: React.FC = () => {
                   </ProtectedRoute>
                 } 
               />
-              <Route 
+              {/* <Route 
                 path="/face-detection" 
                 element={
                   <ProtectedRoute>
                     <FaceDetectionApp />
                   </ProtectedRoute>
                 } 
-              />
+              /> */}
               <Route 
                 path="/interviewsession" 
                 element={
