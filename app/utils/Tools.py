@@ -1,52 +1,45 @@
+# app/utils/Tools.py
+import io, os, tempfile, subprocess, base64, uuid
 from langchain.tools import tool
-from pathlib import Path
-# import asyncio
-import httpx
-
-
-@tool
-async def generate_latex_resume(code: str, output_dir: str = "Output") -> str:
+from supabase import create_client
+from app.config import config  # your supabase URL + key from env or config
+from app.database import store_resume
+@tool 
+async def generate_latex_resume(latex_code: str) -> str:
     """
-    Convert the LaTeX code into a PDF resume asynchronously using LaTeX Online API.
-    
-    Args:
-        code (str): LaTeX code as a string.
-        output_dir (str): Directory where .pdf file will be saved.
-        
-    Returns:
-        str: Success or error message.
+    Generate a LaTeX resume PDF fully in memory, upload it to Supabase Storage,
+    and return its public URL.
     """
-
-    output_path = Path(output_dir)
-    output_path.mkdir(parents=True, exist_ok=True)
-
-    pdf_file = output_path / "resume.pdf"
-
-    url = "https://latexonline.cc/compile"
-
     try:
-        async with httpx.AsyncClient(timeout=60.0) as client:
-            response = await client.post(
-                url,
-                data={"text": code},
-                headers={"Content-Type": "application/x-www-form-urlencoded"}
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tex_path = os.path.join(tmpdir, "resume.tex")
+            pdf_path = os.path.join(tmpdir, "resume.pdf")
+
+            # Write the LaTeX source
+            with open(tex_path, "w", encoding="utf-8") as f:
+                f.write(latex_code)
+
+            # Compile with pdflatex quietly
+            proc = subprocess.run(
+                ["pdflatex", "-interaction=nonstopmode", tex_path],
+                cwd=tmpdir,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                check=False
             )
 
-        if response.status_code == 200:
-            pdf_file.write_bytes(response.content)
-            return f"Resume generated successfully: {pdf_file.resolve()}"
-        else:
-            return f"LaTeX Online API failed with status {response.status_code}: {response.text}"
+            if proc.returncode != 0:
+                print("LaTeX compilation failed!")
+                print(proc.stdout.decode())
+                print(proc.stderr.decode())
 
-    except httpx.RequestError as e:
-        return f"Network error: {e}"
+            # Read compiled PDF bytes
+            with open(pdf_path, "rb") as pdf_file:
+                pdf_bytes = pdf_file.read()
+
+        public_url = await store_resume(pdf_bytes=pdf_bytes)
+
+        # ✅ Return public link
+        return public_url
     except Exception as e:
-        return f"Unexpected error: {e}"
-
-
-# @tool
-# def canvas_tool():
-#     pass
-
-# def draw_tool():
-#     pass
+        print(f"Error: {e}")

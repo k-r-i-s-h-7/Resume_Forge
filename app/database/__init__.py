@@ -3,3 +3,4 @@ from .ConnectionManager import conn_manager, retry_on_failure
 from .User import fetch_user_tier_info
 from .Extra_dbtools import fetch_resumechat_history, insert_reschat
 from .redis_manager import redis_manager
+from .Data_Store import store_resume

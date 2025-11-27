@@ -2194,3 +2194,59 @@ jwt.exceptions.ImmatureSignatureError: The token is not yet valid (iat)
 [32m[92mINFO[0m: app.middleware.rate_limiter  - [CURRENT REQUESTS] : 70 - 2025-10-26 17:49:35,217 [0m
 [32m[92mINFO[0m: app.middleware.rate_limiter  - [TIER LIMIT] : 100 - 2025-10-26 17:49:35,217 [0m
 [32m[92mINFO[0m: app.middleware.rate_limiter  - [REMAINING REQUESTS] : 30 - 2025-10-26 17:49:35,218 [0m
+[32m[92mINFO[0m: app.database.ConnectionManager - ✅ Supabase client created - 2025-11-03 07:13:27,767[0m
+[32m[92mINFO[0m: httpx - HTTP Request: POST https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/resume_chat_history "HTTP/2 404 Not Found" - 2025-11-03 07:13:29,851[0m
+[31mERROR: app.database.Extra_dbtools - Error inserting resume chat: {'message': "Could not find the table 'public.resume_chat_history' in the schema cache", 'code': 'PGRST205', 'hint': "Perhaps you meant the table 'public.resumes'", 'details': None} - 2025-11-03 07:13:29,856[0m
+[32m[92mINFO[0m: httpx - HTTP Request: POST https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/resume_chat_history "HTTP/2 404 Not Found" - 2025-11-03 07:13:29,922[0m
+[31mERROR: app.database.Extra_dbtools - Error inserting resume chat: {'message': "Could not find the table 'public.resume_chat_history' in the schema cache", 'code': 'PGRST205', 'hint': "Perhaps you meant the table 'public.resumes'", 'details': None} - 2025-11-03 07:13:29,928[0m
+[32m[92mINFO[0m: httpx - HTTP Request: POST https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/resume_chat_history "HTTP/2 404 Not Found" - 2025-11-03 07:17:15,839[0m
+[31mERROR: app.database.Extra_dbtools - Error inserting resume chat: {'message': "Could not find the table 'public.resume_chat_history' in the schema cache", 'code': 'PGRST205', 'hint': "Perhaps you meant the table 'public.resumes'", 'details': None} - 2025-11-03 07:17:15,843[0m
+[32m[92mINFO[0m: httpx - HTTP Request: POST https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/resume_chat_history "HTTP/2 404 Not Found" - 2025-11-03 07:17:15,896[0m
+[31mERROR: app.database.Extra_dbtools - Error inserting resume chat: {'message': "Could not find the table 'public.resume_chat_history' in the schema cache", 'code': 'PGRST205', 'hint': "Perhaps you meant the table 'public.resumes'", 'details': None} - 2025-11-03 07:17:15,900[0m
+[32m[92mINFO[0m: httpx - HTTP Request: POST https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/resume_chat_history "HTTP/2 404 Not Found" - 2025-11-03 07:17:46,156[0m
+[31mERROR: app.database.Extra_dbtools - Error inserting resume chat: {'message': "Could not find the table 'public.resume_chat_history' in the schema cache", 'code': 'PGRST205', 'hint': "Perhaps you meant the table 'public.resumes'", 'details': None} - 2025-11-03 07:17:46,161[0m
+[32m[92mINFO[0m: httpx - HTTP Request: POST https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/resume_chat_history "HTTP/2 404 Not Found" - 2025-11-03 07:17:46,224[0m
+[31mERROR: app.database.Extra_dbtools - Error inserting resume chat: {'message': "Could not find the table 'public.resume_chat_history' in the schema cache", 'code': 'PGRST205', 'hint': "Perhaps you meant the table 'public.resumes'", 'details': None} - 2025-11-03 07:17:46,227[0m
+[32m[92mINFO[0m: httpx - HTTP Request: POST https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/resume_chat_history "HTTP/2 404 Not Found" - 2025-11-03 07:22:13,667[0m
+[31mERROR: app.database.Extra_dbtools - Error inserting resume chat: {'message': "Could not find the table 'public.resume_chat_history' in the schema cache", 'code': 'PGRST205', 'hint': "Perhaps you meant the table 'public.resumes'", 'details': None} - 2025-11-03 07:22:13,672[0m
+[32m[92mINFO[0m: httpx - HTTP Request: POST https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/resume_chat_history "HTTP/2 404 Not Found" - 2025-11-03 07:22:13,730[0m
+[31mERROR: app.database.Extra_dbtools - Error inserting resume chat: {'message': "Could not find the table 'public.resume_chat_history' in the schema cache", 'code': 'PGRST205', 'hint': "Perhaps you meant the table 'public.resumes'", 'details': None} - 2025-11-03 07:22:13,733[0m
+[32m[92mINFO[0m: httpx - HTTP Request: POST https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/resume_chat_history "HTTP/2 404 Not Found" - 2025-11-03 07:22:24,406[0m
+[31mERROR: app.database.Extra_dbtools - Error inserting resume chat: {'message': "Could not find the table 'public.resume_chat_history' in the schema cache", 'code': 'PGRST205', 'hint': "Perhaps you meant the table 'public.resumes'", 'details': None} - 2025-11-03 07:22:24,411[0m
+[32m[92mINFO[0m: httpx - HTTP Request: POST https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/resume_chat_history "HTTP/2 404 Not Found" - 2025-11-03 07:22:24,462[0m
+[31mERROR: app.database.Extra_dbtools - Error inserting resume chat: {'message': "Could not find the table 'public.resume_chat_history' in the schema cache", 'code': 'PGRST205', 'hint': "Perhaps you meant the table 'public.resumes'", 'details': None} - 2025-11-03 07:22:24,467[0m
+[32m[92mINFO[0m: httpx - HTTP Request: POST https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/resume_chat_history "HTTP/2 404 Not Found" - 2025-11-03 07:30:03,839[0m
+[31mERROR: app.database.Extra_dbtools - Error inserting resume chat: {'message': "Could not find the table 'public.resume_chat_history' in the schema cache", 'code': 'PGRST205', 'hint': "Perhaps you meant the table 'public.resumes'", 'details': None} - 2025-11-03 07:30:03,843[0m
+[32m[92mINFO[0m: httpx - HTTP Request: POST https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/resume_chat_history "HTTP/2 404 Not Found" - 2025-11-03 07:30:03,922[0m
+[31mERROR: app.database.Extra_dbtools - Error inserting resume chat: {'message': "Could not find the table 'public.resume_chat_history' in the schema cache", 'code': 'PGRST205', 'hint': "Perhaps you meant the table 'public.resumes'", 'details': None} - 2025-11-03 07:30:03,925[0m
+[32m[92mINFO[0m: httpx - HTTP Request: POST https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/resume_chat_history "HTTP/2 404 Not Found" - 2025-11-03 07:34:07,147[0m
+[31mERROR: app.database.Extra_dbtools - Error inserting resume chat: {'message': "Could not find the table 'public.resume_chat_history' in the schema cache", 'code': 'PGRST205', 'hint': "Perhaps you meant the table 'public.resumes'", 'details': None} - 2025-11-03 07:34:07,152[0m
+[32m[92mINFO[0m: httpx - HTTP Request: POST https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/resume_chat_history "HTTP/2 404 Not Found" - 2025-11-03 07:34:07,232[0m
+[31mERROR: app.database.Extra_dbtools - Error inserting resume chat: {'message': "Could not find the table 'public.resume_chat_history' in the schema cache", 'code': 'PGRST205', 'hint': "Perhaps you meant the table 'public.resumes'", 'details': None} - 2025-11-03 07:34:07,237[0m
+[32m[92mINFO[0m: app.database.ConnectionManager - ✅ Supabase client created - 2025-11-03 10:49:34,904[0m
+[32m[92mINFO[0m: httpx - HTTP Request: POST https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/resume_chat_history "HTTP/2 404 Not Found" - 2025-11-03 10:49:35,973[0m
+[31mERROR: app.database.Extra_dbtools - Error inserting resume chat: {'message': "Could not find the table 'public.resume_chat_history' in the schema cache", 'code': 'PGRST205', 'hint': "Perhaps you meant the table 'public.resumes'", 'details': None} - 2025-11-03 10:49:35,976[0m
+[32m[92mINFO[0m: httpx - HTTP Request: POST https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/resume_chat_history "HTTP/2 404 Not Found" - 2025-11-03 10:49:36,057[0m
+[31mERROR: app.database.Extra_dbtools - Error inserting resume chat: {'message': "Could not find the table 'public.resume_chat_history' in the schema cache", 'code': 'PGRST205', 'hint': "Perhaps you meant the table 'public.resumes'", 'details': None} - 2025-11-03 10:49:36,058[0m
+[32m[92mINFO[0m: app.database.ConnectionManager - ✅ Supabase client created - 2025-11-03 11:01:58,192[0m
+[32m[92mINFO[0m: httpx - HTTP Request: POST https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/resume_chat_history "HTTP/2 400 Bad Request" - 2025-11-03 11:01:59,685[0m
+[31mERROR: app.database.Extra_dbtools - Error inserting resume chat: {'message': 'invalid input syntax for type uuid: "sess_1"', 'code': '22P02', 'hint': None, 'details': None} - 2025-11-03 11:01:59,686[0m
+[32m[92mINFO[0m: httpx - HTTP Request: POST https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/resume_chat_history "HTTP/2 400 Bad Request" - 2025-11-03 11:01:59,789[0m
+[31mERROR: app.database.Extra_dbtools - Error inserting resume chat: {'message': 'invalid input syntax for type uuid: "sess_1"', 'code': '22P02', 'hint': None, 'details': None} - 2025-11-03 11:01:59,790[0m
+[32m[92mINFO[0m: app.database.ConnectionManager - ✅ Supabase client created - 2025-11-03 20:14:23,752[0m
+[32m[92mINFO[0m: httpx - HTTP Request: POST https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/resume_chat_history "HTTP/2 400 Bad Request" - 2025-11-03 20:14:25,105[0m
+[31mERROR: app.database.Extra_dbtools - Error inserting resume chat: {'message': 'invalid input syntax for type uuid: "sess_1"', 'code': '22P02', 'hint': None, 'details': None} - 2025-11-03 20:14:25,107[0m
+[32m[92mINFO[0m: httpx - HTTP Request: POST https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/resume_chat_history "HTTP/2 400 Bad Request" - 2025-11-03 20:14:25,242[0m
+[31mERROR: app.database.Extra_dbtools - Error inserting resume chat: {'message': 'invalid input syntax for type uuid: "sess_1"', 'code': '22P02', 'hint': None, 'details': None} - 2025-11-03 20:14:25,243[0m
+[32m[92mINFO[0m: app.database.ConnectionManager - ✅ Supabase client created - 2025-11-03 20:16:21,735[0m
+[32m[92mINFO[0m: httpx - HTTP Request: POST https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/resume_chat_history "HTTP/2 400 Bad Request" - 2025-11-03 20:16:22,645[0m
+[31mERROR: app.database.Extra_dbtools - Error inserting resume chat: {'message': 'invalid input syntax for type uuid: "sess_1"', 'code': '22P02', 'hint': None, 'details': None} - 2025-11-03 20:16:22,646[0m
+[32m[92mINFO[0m: app.database.ConnectionManager - ✅ Supabase client created - 2025-11-03 20:25:44,778[0m
+[32m[92mINFO[0m: httpx - HTTP Request: POST https://zhyfjeobgvhfhrkbbwcw.supabase.co/storage/v1/object/resumes/resumes/8167a39c-3c54-49ac-b3f7-23ce3cf18991.pdf "HTTP/2 400 Bad Request" - 2025-11-03 20:25:45,831[0m
+[32m[92mINFO[0m: httpx - HTTP Request: POST https://zhyfjeobgvhfhrkbbwcw.supabase.co/storage/v1/object/resumes/resumes/09442952-20eb-4ac9-8a3c-4662f2514d4f.pdf "HTTP/2 [92m200 OK[0m" - 2025-11-03 20:28:18,145[0m
+[32m[92mINFO[0m: app.database.ConnectionManager - ✅ Supabase client created - 2025-11-03 20:45:34,788[0m
+[32m[92mINFO[0m: httpx - HTTP Request: POST https://zhyfjeobgvhfhrkbbwcw.supabase.co/storage/v1/object/resumes/resumes/8c343fd0-acb9-4c60-9212-e0cad07da954.pdf "HTTP/2 [92m200 OK[0m" - 2025-11-03 20:45:35,780[0m
+[32m[92mINFO[0m: app.database.ConnectionManager - ✅ Supabase client created - 2025-11-03 20:48:54,178[0m
+[32m[92mINFO[0m: httpx - HTTP Request: POST https://zhyfjeobgvhfhrkbbwcw.supabase.co/storage/v1/object/resumes/resumes/0e8a0503-25c5-49ac-bd35-25a4eda26276.pdf "HTTP/2 [92m200 OK[0m" - 2025-11-03 20:48:55,118[0m
+[32m[92mINFO[0m: app.database.ConnectionManager - ✅ Supabase client created - 2025-11-03 20:50:55,358[0m
+[32m[92mINFO[0m: httpx - HTTP Request: POST https://zhyfjeobgvhfhrkbbwcw.supabase.co/storage/v1/object/resumes/resumes/53a8ed49-f5b2-45ca-8a8d-4ab5bacd7814.pdf "HTTP/2 [92m200 OK[0m" - 2025-11-03 20:50:56,053[0m

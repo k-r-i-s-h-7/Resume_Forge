@@ -6,7 +6,7 @@ from app.config import config,setup_logging,get_logger
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from prometheus_client import Counter, Histogram, generate_latest, CONTENT_TYPE_LATEST
-from app.routes import Interview_routes, payments,utility, manager
+from app.routes import Interview_routes, payments,utility, manager, resume_builder
 from app.middleware import shutdown
 # from app.database import conn_manager
 import uuid
@@ -47,6 +47,7 @@ logger = get_logger(__name__)
 app.include_router(Interview_routes.router)
 app.include_router(payments.router)
 app.include_router(utility.router)
+app.include_router(resume_builder.router)
 
 @app.exception_handler(Exception)
 async def global_exception_handler(request: Request, exc: Exception):
@@ -88,18 +89,4 @@ async def add_request_id(request: Request, call_next):
 
 # ==========  Interviewer Routes ============
 
-# @app.websocket("/ws")
-# async def websocket_endpoint(websocket: WebSocket):
-#     await websocket.accept()
-#     resume_builder = Resume_Builder(websocket)
-    
-#     try:
-#         while True:
-#             user_msg = await websocket.receive_text()
-#             msg = json.loads(user_msg)
-#             content = msg.get("content")
-#             await resume_builder.get_response(content)
-#     except Exception as e:
-#         print(f"WebSocket error: {type(e).__name__}: {e}")
-#         traceback.print_exc()
 
