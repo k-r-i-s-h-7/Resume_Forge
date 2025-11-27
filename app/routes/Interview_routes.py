@@ -1,7 +1,7 @@
 
 from fastapi import APIRouter, Form, Depends, UploadFile, File, HTTPException, WebSocket, WebSocketDisconnect, WebSocketException 
 from app.database import fetch_review_by_session_id, fetch_reviews_by_user_id, insert_interview_session, fetch_interview_session , insert_resume
-from app.classes import ConnectionManager, InterviewSessions, ResumeProcessor, Reviewer 
+from app.classes import ConnectionManager, InterviewSessions, ResumeProcessor, Reviewer, ResumeChecker
 from app.middleware import rate_limiter_dependency, verify_jwt_token 
 from app.config import config, get_logger, setup_logging
 from app.utils import Prompts 
@@ -152,6 +152,29 @@ async def websocket_interview(
     except WebSocketDisconnect:
         await manager.disconnect(session_id)
 
+
+
+# ==========  Interviewer Routes ============
+
+@router.websocket("/resume_analysis")
+async def websocket_endpoint(
+    websocket: WebSocket,
+    session_id:str
+    ):
+    await manager.connect(session_id,  websocket=WebSocket)
+    
+    
+    try:
+        
+        user_msg = await websocket.receive_text()
+        msg = json.loads(user_msg)
+        content = msg.get("content")
+        await resume_builder.get_response(content)
+    except Exception as e:
+        print(f"WebSocket error: {type(e).__name__}: {e}")
+        traceback.print_exc()
+
+
 async def process_audio_data(session_id,audio_data):
     timings = {}
     start_time = time.perf_counter()
@@ -299,6 +322,7 @@ async def get_conversation(
 
 class SessionDeleteRequest(BaseModel):
     session_id: str
+
 
 
 

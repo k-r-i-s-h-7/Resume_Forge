@@ -86,20 +86,3 @@ async def add_request_id(request: Request, call_next):
     response.headers["X-Request-ID"] = request_id
     return response
 
-# ==========  Interviewer Routes ============
-
-# @app.websocket("/ws")
-# async def websocket_endpoint(websocket: WebSocket):
-#     await websocket.accept()
-#     resume_builder = Resume_Builder(websocket)
-    
-#     try:
-#         while True:
-#             user_msg = await websocket.receive_text()
-#             msg = json.loads(user_msg)
-#             content = msg.get("content")
-#             await resume_builder.get_response(content)
-#     except Exception as e:
-#         print(f"WebSocket error: {type(e).__name__}: {e}")
-#         traceback.print_exc()
-

@@ -5,7 +5,7 @@ import { AuthProvider, useAuth } from './contexts/AuthContext';
 import Dashboard from './pages/Dashboard';
 import VoiceClient from './pages/VoiceClient';
 // import FaceDetectionApp from './pages/Face_Detection';
-import WebSocketChat from './pages/WebSocketChat';
+// import WebSocketChat from './pages/WebSocketChat';
 import Login from './components/AuthComponents';
 import SessionSetup from './pages/Session_page';
 import InterviewPage from './pages/Interview_Page';
@@ -175,14 +175,14 @@ const App: React.FC = () => {
                   </ProtectedRoute>
                 } 
               />
-              <Route 
+              {/* <Route 
                 path="/websocket-chat" 
                 element={
                   <ProtectedRoute>
                     <WebSocketChat />
                   </ProtectedRoute>
                 } 
-              />
+              /> */}
               {/* <Route 
                 path="/face-detection" 
                 element={

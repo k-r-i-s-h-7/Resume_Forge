@@ -20,11 +20,11 @@ class ResumeChecker:
             ("system","""You are a Resume grader AI
             You are given a Resume and a job description, 
             You are to grade it in the following Manner:
-            1. First think of all the requirements needed to perform the specified job
-            2. Then with respect to the job requirements, grade the resume out of 10
-            3. Then give all the reasons why you graded it as much as you did
-            4. Find out all the problems in the resume
-            5. Suggest improvements to the user to improve their Resume and skills
+            1. First think of all the requirements needed to perform the specified job 
+            2. Then with respect to the job requirements, grade the resume out of 10 
+            3. Then give all the reasons why you graded it as much as you did 
+            4. Find out all the problems in the resume 
+            5. Suggest improvements to the user to improve their Resume and skills 
             """),
             ("user","""Resume: {Resume}, Job Decription: {Job_Desc}""")
         ])
@@ -69,7 +69,7 @@ class ResumeChecker:
     def _build_graph(self):
         graph = StateGraph(self.State)
 
-        graph.add_node("Analyse",self.LLM_Analysis)
+        graph.add_node("Analyse",self.Analysis_Node)
         graph.add_edge(START,"Analyse")
 
         graph.add_edge("Analyse",END)

@@ -4,7 +4,6 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.messages import AIMessage,AIMessageChunk,message_chunk_to_message
 from langgraph.graph.message import add_messages
-import sqlite3
 from app.utils.Tools import generate_latex_resume
 from app.database import fetch_resumechat_history,insert_reschat
 from typing import Annotated,TypedDict
@@ -59,8 +58,6 @@ class Resume_Builder:
             "User_info": input_msg,
             "chat_history": chat_history
         }):
-            # If it's text, collect it
-            
             chunks+=chunk
             if hasattr(chunk, "content") and chunk.content:
                 content_tokens.append(chunk.content)
@@ -72,15 +69,8 @@ class Resume_Builder:
                     "content": chunk.content,
                     "finish": "yes" if finish_reason=="STOP" else "no"
                 })
-
-
-        
-
-        # Build the final AIMessage
         final_msg = message_chunk_to_message(chunks)
-        # print(final_msg.pretty_print())
-
-        # Return proper AIMessage for LangGraph
+        print(final_msg.pretty_print())
         return {"messages": final_msg}
 
     def _router(self,state:State):

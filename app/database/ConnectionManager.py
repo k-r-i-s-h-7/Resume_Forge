@@ -74,4 +74,5 @@ def retry_on_failure(max_retries=3, delay=1):
         return wrapper
     return decorator
 
+
 conn_manager = SupabaseConnectionManager()
