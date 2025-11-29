@@ -7,13 +7,12 @@
 
 - Interview format:- 
 
-   - Manish Sir as interviewer 
+   - [ ] Manish Sir as interviewer 
    
 
 - Essentials:- 
    - Update Database on payment (Cron jobs) 
    
-   - Background -> Sparkles from lucide react 
    - Optimise Next frontend 
    - SEO Optimization 
 

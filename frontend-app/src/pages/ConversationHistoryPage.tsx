@@ -1,28 +1,15 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import React, { useState, useEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { 
-  MessageSquare, 
-  User, 
-  Bot, 
-  Calendar, 
-  Clock, 
-  ArrowLeft,
-  Download,
-  Loader,
-  FileText,
-  Sparkles,
-  MessageCircle,
-  Crown,
-  Home,
-  BarChart3,
-  ChevronRight,
-  Share2,
-  Copy,
-  CheckCircle2
+  MessageSquare, User, Bot, Calendar, Clock, ArrowLeft,
+  Download, FileText, Sparkles, MoreHorizontal,
+  Share2, Copy, Check, Briefcase, ChevronRight, Hash
 } from 'lucide-react';
 import { supabase } from '@/utils/SupabaseClient';
 
+// --- Types ---
 interface ConversationMessage {
   role: string;
   content: string;
@@ -42,394 +29,360 @@ interface ConversationData {
   updated_at?: string;
 }
 
+// --- Components ---
+
+const SkeletonLoader = () => (
+  <div className="animate-pulse space-y-8 max-w-4xl mx-auto pt-8">
+    {[1, 2, 3].map((i) => (
+      <div key={i} className="flex gap-4">
+        <div className="w-10 h-10 bg-slate-200 rounded-full flex-shrink-0" />
+        <div className="flex-1 space-y-3">
+          <div className="h-4 bg-slate-200 rounded w-1/4" />
+          <div className="h-4 bg-slate-200 rounded w-3/4" />
+          <div className="h-4 bg-slate-200 rounded w-1/2" />
+        </div>
+      </div>
+    ))}
+  </div>
+);
+
 const ConversationHistoryPage = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const { user } = useAuth();
+  
   const [conversation, setConversation] = useState<ConversationData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
+  const [copiedId, setCopiedId] = useState(false);
+  
   const messagesEndRef = useRef<HTMLDivElement>(null);
-  const serverUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
   const sessionId = location.state?.session_id;
 
+  // --- Data Fetching ---
   useEffect(() => {
     const fetchConversation = async () => {
-    if (!sessionId) {
-      setError("No session ID provided");
-      setLoading(false);
-      return;
-    }
-
-    try {
-      // Fetch directly from Supabase table
-      const { data, error } = await supabase
-        .from('interview_sessions') // table name as string
-        .select('*')
-        .eq('session_id', sessionId)
-        .single(); // since session_id is unique
-
-      if (error) {
-        throw error;
+      if (!sessionId) {
+        setError("Session ID missing. Please return to the dashboard.");
+        setLoading(false);
+        return;
       }
 
-      // Optional: Cast data to ConversationData
-      const conversationData: ConversationData = data as ConversationData;
-      setConversation(conversationData);
+      try {
+        const { data, error } = await supabase
+          .from('interview_sessions')
+          .select('*')
+          .eq('session_id', sessionId)
+          .single();
 
-    } catch (err: any) {
-      console.error('Error fetching conversation:', err);
-      setError(err.message || 'Failed to load conversation history');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  fetchConversation();
-}, [sessionId]);
-
-  useEffect(() => {
-    scrollToBottom();
-  }, [conversation]);
-
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  };
-
-  const formatTimestamp = (timestamp: string) => {
-    return new Date(timestamp).toLocaleTimeString('en-US', {
-      hour: '2-digit',
-      minute: '2-digit'
-    });
-  };
-
-  const formatDate = (timestamp: string) => {
-    return new Date(timestamp).toLocaleDateString('en-US', {
-      weekday: 'long',
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric'
-    });
-  };
-
-  const handleDownloadConversation = () => {
-    if (!conversation) return;
-
-    const conversationData = {
-      sessionId: conversation.session_id,
-      timestamp: new Date().toISOString(),
-      meta: conversation.meta,
-      conversation: conversation.conversation_history
+        if (error) throw error;
+        setConversation(data as ConversationData);
+      } catch (err: any) {
+        console.error('Error fetching conversation:', err);
+        setError(err.message || 'Failed to retrieve session data.');
+      } finally {
+        setLoading(false);
+      }
     };
+
+    fetchConversation();
+  }, [sessionId]);
+
+  // --- Handlers ---
+  const handleDownload = () => {
+    if (!conversation) return;
+    const dataStr = JSON.stringify({
+      meta: conversation.meta,
+      history: conversation.conversation_history,
+      exportedAt: new Date().toISOString()
+    }, null, 2);
     
-    const dataStr = JSON.stringify(conversationData, null, 2);
-    const dataBlob = new Blob([dataStr], { type: 'application/json' });
-    const url = URL.createObjectURL(dataBlob);
+    const blob = new Blob([dataStr], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `conversation-${conversation.session_id}.json`;
+    link.download = `interview-transcript-${conversation.session_id.slice(0, 8)}.json`;
     link.click();
     URL.revokeObjectURL(url);
   };
 
-  const handleCopySessionId = async () => {
+  const copySessionId = () => {
     if (conversation?.session_id) {
-      await navigator.clipboard.writeText(conversation.session_id);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      navigator.clipboard.writeText(conversation.session_id);
+      setCopiedId(true);
+      setTimeout(() => setCopiedId(false), 2000);
     }
   };
 
+  const formatDate = (dateStr?: string) => {
+    if (!dateStr) return 'Unknown Date';
+    return new Date(dateStr).toLocaleDateString('en-US', {
+      month: 'short', day: 'numeric', year: 'numeric'
+    });
+  };
+
+  const formatTime = (dateStr?: string) => {
+    if (!dateStr) return '';
+    return new Date(dateStr).toLocaleTimeString('en-US', {
+      hour: '2-digit', minute: '2-digit'
+    });
+  };
+
+  // --- Render: Loading & Error ---
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-100 flex items-center justify-center p-6">
-        <div className="bg-white/80 backdrop-blur-sm rounded-3xl p-12 max-w-md w-full border border-blue-100 shadow-xl text-center">
-          <div className="relative mb-8">
-            <div className="relative">
-              <Loader className="w-20 h-20 text-blue-600 mx-auto animate-spin" />
-              <Sparkles className="w-8 h-8 text-blue-400 absolute -top-2 -right-2 animate-pulse" />
-            </div>
-          </div>
-          <h2 className="text-gray-900 text-2xl font-bold mb-4">Loading Conversation</h2>
-          <p className="text-gray-600 text-lg">Fetching your interview dialogue...</p>
-        </div>
+      <div className="min-h-screen bg-slate-50 p-6">
+         <div className="max-w-6xl mx-auto">
+            <div className="h-8 w-32 bg-slate-200 rounded mb-8 animate-pulse" />
+            <SkeletonLoader />
+         </div>
       </div>
     );
   }
 
   if (error || !conversation) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-100 flex items-center justify-center p-6">
-        <div className="bg-white/80 backdrop-blur-sm rounded-3xl p-12 max-w-md w-full border border-red-100 shadow-xl text-center">
-          <div className="w-24 h-24 bg-gradient-to-br from-red-100 to-red-200 rounded-2xl flex items-center justify-center mx-auto mb-8">
-            <MessageCircle className="w-12 h-12 text-red-500" />
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
+        <div className="bg-white rounded-2xl p-10 max-w-md w-full border border-red-100 shadow-xl text-center">
+          <div className="w-16 h-16 bg-red-50 rounded-full flex items-center justify-center mx-auto mb-6">
+            <FileText className="w-8 h-8 text-red-500" />
           </div>
-          <h2 className="text-gray-900 text-2xl font-bold mb-4">
-            {error ? 'Error Loading Conversation' : 'No Conversation Found'}
-          </h2>
-          <p className="text-gray-600 text-lg mb-8">
-            {error || 'Unable to load conversation history. Please try again.'}
-          </p>
-          <div className="space-y-4">
-            <button
-              onClick={() => window.location.reload()}
-              className="w-full py-4 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white rounded-xl font-semibold transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
-            >
-              Try Again
-            </button>
-            <button
-              onClick={() => navigate('/review-history')}
-              className="w-full py-4 bg-gray-600 hover:bg-gray-700 text-white rounded-xl font-semibold transition-all duration-300"
-            >
-              Back to Reviews
-            </button>
-          </div>
+          <h2 className="text-slate-900 text-xl font-bold mb-2">Unable to Load Transcript</h2>
+          <p className="text-slate-500 mb-8">{error}</p>
+          <button
+            onClick={() => navigate('/dashboard')}
+            className="w-full py-3 bg-slate-900 text-white rounded-lg font-medium hover:bg-slate-800 transition-colors"
+          >
+            Return to Dashboard
+          </button>
         </div>
       </div>
     );
   }
 
+  // --- Render: Main UI ---
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-100">
-      {/* Enhanced Header */}
-      <div className="bg-white/80 backdrop-blur-sm border-b border-blue-100 shadow-sm">
-        <div className="max-w-7xl mx-auto px-6 py-4">
-          <div className="flex justify-between items-center">
-            <div className="flex items-center space-x-4">
-              <button
-                onClick={() => navigate('/review-history')}
-                className="group w-12 h-12 bg-white border border-blue-100 rounded-xl flex items-center justify-center hover:bg-blue-50 hover:border-blue-200 transition-all duration-300 shadow-sm"
-              >
-                <ArrowLeft className="w-5 h-5 text-blue-600 group-hover:text-blue-700" />
-              </button>
-              <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-blue-700 rounded-xl flex items-center justify-center shadow-lg">
-                  <MessageSquare className="w-5 h-5 text-white" />
-                </div>
-                <div>
-                  <h1 className="text-xl font-bold text-gray-900">CareerPrep AI</h1>
-                  <p className="text-sm text-blue-600 font-medium">Interview Transcript</p>
-                </div>
+    <div className="min-h-screen bg-slate-50 font-sans text-slate-900 selection:bg-blue-100 selection:text-blue-900">
+      
+      {/* 1. Header Navigation */}
+      <header className="sticky top-0 z-30 bg-white/80 backdrop-blur-md border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <button 
+              onClick={() => navigate('/dashboard')}
+              className="p-2 hover:bg-slate-100 rounded-lg text-slate-500 transition-colors"
+              title="Back to Dashboard"
+            >
+              <ArrowLeft className="w-5 h-5" />
+            </button>
+            <div className="h-6 w-px bg-slate-200" />
+            <div>
+              <h1 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+                Interview Transcript
+                <span className="px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 text-[10px] uppercase tracking-wider font-bold">
+                  Completed
+                </span>
+              </h1>
+              <div className="flex items-center gap-2 text-xs text-slate-500">
+                <Calendar className="w-3 h-3" />
+                {formatDate(conversation.created_at)}
               </div>
             </div>
-            
+          </div>
+
+          <div className="flex items-center gap-2">
             <button 
-              onClick={() => navigate('/payment')}
-              className="group inline-flex items-center bg-gradient-to-r from-blue-600 to-blue-700 text-white px-6 py-3 rounded-xl font-semibold hover:from-blue-700 hover:to-blue-800 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+              onClick={handleDownload}
+              className="hidden sm:flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 hover:bg-slate-50 hover:border-slate-300 text-slate-700 text-sm font-medium rounded-lg transition-all"
             >
-              <Crown className="w-5 h-5 mr-2 group-hover:scale-110 transition-transform" />
-              Upgrade to Premium
+              <Download className="w-4 h-4" />
+              Export JSON
+            </button>
+            <button 
+              onClick={() => navigate('/voice-chat')}
+              className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg shadow-sm transition-all"
+            >
+              <Sparkles className="w-4 h-4" />
+              New Session
             </button>
           </div>
         </div>
-      </div>
+      </header>
 
-      <div className="max-w-6xl mx-auto px-6 py-8">
-        {/* Enhanced Main Content Card */}
-        <div className="bg-white/80 backdrop-blur-sm rounded-3xl shadow-xl border border-blue-100 overflow-hidden mb-8">
-          {/* Enhanced Header Section */}
-          <div className="bg-gradient-to-r from-blue-600 to-blue-700 px-8 py-8 text-white">
-            <div className="flex items-start justify-between mb-6">
-              <div className="flex items-center space-x-4">
-                <div className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center backdrop-blur-sm">
-                  <MessageSquare className="w-8 h-8 text-white" />
-                </div>
-                <div>
-                  <h1 className="text-3xl font-bold mb-2">Interview Conversation</h1>
-                  <p className="text-blue-100 text-lg">Complete transcript of your interview session</p>
-                </div>
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+        <div className="grid lg:grid-cols-12 gap-8 items-start">
+          
+          {/* 2. Sidebar: Context & Metadata */}
+          <div className="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+            
+            {/* Session Info Card */}
+            <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+              <div className="bg-slate-50 px-4 py-3 border-b border-slate-200 flex justify-between items-center">
+                <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Session Details</span>
+                <button onClick={copySessionId} className="text-slate-400 hover:text-blue-600 transition-colors">
+                  {copiedId ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                </button>
               </div>
-              <div className="text-right">
-                <div className="inline-flex items-center space-x-2 bg-white/20 backdrop-blur-sm rounded-xl px-4 py-2">
-                  <Calendar className="w-4 h-4" />
-                  <span className="text-sm font-medium">
-                    {conversation.created_at ? formatDate(conversation.created_at) : 'Unknown date'}
-                  </span>
+              <div className="p-4 space-y-4">
+                <div>
+                  <label className="text-xs text-slate-400 block mb-1">Session ID</label>
+                  <div className="font-mono text-xs text-slate-600 bg-slate-100 p-2 rounded truncate">
+                    {conversation.session_id}
+                  </div>
+                </div>
+                
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="text-xs text-slate-400 block mb-1">Time</label>
+                    <div className="text-sm font-medium text-slate-700 flex items-center gap-1">
+                      <Clock className="w-3.5 h-3.5" />
+                      {conversation.created_at ? formatTime(conversation.created_at) : '--:--'}
+                    </div>
+                  </div>
+                  <div>
+                    <label className="text-xs text-slate-400 block mb-1">Messages</label>
+                    <div className="text-sm font-medium text-slate-700 flex items-center gap-1">
+                      <MessageSquare className="w-3.5 h-3.5" />
+                      {conversation.conversation_history.length}
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
 
-            {/* Session Info & Actions */}
-            <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 pt-4 border-t border-blue-500/30">
-              <div className="flex items-center space-x-4">
-                <div className="flex items-center space-x-2">
-                  <Clock className="w-4 h-4 text-blue-200" />
-                  <span className="text-blue-100 text-sm">
-                    {conversation.created_at && formatTimestamp(conversation.created_at)}
-                  </span>
+            {/* Context Card */}
+            <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-5">
+              <h3 className="text-sm font-bold text-slate-900 mb-4 flex items-center gap-2">
+                <Briefcase className="w-4 h-4 text-slate-500" />
+                Context Provided
+              </h3>
+              
+              <div className="space-y-4">
+                <div className="flex items-start gap-3">
+                  <div className={`mt-0.5 w-2 h-2 rounded-full ${conversation.meta.resume ? 'bg-green-500' : 'bg-slate-300'}`} />
+                  <div>
+                    <p className="text-sm font-medium text-slate-700">Resume Analysis</p>
+                    <p className="text-xs text-slate-500">
+                      {conversation.meta.resume 
+                        ? "Resume was parsed and used for questions." 
+                        : "No resume provided for this session."}
+                    </p>
+                  </div>
                 </div>
-                <div className="flex items-center space-x-2">
-                  <button
-                    onClick={handleCopySessionId}
-                    className="flex items-center space-x-2 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-lg px-3 py-1.5 transition-all duration-200 group"
-                  >
-                    {copied ? (
-                      <CheckCircle2 className="w-4 h-4 text-green-300" />
-                    ) : (
-                      <Copy className="w-4 h-4 text-blue-200" />
-                    )}
-                    <span className="text-blue-100 text-sm font-medium">
-                      {copied ? 'Copied!' : 'Copy Session ID'}
-                    </span>
-                  </button>
-                </div>
-              </div>
 
-              <div className="flex flex-wrap gap-3">
-                <button
-                  onClick={handleDownloadConversation}
-                  className="flex items-center space-x-2 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-xl px-5 py-2.5 transition-all duration-200 hover:shadow-lg group"
-                >
-                  <Download className="w-4 h-4 text-white group-hover:scale-110 transition-transform" />
-                  <span className="text-white font-semibold text-sm">Download Transcript</span>
-                </button>
-                
-                <button
-                  onClick={() => navigate('/review-history')}
-                  className="flex items-center space-x-2 bg-white text-blue-700 hover:bg-blue-50 rounded-xl px-5 py-2.5 transition-all duration-200 hover:shadow-lg group"
-                >
-                  <BarChart3 className="w-4 h-4 group-hover:scale-110 transition-transform" />
-                  <span className="font-semibold text-sm">Back to Reviews</span>
-                </button>
+                <div className="flex items-start gap-3">
+                  <div className={`mt-0.5 w-2 h-2 rounded-full ${conversation.meta.job_description ? 'bg-green-500' : 'bg-slate-300'}`} />
+                  <div>
+                    <p className="text-sm font-medium text-slate-700">Target Role</p>
+                    {conversation.meta.job_description ? (
+                      <p className="text-xs text-slate-500 line-clamp-3 mt-1 italic border-l-2 border-slate-200 pl-2">
+                        "{conversation.meta.job_description}"
+                      </p>
+                    ) : (
+                      <p className="text-xs text-slate-500">No specific job description used.</p>
+                    )}
+                  </div>
+                </div>
               </div>
+            </div>
+
+            {/* Action Card */}
+            <div className="bg-gradient-to-br from-blue-600 to-indigo-700 rounded-xl p-5 text-white shadow-lg">
+              <h3 className="font-bold mb-2 flex items-center gap-2">
+                <Sparkles className="w-4 h-4" />
+                Want detailed feedback?
+              </h3>
+              <p className="text-blue-100 text-sm mb-4">
+                Get a comprehensive analysis of your tone, confidence, and answer quality.
+              </p>
+              <button 
+                 onClick={() => navigate('/review-history')}
+                 className="w-full py-2 bg-white text-blue-600 rounded-lg text-sm font-bold hover:bg-blue-50 transition-colors"
+              >
+                View Analytics
+              </button>
             </div>
           </div>
 
-          {/* Enhanced Chat Container */}
-          <div className="max-w-5xl mx-auto p-2">
-            <div className="bg-gradient-to-br from-gray-50 to-blue-50 rounded-2xl border border-blue-100 overflow-hidden shadow-lg">
-              {/* Enhanced Chat Header */}
-              <div className="bg-white border-b border-blue-100 px-6 py-4">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center space-x-3">
-                    <div className="w-10 h-10 bg-gradient-to-r from-blue-500 to-blue-600 rounded-xl flex items-center justify-center shadow-md">
-                      <Bot className="w-5 h-5 text-white" />
-                    </div>
-                    <div>
-                      <h3 className="text-gray-900 font-semibold text-lg">Interview Transcript</h3>
-                      <p className="text-gray-500 text-sm">{conversation.conversation_history.length} messages</p>
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <div className="text-xs text-gray-500 bg-gray-100 rounded-lg px-3 py-1.5">
-                      Session: {conversation.session_id.slice(0, 8)}...
-                    </div>
-                  </div>
+          {/* 3. Main Transcript Area */}
+          <div className="lg:col-span-8">
+            <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden min-h-[600px] flex flex-col">
+              
+              {/* Transcript Header */}
+              <div className="px-6 py-4 border-b border-slate-100 bg-slate-50/50 flex justify-between items-center">
+                <h2 className="text-base font-bold text-slate-800">Transcript</h2>
+                <div className="flex gap-2">
+                   <span className="w-3 h-3 rounded-full bg-red-400 border-2 border-white shadow-sm" title="Closed"></span>
+                   <span className="w-3 h-3 rounded-full bg-yellow-400 border-2 border-white shadow-sm" title="Saved"></span>
+                   <span className="w-3 h-3 rounded-full bg-green-400 border-2 border-white shadow-sm" title="Completed"></span>
                 </div>
               </div>
 
-              {/* Enhanced Messages Container */}
-              <div className="h-[600px] overflow-y-auto p-6 space-y-6 bg-gradient-to-br from-gray-50/50 to-blue-50/50">
+              {/* Messages Feed - Script Style */}
+              <div className="p-6 space-y-8">
                 {conversation.conversation_history.length === 0 ? (
-                  <div className="text-center py-16">
-                    <div className="w-20 h-20 bg-blue-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                      <MessageCircle className="w-10 h-10 text-blue-400" />
-                    </div>
-                    <p className="text-gray-500 text-lg font-medium">No conversation messages found</p>
-                    <p className="text-gray-400 text-sm mt-2">Start a new interview to see your conversation here</p>
+                  <div className="text-center py-20 opacity-50">
+                    <MessageSquare className="w-12 h-12 mx-auto mb-3" />
+                    <p>No messages recorded in this session.</p>
                   </div>
                 ) : (
-                  conversation.conversation_history.map((message, index) => (
-                    <div
-                      key={index}
-                      className={`flex gap-4 ${
-                        message.role === 'candidate' ? 'justify-end' : 'justify-start'
-                      }`}
-                    >
-                      {/* Interviewer Message */}
-                      {message.role === 'interviewer' && (
-                        <div className="flex gap-3 max-w-[80%] group">
-                          <div className="flex-shrink-0 w-10 h-10 bg-gradient-to-r from-blue-500 to-blue-600 rounded-full flex items-center justify-center shadow-md group-hover:shadow-lg transition-shadow">
-                            <Bot className="w-5 h-5 text-white" />
-                          </div>
-                          <div className="bg-white rounded-2xl rounded-tl-none px-5 py-4 border border-blue-100 shadow-sm group-hover:shadow-md transition-all duration-200">
-                            <div className="flex items-center space-x-2 mb-2">
-                              <span className="text-blue-600 font-semibold text-sm">Interviewer</span>
-                              {message.timestamp && (
-                                <span className="text-gray-400 text-xs bg-gray-100 rounded-full px-2 py-1">
-                                  {formatTimestamp(message.timestamp)}
-                                </span>
-                              )}
+                  conversation.conversation_history.map((msg, idx) => {
+                    const isAi = msg.role === 'interviewer' || msg.role === 'system';
+                    
+                    return (
+                      <div key={idx} className="flex gap-4 md:gap-6 group">
+                        {/* Avatar */}
+                        <div className="flex-shrink-0 pt-1">
+                          {isAi ? (
+                            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-blue-500 flex items-center justify-center shadow-sm shadow-blue-200">
+                              <Bot className="w-5 h-5 text-white" />
                             </div>
-                            <p className="text-gray-800 leading-relaxed whitespace-pre-wrap text-[15px]">
-                              {message.content}
-                            </p>
-                          </div>
+                          ) : (
+                            <div className="w-10 h-10 rounded-xl bg-slate-200 flex items-center justify-center border border-slate-300">
+                              <User className="w-5 h-5 text-slate-500" />
+                            </div>
+                          )}
                         </div>
-                      )}
 
-                      {/* Candidate Message */}
-                      {message.role === 'candidate' && (
-                        <div className="flex gap-3 max-w-[80%] group">
-                          <div className="flex-1"></div>
-                          <div className="bg-gradient-to-r from-blue-600 to-blue-700 rounded-2xl rounded-tr-none px-5 py-4 shadow-sm group-hover:shadow-md transition-all duration-200">
-                            <div className="flex items-center space-x-2 mb-2 justify-end">
-                              {message.timestamp && (
-                                <span className="text-blue-100 text-xs bg-blue-500/30 rounded-full px-2 py-1">
-                                  {formatTimestamp(message.timestamp)}
-                                </span>
-                              )}
-                              <span className="text-white font-semibold text-sm">You</span>
-                            </div>
-                            <p className="text-white leading-relaxed whitespace-pre-wrap text-[15px]">
-                              {message.content}
-                            </p>
+                        {/* Content */}
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-2 mb-1">
+                            <span className={`font-bold text-sm ${isAi ? 'text-blue-700' : 'text-slate-900'}`}>
+                              {isAi ? 'AI Interviewer' : 'You'}
+                            </span>
+                            <span className="text-xs text-slate-400 font-medium">
+                              {formatTime(msg.timestamp)}
+                            </span>
                           </div>
-                          <div className="flex-shrink-0 w-10 h-10 bg-gradient-to-r from-gray-600 to-gray-700 rounded-full flex items-center justify-center shadow-md group-hover:shadow-lg transition-shadow">
-                            <User className="w-5 h-5 text-white" />
+                          
+                          <div className={`text-[15px] leading-relaxed whitespace-pre-wrap ${
+                            isAi 
+                              ? 'text-slate-700 bg-blue-50/50 -mx-4 px-4 py-3 rounded-lg border border-transparent' 
+                              : 'text-slate-600'
+                          }`}>
+                            {msg.content}
                           </div>
                         </div>
-                      )}
-                    </div>
-                  ))
+                      </div>
+                    );
+                  })
                 )}
                 <div ref={messagesEndRef} />
               </div>
+              
+              {/* End of Transcript Indicator */}
+              <div className="p-6 text-center border-t border-slate-100 bg-slate-50/30">
+                <p className="text-xs text-slate-400 uppercase tracking-widest font-semibold flex items-center justify-center gap-4">
+                  <span className="h-px w-12 bg-slate-200"></span>
+                  End of Session
+                  <span className="h-px w-12 bg-slate-200"></span>
+                </p>
+              </div>
+
             </div>
           </div>
         </div>
-
-        {/* Enhanced Bottom Actions */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-          <button
-            onClick={() => navigate('/dashboard')}
-            className="group flex items-center justify-center space-x-3 px-6 py-5 bg-white border border-blue-100 rounded-2xl hover:bg-blue-50 hover:border-blue-200 transition-all duration-300 shadow-sm hover:shadow-md"
-          >
-            <Home className="w-5 h-5 text-blue-600 group-hover:scale-110 transition-transform" />
-            <span className="text-gray-700 font-semibold">Dashboard</span>
-          </button>
-          
-          <button
-            onClick={() => navigate('/voice-chat')}
-            className="group flex items-center justify-center space-x-3 px-6 py-5 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-2xl hover:from-blue-700 hover:to-blue-800 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
-          >
-            <MessageSquare className="w-5 h-5 group-hover:scale-110 transition-transform" />
-            <span className="font-semibold">New Interview</span>
-            <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </button>
-          
-          <button
-            onClick={() => navigate('/payment')}
-            className="group flex items-center justify-center space-x-3 px-6 py-5 bg-white border border-blue-100 rounded-2xl hover:bg-blue-50 hover:border-blue-200 transition-all duration-300 shadow-sm hover:shadow-md"
-          >
-            <Crown className="w-5 h-5 text-yellow-500 group-hover:scale-110 transition-transform" />
-            <span className="text-gray-700 font-semibold">Upgrade Features</span>
-          </button>
-        </div>
-
-        {/* Enhanced Footer Info */}
-        <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-6 border border-blue-100 text-center shadow-sm">
-          <div className="flex items-center justify-center space-x-3 text-gray-500 text-sm">
-            <div className="flex items-center space-x-1">
-              <Clock className="w-4 h-4" />
-              <span>Conversation loaded on {new Date().toLocaleString()}</span>
-            </div>
-            <div className="w-1 h-1 bg-gray-300 rounded-full"></div>
-            <span>{conversation.conversation_history.length} total messages</span>
-          </div>
-        </div>
-      </div>
+      </main>
     </div>
   );
 };

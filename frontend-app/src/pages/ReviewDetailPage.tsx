@@ -3,29 +3,9 @@ import React, { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import { 
-  CheckCircle, 
-  XCircle, 
-  Star, 
-  TrendingUp, 
-  FileText, 
-  Calendar,
-  Clock,
-  Download,
-  Home,
-  RotateCcw,
-  Award,
-  MessageSquare,
-  Sparkles,
-  BarChart3,
-  Trophy,
-  Brain,
-  Lightbulb,
-  ArrowLeft,
-  Crown,
-  Target,
-  Zap,
-  Users,
-  Shield
+  CheckCircle, XCircle, Star, TrendingUp, FileText, Calendar,
+  Clock, Download, ArrowLeft, MessageSquare, RotateCcw,
+  BarChart3, Brain, Target, Zap, ChevronRight, Share2, Printer
 } from 'lucide-react';
 import remarkGfm from 'remark-gfm';
 
@@ -46,20 +26,19 @@ const ReviewDetailPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState('overview');
   
   const review = location.state?.review as ReviewDetail;
-  const session_id = review?.session_id;
 
   if (!review) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-blue-400 flex items-center justify-center p-6">
-        <div className="bg-white rounded-2xl p-10 max-w-md w-full border border-red-200 shadow-lg text-center">
-          <XCircle className="w-20 h-20 text-red-500 mx-auto mb-6" />
-          <h2 className="text-gray-900 text-2xl font-bold mb-4">Review Not Found</h2>
-          <p className="text-gray-600 text-lg mb-8">Unable to load review details.</p>
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
+        <div className="bg-white rounded-2xl p-10 max-w-md w-full border border-slate-200 shadow-xl text-center">
+          <XCircle className="w-16 h-16 text-red-500 mx-auto mb-6" />
+          <h2 className="text-slate-900 text-xl font-bold mb-2">Report Not Found</h2>
+          <p className="text-slate-500 mb-8">We couldn't locate the data for this session.</p>
           <button
             onClick={() => navigate('/review-history')}
-            className="w-full py-4 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white rounded-xl font-semibold transition-all duration-300 shadow-md"
+            className="w-full py-3 bg-slate-900 text-white rounded-lg font-medium hover:bg-slate-800 transition-colors"
           >
-            Back to Reviews
+            Return to Reviews
           </button>
         </div>
       </div>
@@ -67,424 +46,398 @@ const ReviewDetailPage: React.FC = () => {
   }
 
   const { confidence, rating, note, selected, knowledge, question_breakdown = [], created_at } = review;
-
   const confidencePercentage = Math.round((confidence / 5) * 100);
 
-  const getRatingColor = (rating: number) => {
-    if (rating >= 4) return 'text-green-600';
-    if (rating >= 3) return 'text-amber-500';
-    if (rating >= 2) return 'text-orange-500';
-    return 'text-red-500';
+  // --- Helpers ---
+  const getScoreColor = (score: number, max: number = 5) => {
+    const percentage = (score / max) * 100;
+    if (percentage >= 80) return 'text-emerald-600 bg-emerald-50 border-emerald-200';
+    if (percentage >= 60) return 'text-amber-600 bg-amber-50 border-amber-200';
+    return 'text-red-600 bg-red-50 border-red-200';
   };
-
-  const getConfidenceColor = (percentage: number) => {
-    if (percentage >= 80) return 'text-green-600';
-    if (percentage >= 60) return 'text-amber-500';
-    if (percentage >= 40) return 'text-orange-500';
-    return 'text-red-500';
-  };
-
-  const getSelectionStatus = () => {
-    if (selected === "Yes") {
-      return { 
-        status: "Selected", 
-        color: "text-green-600", 
-        icon: Trophy, 
-        bgColor: "bg-green-50",
-        borderColor: "border-green-200"
-      };
-    } else {
-      return { 
-        status: "Not Selected", 
-        color: "text-red-500", 
-        icon: XCircle, 
-        bgColor: "bg-red-50",
-        borderColor: "border-red-200"
-      };
-    }
-  };
-
-  const selectionInfo = getSelectionStatus();
-
-  const stats = [
-    { 
-      label: "Overall Rating", 
-      value: `${rating}/5`, 
-      icon: Star, 
-      color: getRatingColor(rating),
-      bgColor: "bg-amber-50",
-      description: "Interview Performance"
-    },
-    { 
-      label: "Confidence", 
-      value: `${confidencePercentage}%`, 
-      icon: TrendingUp, 
-      color: getConfidenceColor(confidencePercentage),
-      bgColor: "bg-blue-50",
-      description: "Speaking Confidence"
-    },
-    { 
-      label: "Knowledge", 
-      value: `${knowledge}/5`, 
-      icon: Brain, 
-      color: "text-purple-600",
-      bgColor: "bg-purple-50",
-      description: "Subject Knowledge"
-    }
-  ];
 
   const handleDownloadResults = () => {
-    const resultData = {
-      sessionId: review.session_id,
-      timestamp: created_at,
-      confidence: confidence,
-      confidencePercentage: confidencePercentage,
-      rating: rating,
-      knowledge: knowledge,
-      feedback: note,
-      selected: selected,
-      questionBreakdown: question_breakdown,
-    };
-    
+    const resultData = { ...review, exportedAt: new Date().toISOString() };
     const dataStr = JSON.stringify(resultData, null, 2);
     const dataBlob = new Blob([dataStr], { type: 'application/json' });
     const url = URL.createObjectURL(dataBlob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `interview-results-${new Date(created_at).toISOString().split('T')[0]}.json`;
+    link.download = `report-${review.session_id.slice(0, 8)}.json`;
     link.click();
     URL.revokeObjectURL(url);
   };
 
+  // --- Render ---
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-blue-400 py-24">
-      {/* Header */}
-      {/* <div className="w-[90%] justify-center justify-self-center  bg-white border-b border-gray-200 rounded-lg">
-        <div className=" max-w-7xl mx-auto px-6 py-4">
-          <div className="flex justify-between items-center">
-            <div className="flex items-center space-x-3">
-              
-              <div className="w-3 h-3 bg-blue-600 rounded-full"></div>
-              <span className="text-blue-800 font-semibold text-lg">CareerPrep AI</span>
-            </div>
-            
+    <div className="min-h-screen bg-slate-50 font-sans text-slate-900 selection:bg-blue-100 selection:text-blue-900">
+      
+      {/* 1. Sticky Header */}
+      <header className="sticky top-0 z-30 bg-white border-b border-slate-200 shadow-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+          <div className="flex items-center gap-4">
             <button 
-              onClick={() => navigate('/payment')}
-              className="inline-flex items-center bg-gradient-to-r from-blue-700 to-blue-800 text-white px-6 py-2.5 rounded-lg font-semibold hover:from-blue-800 hover:to-blue-900 transition-all shadow-md text-sm"
+              onClick={() => navigate('/review-history')}
+              className="p-2 hover:bg-slate-100 rounded-lg text-slate-500 transition-colors"
             >
-              <Crown className="w-4 h-4 mr-2" />
-              Upgrade to Premium
+              <ArrowLeft className="w-5 h-5" />
+            </button>
+            <div>
+              <h1 className="text-base font-bold text-slate-900 flex items-center gap-2">
+                Interview Report
+                <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] uppercase tracking-wider font-bold border border-slate-200">
+                  {new Date(created_at).toLocaleDateString()}
+                </span>
+              </h1>
+            </div>
+          </div>
+          
+          <div className="flex items-center gap-2">
+            <button onClick={handleDownloadResults} className="hidden sm:flex items-center gap-2 px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 rounded-lg border border-transparent hover:border-slate-200 transition-all">
+              <Download className="w-4 h-4" />
+              Export
+            </button>
+            <div className="h-6 w-px bg-slate-200 mx-1 hidden sm:block" />
+            <button 
+              onClick={() => navigate('/voice-chat')}
+              className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg shadow-sm transition-all"
+            >
+              <RotateCcw className="w-4 h-4" />
+              Retake
             </button>
           </div>
         </div>
-      </div> */}
+      </header>
 
-      <div className="max-w-7xl mx-auto px-6 py-8">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
         
-        {/* Main Content Card */}
-        <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-8 mb-8">
-          {/* Header Section */}
-          <button
-                onClick={() => navigate('/reviews')}
-                className="w-10 h-10 bg-gray-100 rounded-xl flex items-center justify-center hover:bg-gray-200 transition-colors "
-              >
-                <ArrowLeft className="w-5 h-5 text-gray-600" />
-            </button>
-            {/* <button 
-              onClick={() => navigate('/payment')}
-              className="inline-flex items-end bg-gradient-to-r from-blue-700 to-blue-800 text-white px-6 py-2.5 rounded-lg font-semibold hover:from-blue-800 hover:to-blue-900 transition-all shadow-md text-sm justify-end "
-            >
-              <Crown className="w-4 h-4 mr-2" />
-              Upgrade to Premium
-            </button> */}
-          <div className="text-center mb-12">
-            <div className="w-20 h-20 bg-gradient-to-r from-blue-600 to-blue-700 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
-              <Award className="w-10 h-10 text-white" />
-            </div>
-            <h1 className="text-4xl font-bold text-gray-900 mb-4">
-              Interview Review Details
-            </h1>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto mb-8">
-              Detailed analysis of your interview performance from {new Date(created_at).toLocaleDateString()}
-            </p>
-
-            {/* Selection Status Badge */}
-            <div className={`inline-flex items-center space-x-3 px-6 py-3 rounded-xl ${selectionInfo.bgColor} border ${selectionInfo.borderColor} mb-8`}>
-              <selectionInfo.icon className={`w-6 h-6 ${selectionInfo.color}`} />
-              <span className={`text-lg font-semibold ${selectionInfo.color}`}>
-                {selectionInfo.status}
+        {/* 2. Hero Scorecards (Bento Grid) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+          {/* Status Card */}
+          <div className={`p-6 rounded-2xl border flex flex-col justify-between ${selected === "Yes" ? 'bg-emerald-50 border-emerald-100' : 'bg-white border-slate-200'}`}>
+            <div className="flex justify-between items-start">
+              <div className="p-2 bg-white rounded-lg shadow-sm">
+                {selected === "Yes" ? <CheckCircle className="w-6 h-6 text-emerald-500" /> : <XCircle className="w-6 h-6 text-slate-400" />}
+              </div>
+              <span className={`text-xs font-bold uppercase tracking-wider ${selected === "Yes" ? 'text-emerald-600' : 'text-slate-500'}`}>
+                Outcome
               </span>
-              {selected && <Sparkles className="w-5 h-5 text-yellow-500 animate-pulse" />}
             </div>
-
-            {/* Stats Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto mb-12">
-              {stats.map((stat, index) => {
-                const IconComponent = stat.icon;
-                return (
-                  <div key={index} className={`${stat.bgColor} rounded-xl p-6 border border-gray-200 text-center`}>
-                    <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center mx-auto mb-4 shadow-sm">
-                      <IconComponent className={`w-6 h-6 ${stat.color}`} />
-                    </div>
-                    <div className={`text-2xl font-bold ${stat.color} mb-2`}>{stat.value}</div>
-                    <div className="text-gray-900 font-semibold mb-1">{stat.label}</div>
-                    <div className="text-gray-500 text-sm">{stat.description}</div>
-                  </div>
-                );
-              })}
+            <div>
+              <div className={`text-2xl font-bold ${selected === "Yes" ? 'text-emerald-900' : 'text-slate-900'}`}>
+                {selected === "Yes" ? "Selected" : "Not Selected"}
+              </div>
+              <p className={`text-sm ${selected === "Yes" ? 'text-emerald-700' : 'text-slate-500'}`}>
+                Based on AI Analysis
+              </p>
             </div>
           </div>
 
-          {/* Navigation Tabs */}
-          <div className="border-b border-gray-200 mb-8">
-            <nav className="flex space-x-8">
-              {[
-                { id: 'overview', label: 'Performance Overview', icon: BarChart3 },
-                { id: 'feedback', label: 'Detailed Feedback', icon: FileText },
-                { id: 'questions', label: 'Question Analysis', icon: Lightbulb },
-              ].map((tab) => {
-                const IconComponent = tab.icon;
-                return (
-                  <button
-                    key={tab.id}
-                    onClick={() => setActiveTab(tab.id)}
-                    className={`flex items-center space-x-2 py-4 px-1 border-b-2 font-medium text-sm transition-colors ${
-                      activeTab === tab.id
-                        ? 'border-blue-600 text-blue-600'
-                        : 'border-transparent text-gray-500 hover:text-gray-700'
-                    }`}
-                  >
-                    <IconComponent className="w-4 h-4" />
-                    <span>{tab.label}</span>
-                  </button>
-                );
-              })}
-            </nav>
+          {/* Overall Rating */}
+          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+            <div className="flex justify-between items-start">
+              <div className="p-2 bg-blue-50 rounded-lg">
+                <Star className="w-6 h-6 text-blue-600" />
+              </div>
+              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Overall</span>
+            </div>
+            <div>
+              <div className="flex items-baseline gap-1">
+                <span className="text-3xl font-bold text-slate-900">{rating}</span>
+                <span className="text-slate-400 font-medium">/5</span>
+              </div>
+              <div className="flex gap-0.5 mt-2">
+                {[...Array(5)].map((_, i) => (
+                  <div key={i} className={`h-1.5 flex-1 rounded-full ${i < rating ? 'bg-blue-500' : 'bg-slate-100'}`} />
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Confidence */}
+          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+             <div className="flex justify-between items-start">
+              <div className="p-2 bg-purple-50 rounded-lg">
+                <TrendingUp className="w-6 h-6 text-purple-600" />
+              </div>
+              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Confidence</span>
+            </div>
+            <div>
+              <div className="flex items-baseline gap-1">
+                <span className="text-3xl font-bold text-slate-900">{confidencePercentage}%</span>
+              </div>
+              <div className="w-full bg-slate-100 h-1.5 rounded-full mt-3 overflow-hidden">
+                <div 
+                  className="bg-purple-600 h-full rounded-full transition-all duration-1000" 
+                  style={{ width: `${confidencePercentage}%` }}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Knowledge */}
+          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+             <div className="flex justify-between items-start">
+              <div className="p-2 bg-amber-50 rounded-lg">
+                <Brain className="w-6 h-6 text-amber-600" />
+              </div>
+              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Knowledge</span>
+            </div>
+            <div>
+              <div className="flex items-baseline gap-1">
+                <span className="text-3xl font-bold text-slate-900">{knowledge}</span>
+                <span className="text-slate-400 font-medium">/5</span>
+              </div>
+              <p className="text-sm text-slate-500 mt-1">Technical Accuracy</p>
+            </div>
+          </div>
+        </div>
+
+        {/* 3. Main Content Area */}
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm min-h-[600px] flex flex-col lg:flex-row overflow-hidden">
+          
+          {/* Sidebar Tabs (Desktop) / Top Tabs (Mobile) */}
+          <div className="lg:w-64 bg-slate-50 border-b lg:border-b-0 lg:border-r border-slate-200 p-2 lg:p-4 flex lg:flex-col gap-2 overflow-x-auto">
+            {[
+              { id: 'overview', label: 'Overview', icon: BarChart3 },
+              { id: 'feedback', label: 'AI Feedback', icon: FileText },
+              { id: 'questions', label: 'Q&A Analysis', icon: MessageSquare },
+            ].map((tab) => {
+              const Icon = tab.icon;
+              return (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-all whitespace-nowrap ${
+                    activeTab === tab.id 
+                      ? 'bg-white text-blue-700 shadow-sm ring-1 ring-slate-200' 
+                      : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100'
+                  }`}
+                >
+                  <Icon className={`w-4 h-4 ${activeTab === tab.id ? 'text-blue-600' : 'text-slate-400'}`} />
+                  {tab.label}
+                </button>
+              );
+            })}
+            
+            <div className="mt-auto hidden lg:block px-4 py-6">
+               <div className="p-4 bg-blue-50 rounded-xl border border-blue-100">
+                  <h4 className="font-bold text-blue-900 text-sm mb-2">Pro Tip</h4>
+                  <p className="text-xs text-blue-700/80 leading-relaxed">
+                    Review the "Q&A Analysis" to see specifically where your answer differed from the expected technical response.
+                  </p>
+               </div>
+            </div>
           </div>
 
           {/* Tab Content */}
-          <div className="min-h-[400px]">
-            {/* Overview Tab */}
+          <div className="flex-1 p-6 lg:p-10 overflow-y-auto max-h-[800px]">
+            
+            {/* OVERVIEW TAB */}
             {activeTab === 'overview' && (
-              <div className="space-y-8">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                  {/* Confidence Meter */}
-                  <div className="bg-gray-50 rounded-xl p-6 border border-gray-200">
-                    <div className="flex items-center space-x-3 mb-6">
-                      <TrendingUp className="w-6 h-6 text-blue-600" />
-                      <h3 className="text-lg font-semibold text-gray-900">Confidence Level</h3>
-                    </div>
-                    <div className="space-y-4">
-                      <div className="flex justify-between items-center">
-                        <span className="text-gray-600">Current Level</span>
-                        <span className={`text-lg font-bold ${getConfidenceColor(confidencePercentage)}`}>
-                          {confidencePercentage}%
-                        </span>
-                      </div>
-                      <div className="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
-                        <div 
-                          className={`h-3 rounded-full transition-all duration-2000 ${
-                            confidencePercentage >= 80 ? 'bg-gradient-to-r from-green-500 to-green-600' :
-                            confidencePercentage >= 60 ? 'bg-gradient-to-r from-amber-500 to-amber-600' :
-                            confidencePercentage >= 40 ? 'bg-gradient-to-r from-orange-500 to-orange-600' : 'bg-gradient-to-r from-red-500 to-red-600'
-                          }`}
-                          style={{ width: `${confidencePercentage}%` }}
-                        />
-                      </div>
-                      <div className="flex justify-between text-sm text-gray-500">
-                        <span>Low</span>
-                        <span>High</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Rating Breakdown */}
-                  <div className="bg-gray-50 rounded-xl p-6 border border-gray-200">
-                    <div className="flex items-center space-x-3 mb-6">
-                      <Star className="w-6 h-6 text-amber-500" />
-                      <h3 className="text-lg font-semibold text-gray-900">Rating Breakdown</h3>
-                    </div>
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between">
-                        <span className="text-gray-600">Overall Score</span>
-                        <div className="flex items-center space-x-2">
-                          <div className="flex space-x-1">
-                            {[...Array(5)].map((_, i) => (
-                              <Star
-                                key={i}
-                                className={`w-5 h-5 transition-all ${
-                                  i < rating ? getRatingColor(rating) : 'text-gray-300'
-                                }`}
-                                fill={i < rating ? 'currentColor' : 'none'}
-                              />
-                            ))}
-                          </div>
-                          <span className={`font-bold ${getRatingColor(rating)}`}>{rating}/5</span>
-                        </div>
-                      </div>
-                      
-                      {knowledge && (
-                        <div className="flex items-center justify-between">
-                          <span className="text-gray-600">Knowledge Depth</span>
-                          <div className="flex items-center space-x-2">
-                            <div className="flex space-x-1">
-                              {[...Array(5)].map((_, i) => (
-                                <Brain
-                                  key={i}
-                                  className={`w-5 h-5 transition-all ${
-                                    i < knowledge ? 'text-purple-500' : 'text-gray-300'
-                                  }`}
-                                  fill={i < knowledge ? 'currentColor' : 'none'}
-                                />
-                              ))}
-                            </div>
-                            <span className="font-bold text-purple-600">{knowledge}/5</span>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Session Information */}
-                <div className="bg-blue-50 rounded-xl p-6 border border-blue-200">
-                  <h3 className="text-lg font-semibold text-gray-900 mb-4">Session Information</h3>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-                    <div className="flex items-center space-x-3">
-                      <Calendar className="w-4 h-4 text-blue-600" />
-                      <div>
-                        <div className="text-gray-600">Date</div>
-                        <div className="text-gray-900 font-medium">{new Date(created_at).toLocaleDateString()}</div>
-                      </div>
-                    </div>
-                    <div className="flex items-center space-x-3">
-                      <Clock className="w-4 h-4 text-blue-600" />
-                      <div>
-                        <div className="text-gray-600">Time</div>
-                        <div className="text-gray-900 font-medium">{new Date(created_at).toLocaleTimeString()}</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* Feedback Tab */}
-            {activeTab === 'feedback' && (
-              <div className="bg-gray-50 rounded-xl p-8 border border-gray-200">
-                <div className="flex items-center space-x-3 mb-6">
-                  <FileText className="w-6 h-6 text-blue-600" />
-                  <h3 className="text-xl font-semibold text-gray-900">Detailed Feedback</h3>
-                </div>
-                <div className="prose prose-lg max-w-none bg-white rounded-xl p-6 border border-gray-200">
-                  <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                    {note || "No feedback provided."}
-                  </ReactMarkdown>
-                </div>
-              </div>
-            )}
-
-            {/* Question Analysis Tab */}
-            {activeTab === 'questions' && question_breakdown.length > 0 && (
-              <div className="space-y-6">
-                <div className="flex items-center space-x-3 mb-6">
-                  <Lightbulb className="w-6 h-6 text-amber-500" />
-                  <h3 className="text-xl font-semibold text-gray-900">Question Analysis</h3>
-                  <span className="bg-amber-100 text-amber-800 px-3 py-1 rounded-full text-sm font-medium">
-                    {question_breakdown.length} questions analyzed
-                  </span>
+              <div className="space-y-8 animate-in fade-in duration-300">
+                <div>
+                  <h2 className="text-xl font-bold text-slate-900 mb-2">Performance Summary</h2>
+                  <p className="text-slate-500">A high-level view of your interview metrics.</p>
                 </div>
                 
-                {question_breakdown.map((question, index) => (
-                  <div key={index} className="bg-gray-50 rounded-xl p-6 border border-gray-200">
-                    <div className="flex items-start space-x-4 mb-4">
-                      <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-blue-600 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
-                        <span className="text-white font-bold text-sm">{index + 1}</span>
+                {/* Visualizing Success Factors */}
+                <div className="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                   <h3 className="text-sm font-bold text-slate-900 mb-4 flex items-center gap-2">
+                     <Target className="w-4 h-4 text-blue-600" />
+                     Success Factors Visualized
+                   </h3>
+                   <div className="flex justify-center py-4">
+                     {/* Diagram Trigger: This helps the user visualize how the 3 metrics combine 
+                       to form a successful interview outcome.
+                     */}
+                     
+
+[Image of venn diagram showing intersection of Confidence, Knowledge, and Communication as Interview Success]
+
+                   </div>
+                   <p className="text-xs text-center text-slate-500 mt-2">
+                     Your score is a weighted average of these three key pillars.
+                   </p>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="bg-white p-5 rounded-xl border border-slate-200">
+                    <div className="flex items-center gap-3 mb-4">
+                      <Clock className="w-5 h-5 text-slate-400" />
+                      <h3 className="font-semibold text-slate-900">Session Metadata</h3>
+                    </div>
+                    <div className="space-y-3">
+                      <div className="flex justify-between text-sm py-2 border-b border-slate-100">
+                        <span className="text-slate-500">Session ID</span>
+                        <span className="font-mono text-slate-700">{review.session_id.substring(0,8)}...</span>
                       </div>
-                      <div className="flex-1">
-                        <h4 className="text-lg font-semibold text-gray-900 mb-4">{question.Question}</h4>
-                        
-                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-4">
-                          <div className="space-y-3">
-                            <div className="flex items-center space-x-2">
-                              <Target className="w-4 h-4 text-green-600" />
-                              <span className="text-green-600 font-semibold">Expected Answer</span>
-                            </div>
-                            <p className="text-gray-700 text-sm bg-white rounded-lg p-4 border border-gray-200">
-                              {question.ExpectedAnswer}
-                            </p>
-                          </div>
-
-                          <div className="space-y-3">
-                            <div className="flex items-center space-x-2">
-                              <Zap className="w-4 h-4 text-red-500" />
-                              <span className="text-red-500 font-semibold">Main Flaw</span>
-                            </div>
-                            <p className="text-gray-700 text-sm bg-white rounded-lg p-4 border border-gray-200">
-                              {question.MainFlaw}
-                            </p>
-                          </div>
-                        </div>
-
-                        <div className="bg-white rounded-lg p-4 border border-gray-200">
-                          <div className="flex items-center space-x-2 mb-2">
-                            <TrendingUp className="w-4 h-4 text-blue-500" />
-                            <span className="text-blue-500 font-semibold">Confidence & Behavior</span>
-                          </div>
-                          <p className="text-gray-700 text-sm">{question.ConfidenceBehavior}</p>
-                        </div>
+                      <div className="flex justify-between text-sm py-2 border-b border-slate-100">
+                        <span className="text-slate-500">Date</span>
+                        <span className="text-slate-700">{new Date(created_at).toLocaleDateString()}</span>
+                      </div>
+                      <div className="flex justify-between text-sm py-2 border-b border-slate-100">
+                        <span className="text-slate-500">Duration</span>
+                        <span className="text-slate-700">~15 Mins</span>
                       </div>
                     </div>
                   </div>
-                ))}
+
+                  <div className="bg-white p-5 rounded-xl border border-slate-200">
+                    <div className="flex items-center gap-3 mb-4">
+                      <BarChart3 className="w-5 h-5 text-slate-400" />
+                      <h3 className="font-semibold text-slate-900">Next Steps</h3>
+                    </div>
+                    <ul className="space-y-3">
+                      <li className="flex gap-3 text-sm text-slate-600">
+                        <div className="w-1.5 h-1.5 rounded-full bg-blue-500 mt-1.5" />
+                        Review the "Main Flaw" in Question 2.
+                      </li>
+                      <li className="flex gap-3 text-sm text-slate-600">
+                        <div className="w-1.5 h-1.5 rounded-full bg-blue-500 mt-1.5" />
+                        Improve confidence score by reducing pauses.
+                      </li>
+                      <li className="flex gap-3 text-sm text-slate-600">
+                        <div className="w-1.5 h-1.5 rounded-full bg-blue-500 mt-1.5" />
+                        Retake interview to validate improvements.
+                      </li>
+                    </ul>
+                  </div>
+                </div>
               </div>
             )}
+
+            {/* FEEDBACK TAB */}
+            {activeTab === 'feedback' && (
+              <div className="animate-in fade-in duration-300 max-w-3xl">
+                <div className="mb-6">
+                  <h2 className="text-xl font-bold text-slate-900 mb-2">AI Interviewer Feedback</h2>
+                  <p className="text-slate-500">Detailed notes on your overall performance and soft skills.</p>
+                </div>
+                
+                {/* Educational Context for Feedback */}
+                <div className="mb-8 bg-blue-50 p-4 rounded-lg border border-blue-100 flex gap-4">
+                  <div className="shrink-0">
+                     
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-bold text-blue-900">Structuring Your Answers</h4>
+                    <p className="text-xs text-blue-800 mt-1">
+                      The AI evaluates your responses based on clarity and structure. Use the diagram above to structure future answers using the Situation, Task, Action, Result (STAR) method.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="prose prose-slate prose-lg max-w-none">
+                  <div className="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm leading-relaxed">
+                    <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                      {note || "No textual feedback generated for this session."}
+                    </ReactMarkdown>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* QUESTIONS TAB */}
+            {activeTab === 'questions' && (
+              <div className="animate-in fade-in duration-300 space-y-8">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h2 className="text-xl font-bold text-slate-900 mb-1">Question Analysis</h2>
+                    <p className="text-slate-500">Deep dive into each response.</p>
+                  </div>
+                  <span className="bg-slate-100 text-slate-600 px-3 py-1 rounded-full text-xs font-bold border border-slate-200">
+                    {question_breakdown.length} Questions
+                  </span>
+                </div>
+
+                <div className="space-y-12">
+                  {question_breakdown.length === 0 ? (
+                    <div className="text-center py-20 bg-slate-50 rounded-2xl border border-dashed border-slate-200">
+                      <p className="text-slate-400">No question data available.</p>
+                    </div>
+                  ) : (
+                    question_breakdown.map((q, idx) => (
+                      <div key={idx} className="relative pl-8 md:pl-0">
+                        {/* Timeline Connector */}
+                        {idx !== question_breakdown.length - 1 && (
+                          <div className="absolute left-3.5 top-12 bottom-0 w-px bg-slate-200 md:hidden" />
+                        )}
+
+                        <div className="flex gap-4">
+                          {/* Number Badge */}
+                          <div className="hidden md:flex shrink-0 w-8 h-8 bg-slate-900 text-white rounded-lg items-center justify-center font-bold text-sm">
+                            {idx + 1}
+                          </div>
+
+                          <div className="flex-1 bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden group hover:border-blue-300 transition-colors">
+                            {/* Question Header */}
+                            <div className="bg-slate-50 px-6 py-4 border-b border-slate-100 flex items-start justify-between">
+                              <div>
+                                <span className="md:hidden text-xs font-bold text-blue-600 mb-1 block">Question {idx + 1}</span>
+                                <h3 className="font-semibold text-slate-900">{q.Question}</h3>
+                              </div>
+                              <ChevronRight className="w-5 h-5 text-slate-300 group-hover:text-blue-400" />
+                            </div>
+
+                            <div className="p-6 grid lg:grid-cols-2 gap-8">
+                              {/* Left: Critique */}
+                              <div className="space-y-6">
+                                <div>
+                                  <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 flex items-center gap-2">
+                                    <Zap className="w-3 h-3 text-red-500" />
+                                    Identified Flaw
+                                  </h4>
+                                  <p className="text-sm text-slate-700 bg-red-50 p-3 rounded-lg border border-red-100">
+                                    {q.MainFlaw}
+                                  </p>
+                                </div>
+                                <div>
+                                  <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 flex items-center gap-2">
+                                    <TrendingUp className="w-3 h-3 text-purple-500" />
+                                    Behavioral Note
+                                  </h4>
+                                  <p className="text-sm text-slate-600">
+                                    {q.ConfidenceBehavior}
+                                  </p>
+                                </div>
+                              </div>
+
+                              {/* Right: Ideal Answer */}
+                              <div className="bg-emerald-50/50 p-5 rounded-xl border border-emerald-100/50">
+                                <h4 className="text-xs font-bold text-emerald-700 uppercase tracking-wider mb-3 flex items-center gap-2">
+                                  <Target className="w-3 h-3" />
+                                  Ideal Response Strategy
+                                </h4>
+                                <p className="text-sm text-slate-700 leading-relaxed">
+                                  {q.ExpectedAnswer}
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    ))
+                  )}
+                </div>
+              </div>
+            )}
+            
           </div>
         </div>
 
-        {/* Action Buttons */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
-          <button
-            onClick={handleDownloadResults}
-            className="flex items-center justify-center space-x-2 px-6 py-4 bg-white border border-gray-300 rounded-xl hover:bg-gray-50 transition-colors"
-          >
-            <Download className="w-5 h-5 text-gray-600" />
-            <span className="text-gray-700 font-semibold">Download Results</span>
-          </button>
-          
-          <button
-            onClick={() => navigate('/conversation-history', { state: { session_id } })}
-            className="flex items-center justify-center space-x-2 px-6 py-4 bg-white border border-gray-300 rounded-xl hover:bg-gray-50 transition-colors"
-          >
-            <MessageSquare className="w-5 h-5 text-gray-600" />
-            <span className="text-gray-700 font-semibold">View Conversation</span>
-          </button>
-          
-          <button
-            onClick={() => navigate('/voice-chat')}
-            className="flex items-center justify-center space-x-2 px-6 py-4 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-xl hover:from-blue-700 hover:to-blue-800 transition-colors"
-          >
-            <RotateCcw className="w-5 h-5" />
-            <span className="font-semibold">New Interview</span>
-          </button>
-          
-          <button
-            onClick={() => navigate('/review-history')}
-            className="flex items-center justify-center space-x-2 px-6 py-4 bg-white border border-gray-300 rounded-xl hover:bg-gray-50 transition-colors"
-          >
-            <Home className="w-5 h-5 text-gray-600" />
-            <span className="text-gray-700 font-semibold">Back to Reviews</span>
-          </button>
+        {/* 4. Action Footer */}
+        <div className="mt-8 flex justify-end gap-4">
+           <button 
+             onClick={() => navigate('/conversation-history', { state: { session_id: review.session_id } })}
+             className="flex items-center gap-2 px-6 py-3 bg-white text-slate-600 border border-slate-200 hover:border-blue-300 hover:text-blue-600 font-semibold rounded-xl transition-all shadow-sm"
+           >
+             <MessageSquare className="w-4 h-4" />
+             View Full Transcript
+           </button>
         </div>
 
-        {/* Footer Info */}
-        <div className="bg-white rounded-2xl p-6 border border-gray-200 text-center">
-          <div className="flex items-center justify-center text-gray-500 text-sm space-x-2">
-            <Clock className="w-4 h-4" />
-            <span>Interview conducted on {new Date(created_at).toLocaleString()}</span>
-          </div>
-        </div>
-      </div>
+      </main>
     </div>
   );
 };

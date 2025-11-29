@@ -18,7 +18,9 @@ async def lifespan(app: FastAPI):
     await manager.shutdown()
     await shutdown()
     # await conn_manager.close()
-    
+
+# TODO-Complete next frontend
+# NOTE : This 
 
 app = FastAPI(
     lifespan=lifespan,

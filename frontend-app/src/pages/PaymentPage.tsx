@@ -1,10 +1,22 @@
 // src/pages/PaymentPage.tsx
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Check, Crown, Zap, Building, Star, Shield, Clock, HelpCircle, ArrowLeft } from 'lucide-react';
+import { 
+  Check, 
+  Crown, 
+  Zap, 
+  Building, 
+  Star, 
+  Shield, 
+  Clock, 
+  HelpCircle, 
+  ArrowLeft,
+  CheckCircle2,
+  X
+} from 'lucide-react';
 import RazorpayPayment from '../components/Razorpay';
 
-// Type definitions
+// Type definitions remain the same
 interface PlanFeature {
   icon: React.ComponentType<any>;
   title: string;
@@ -41,20 +53,18 @@ const PaymentPage: React.FC = () => {
       name: 'Starter',
       price: '0',
       duration: 'forever',
-      description: 'Essential features to get started',
+      description: 'Perfect for exploring the platform.',
       icon: Star,
       popular: false,
       features: [
-        '3 AI Mock Interviews per month',
+        '3 AI Mock Interviews / month',
         'Basic interview feedback',
         'Standard response time',
         'Community support',
-        'Limited session history'
       ],
       limitations: [
         'No resume generator',
         'No advanced analytics',
-        'No priority support'
       ],
       buttonText: 'Current Plan',
       buttonVariant: 'outline'
@@ -64,21 +74,21 @@ const PaymentPage: React.FC = () => {
       name: 'Professional',
       price: '499',
       duration: 'month',
-      description: 'Complete career preparation toolkit',
+      description: 'The complete toolkit for serious job seekers.',
       icon: Crown,
       popular: true,
       features: [
         'Unlimited AI Mock Interviews',
-        'Advanced resume generator',
-        'Detailed performance analytics',
-        'Priority email support',
-        'Interview recording & playback',
-        'Custom interview questions',
-        'Export session reports',
-        '7-day free trial'
+        'Advanced Resume Generator',
+        'Deep Performance Analytics',
+        'Priority Email Support',
+        'Interview Recording & Playback',
+        'Custom Question Bank',
+        'Exportable Session Reports',
+        '7-day Free Trial Included'
       ],
       limitations: [],
-      buttonText: 'Upgrade to Professional',
+      buttonText: 'Start 7-Day Free Trial',
       buttonVariant: 'primary'
     },
     {
@@ -86,18 +96,16 @@ const PaymentPage: React.FC = () => {
       name: 'Enterprise',
       price: 'Custom',
       duration: 'month',
-      description: 'For organizations and institutions',
+      description: 'For universities and large organizations.',
       icon: Building,
       popular: false,
       features: [
-        'All Professional features',
-        'Multiple user accounts',
-        'Custom branding options',
-        'Dedicated account manager',
-        'SLA guarantee',
-        'Advanced analytics dashboard',
-        'API access',
-        'Training & onboarding'
+        'Everything in Professional',
+        'Multi-user Management',
+        'Custom Branding & White-label',
+        'Dedicated Success Manager',
+        'SLA Guarantee',
+        'API Access',
       ],
       limitations: [],
       buttonText: 'Contact Sales',
@@ -109,37 +117,37 @@ const PaymentPage: React.FC = () => {
   const benefits: PlanFeature[] = [
     {
       icon: Zap,
-      title: 'Increase Interview Success',
-      description: 'Users report 85% higher confidence and better performance in real interviews'
+      title: 'Accelerated Growth',
+      description: 'Users report 85% higher confidence and 2x faster placement rates.'
     },
     {
       icon: Shield,
-      title: 'Enterprise-Grade Security',
-      description: 'Your data is encrypted and protected with industry-standard security measures'
+      title: 'Bank-Grade Security',
+      description: 'Your data is encrypted end-to-end with enterprise security standards.'
     },
     {
       icon: Clock,
-      title: 'Available 24/7',
-      description: 'Practice on your schedule with instant access to all features'
+      title: 'Practice Anytime',
+      description: '24/7 availability means you prepare on your schedule, not ours.'
     }
   ];
 
   const faqs: FAQItem[] = [
     {
       question: 'Can I cancel my subscription anytime?',
-      answer: 'Yes, you can cancel your Professional subscription at any time. You will maintain access through the end of your current billing period.'
+      answer: 'Absolutely. You can cancel your Professional subscription at any time from your dashboard. You will maintain access through the end of your current billing period.'
     },
     {
-      question: 'Is there a free trial available?',
-      answer: 'Yes, the Professional plan includes a 7-day free trial. No credit card is required to start your trial period.'
+      question: 'Is the 7-day trial really free?',
+      answer: 'Yes. You will not be charged if you cancel within the 7-day window. It is a risk-free way to experience the full power of the platform.'
     },
     {
-      question: 'What payment methods do you accept?',
-      answer: 'We accept all major credit cards, debit cards, UPI, and net banking through our secure Razorpay integration.'
+      question: 'What happens to my data if I downgrade?',
+      answer: 'Your data is safe. If you downgrade to free, you simply lose access to premium features like advanced analytics, but your history is preserved.'
     },
     {
-      question: 'Can I upgrade from Starter to Professional later?',
-      answer: 'Yes, you can upgrade to Professional at any time. Your billing will be prorated based on your current subscription cycle.'
+      question: 'Do you offer student discounts?',
+      answer: 'We often run special promotions for students. Contact our support team with your student ID for current offers.'
     }
   ];
 
@@ -153,237 +161,226 @@ const PaymentPage: React.FC = () => {
 
   const handlePaymentSuccess = (): void => {
     setShowPayment(false);
+    // Add toast or redirect logic here
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-blue-400 py-8 px-4 sm:px-6 lg:px-8">
-      {/* Header */}
-      <div className="max-w-7xl mx-auto mb-16">
-        <Link 
-          to="/" 
-          className="inline-flex items-center text-sm font-medium text-blue-600 hover:text-blue-700 mb-8 transition-colors"
-        >
-          <ArrowLeft className="w-4 h-4 mr-2" />
-          Back to Dashboard
-        </Link>
-        
-        <div className="text-center">
-          <div className="inline-flex items-center bg-blue-100 text-blue-700 px-4 py-2 rounded-lg text-sm font-medium mb-6">
-            <Zap className="w-4 h-4 mr-2" />
-            Upgrade Your Career Preparation
-          </div>
+    <div className="min-h-screen bg-slate-50 font-sans">
+      {/* Dark Header Section */}
+      <div className="relative bg-slate-900 pt-16 pb-32 lg:pt-24 lg:pb-48 overflow-hidden">
+        {/* Abstract Background shapes */}
+        <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0 opacity-20">
+          <div className="absolute top-0 left-1/4 w-96 h-96 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl animate-blob"></div>
+          <div className="absolute top-0 right-1/4 w-96 h-96 bg-indigo-500 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-2000"></div>
+        </div>
+
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <Link 
+            to="/" 
+            className="inline-flex items-center text-slate-400 hover:text-white mb-8 transition-colors text-sm font-medium"
+          >
+            <ArrowLeft className="w-4 h-4 mr-2" />
+            Back to Dashboard
+          </Link>
           
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-            Choose Your Plan
+          <h1 className="text-4xl md:text-5xl font-extrabold text-white tracking-tight mb-6">
+            Invest in your <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-400">Future Career</span>
           </h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Select the plan that best fits your career preparation needs. 
-            <span className="font-semibold text-blue-600"> Start with a 7-day free trial.</span>
+          <p className="max-w-2xl mx-auto text-xl text-slate-300">
+            Choose the plan that fits your ambition. Unlock unlimited mock interviews and advanced analytics to land your dream job.
           </p>
         </div>
       </div>
 
-      {/* Pricing Cards */}
-      <div className="max-w-7xl mx-auto grid md:grid-cols-3 gap-6 mb-20">
-        {plans.map((plan) => {
-          const IconComponent = plan.icon;
-          const isSelected = selectedPlan === plan.id;
-          
-          return (
-            <div
-              key={plan.id}
-              className={`relative bg-white rounded-xl p-6 border transition-all duration-200 ${
-                plan.popular
-                  ? 'border-blue-500 shadow-lg'
-                  : 'border-gray-200 shadow-sm'
-              } ${isSelected ? 'ring-2 ring-blue-500' : 'hover:shadow-md'}`}
-            >
-              {/* Popular Badge */}
-              {plan.popular && (
-                <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
-                  <div className="bg-blue-600 text-white px-4 py-1 rounded-full text-xs font-semibold whitespace-nowrap">
-                    RECOMMENDED
+      {/* Pricing Cards Container (Floating overlap) */}
+      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-24 lg:-mt-32">
+        <div className="grid md:grid-cols-3 gap-8">
+          {plans.map((plan) => {
+            const isPro = plan.id === 'pro';
+            const Icon = plan.icon;
+            
+            return (
+              <div
+                key={plan.id}
+                className={`
+                  relative flex flex-col rounded-2xl transition-all duration-300
+                  ${isPro 
+                    ? 'bg-white shadow-2xl scale-105 border-2 border-indigo-500 z-10' 
+                    : 'bg-white/95 shadow-xl border border-slate-200 hover:border-blue-300 backdrop-blur-sm'
+                  }
+                `}
+              >
+                {isPro && (
+                  <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                    <span className="bg-gradient-to-r from-indigo-600 to-blue-600 text-white px-4 py-1 rounded-full text-xs font-bold tracking-wide shadow-lg uppercase">
+                      Most Popular
+                    </span>
                   </div>
-                </div>
-              )}
+                )}
 
-              {/* Coming Soon Badge */}
-              {plan.comingSoon && (
-                <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
-                  <div className="bg-gray-500 text-white px-4 py-1 rounded-full text-xs font-semibold whitespace-nowrap">
-                    COMING SOON
+                <div className="p-8 flex-grow">
+                  <div className="flex items-center justify-between mb-4">
+                    <div className={`p-3 rounded-xl ${isPro ? 'bg-indigo-50 text-indigo-600' : 'bg-slate-50 text-slate-500'}`}>
+                      <Icon className="w-6 h-6" />
+                    </div>
+                    {plan.comingSoon && (
+                      <span className="bg-slate-100 text-slate-600 text-xs font-semibold px-2.5 py-0.5 rounded-full">
+                        Coming Soon
+                      </span>
+                    )}
                   </div>
-                </div>
-              )}
 
-              <div className="text-center mb-6">
-                <div className="flex items-center justify-center mb-4">
-                  <div className={`p-3 rounded-lg ${
-                    plan.popular ? 'bg-blue-100 text-blue-600' : 'bg-gray-100 text-gray-600'
-                  }`}>
-                    <IconComponent className="w-6 h-6" />
+                  <h3 className="text-xl font-bold text-slate-900 mb-2">{plan.name}</h3>
+                  <p className="text-slate-500 text-sm mb-6 h-10">{plan.description}</p>
+
+                  <div className="flex items-baseline mb-8">
+                    {plan.price !== 'Custom' && <span className="text-3xl font-bold text-slate-900">₹</span>}
+                    <span className="text-5xl font-extrabold text-slate-900 tracking-tight">{plan.price}</span>
+                    {plan.price !== 'Custom' && <span className="text-slate-500 ml-2 font-medium">/{plan.duration}</span>}
                   </div>
+
+                  <ul className="space-y-4 mb-8">
+                    {plan.features.map((feature, i) => (
+                      <li key={i} className="flex items-start">
+                        <CheckCircle2 className={`w-5 h-5 mr-3 flex-shrink-0 ${isPro ? 'text-indigo-500' : 'text-slate-400'}`} />
+                        <span className="text-slate-700 text-sm">{feature}</span>
+                      </li>
+                    ))}
+                    {plan.limitations.map((limitation, i) => (
+                      <li key={i} className="flex items-start opacity-50">
+                        <X className="w-5 h-5 mr-3 flex-shrink-0 text-slate-300" />
+                        <span className="text-slate-500 text-sm line-through decoration-slate-300">{limitation}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">{plan.name}</h3>
-                <p className="text-gray-600 text-sm mb-4">{plan.description}</p>
-                
-                <div className="flex items-baseline justify-center mb-2">
-                  <span className="text-3xl font-bold text-gray-900">₹{plan.price}</span>
-                  {plan.price !== 'Custom' && (
-                    <span className="text-gray-500 ml-1 text-sm">/{plan.duration}</span>
+
+                <div className="p-8 pt-0 mt-auto">
+                  <button
+                    onClick={() => handleUpgradeClick(plan.id)}
+                    disabled={plan.comingSoon || plan.id === 'free'}
+                    className={`
+                      w-full py-4 px-6 rounded-xl font-semibold text-sm transition-all duration-200 transform hover:-translate-y-1
+                      ${isPro
+                        ? 'bg-indigo-600 text-white hover:bg-indigo-700 shadow-lg hover:shadow-indigo-500/30'
+                        : 'bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200'
+                      }
+                      ${(plan.comingSoon || plan.id === 'free') ? 'opacity-50 cursor-not-allowed hover:transform-none' : ''}
+                    `}
+                  >
+                    {plan.buttonText}
+                  </button>
+                  {isPro && (
+                    <p className="text-center text-xs text-slate-400 mt-3 font-medium">
+                      No credit card charge until trial ends
+                    </p>
                   )}
                 </div>
-                
-                {plan.price === '0' && (
-                  <div className="text-green-600 font-medium text-sm">No credit card required</div>
-                )}
-                
-                {plan.price !== '0' && plan.price !== 'Custom' && (
-                  <div className="text-gray-500 text-sm">Approx. ₹16.63 per day</div>
-                )}
-              </div>
-
-              {/* Features */}
-              <ul className="space-y-3 mb-6">
-                {plan.features.map((feature, index) => (
-                  <li key={index} className="flex items-start">
-                    <Check className="w-4 h-4 text-green-500 mr-3 mt-0.5 flex-shrink-0" />
-                    <span className="text-gray-700 text-sm">{feature}</span>
-                  </li>
-                ))}
-                
-                {plan.limitations.map((limitation, index) => (
-                  <li key={index} className="flex items-start opacity-50">
-                    <div className="w-4 h-4 mr-3 mt-0.5 flex-shrink-0 flex items-center justify-center">
-                      <div className="w-1.5 h-1.5 bg-gray-400 rounded-full" />
-                    </div>
-                    <span className="text-gray-500 text-sm">{limitation}</span>
-                  </li>
-                ))}
-              </ul>
-
-              {/* Action Button */}
-              <button
-                onClick={() => handleUpgradeClick(plan.id)}
-                disabled={plan.comingSoon || plan.id === 'free'}
-                className={`w-full py-3 px-4 rounded-lg font-semibold text-sm transition-colors ${
-                  plan.buttonVariant === 'primary'
-                    ? 'bg-blue-600 hover:bg-blue-700 text-white shadow-sm'
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200 border border-gray-300'
-                } ${
-                  plan.comingSoon || plan.id === 'free'
-                    ? 'opacity-50 cursor-not-allowed'
-                    : ''
-                }`}
-              >
-                {plan.buttonText}
-              </button>
-            </div>
-          );
-        })}
-      </div>
-
-      {/* Payment Modal */}
-      {showPayment && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-xl max-w-md w-full p-6 shadow-lg">
-            <div className="flex justify-between items-center mb-6">
-              <h3 className="text-lg font-semibold text-gray-900">Complete Your Purchase</h3>
-              <button
-                onClick={() => setShowPayment(false)}
-                className="text-gray-400 hover:text-gray-600 text-xl"
-              >
-                ×
-              </button>
-            </div>
-            
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
-              <div className="flex items-center justify-between mb-2">
-                <span className="font-semibold text-blue-900">Professional Plan</span>
-                <span className="font-bold text-blue-900">₹499/month</span>
-              </div>
-              <p className="text-blue-700 text-sm">7-day free trial • Cancel anytime</p>
-            </div>
-
-            <RazorpayPayment 
-              amount={499}
-              onSuccess={handlePaymentSuccess}
-              onClose={() => setShowPayment(false)}
-            />
-          </div>
-        </div>
-      )}
-
-      {/* Benefits Section */}
-      <div className="max-w-7xl mx-auto mb-16">
-        <h2 className="text-2xl font-bold text-center text-gray-900 mb-8">
-          Why Choose CareerPrep Professional
-        </h2>
-        <div className="grid md:grid-cols-3 gap-6">
-          {benefits.map((benefit, index) => {
-            const IconComponent = benefit.icon;
-            return (
-              <div key={index} className="text-center bg-white rounded-lg p-6 border border-gray-200">
-                <div className="bg-blue-100 text-blue-600 w-12 h-12 rounded-lg flex items-center justify-center mx-auto mb-4">
-                  <IconComponent className="w-6 h-6" />
-                </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                  {benefit.title}
-                </h3>
-                <p className="text-gray-600 text-sm leading-relaxed">
-                  {benefit.description}
-                </p>
               </div>
             );
           })}
         </div>
       </div>
 
-      {/* FAQ Section */}
-      <div className="max-w-4xl mx-auto mb-16">
-        <h2 className="text-2xl font-bold text-center text-gray-900 mb-8">
-          Frequently Asked Questions
-        </h2>
-        <div className="space-y-4">
-          {faqs.map((faq, index) => (
-            <div key={index} className="bg-white rounded-lg p-6 border border-gray-200">
-              <div className="flex items-start">
-                <HelpCircle className="w-5 h-5 text-blue-500 mr-4 mt-0.5 flex-shrink-0" />
-                <div>
-                  <h3 className="text-base font-semibold text-gray-900 mb-2">
-                    {faq.question}
-                  </h3>
-                  <p className="text-gray-600 text-sm leading-relaxed">
-                    {faq.answer}
-                  </p>
+      {/* Social Proof / Benefits */}
+      <div className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-3 gap-12">
+            {benefits.map((benefit, index) => {
+              const Icon = benefit.icon;
+              return (
+                <div key={index} className="flex flex-col items-center text-center">
+                  <div className="bg-blue-50 text-blue-600 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 shadow-sm">
+                    <Icon className="w-8 h-8" />
+                  </div>
+                  <h3 className="text-lg font-bold text-slate-900 mb-3">{benefit.title}</h3>
+                  <p className="text-slate-600 leading-relaxed max-w-xs">{benefit.description}</p>
                 </div>
-              </div>
-            </div>
-          ))}
+              );
+            })}
+          </div>
         </div>
       </div>
 
-      {/* Bottom CTA */}
-      <div className="max-w-4xl mx-auto text-center">
-        <div className="bg-blue-600 rounded-xl p-8 text-white">
-          <h3 className="text-xl font-bold mb-3">
-            Ready to Advance Your Career?
-          </h3>
-          <p className="text-blue-100 mb-6 text-sm">
-            Join professionals who have accelerated their job search with CareerPrep
-          </p>
-          <button
-            onClick={() => handleUpgradeClick('pro')}
-            className="bg-white text-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-50 transition-colors shadow-sm"
-          >
-            Start 7-Day Free Trial
-          </button>
-          <p className="text-blue-200 text-xs mt-3">
-            No credit card required • Cancel anytime
-          </p>
+      {/* FAQ Section */}
+      <div className="py-20 bg-slate-50 border-t border-slate-200">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-bold text-center text-slate-900 mb-12">Frequently Asked Questions</h2>
+          <div className="space-y-6">
+            {faqs.map((faq, index) => (
+              <div key={index} className="bg-white rounded-xl p-6 shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+                <div className="flex items-start">
+                  <div className="bg-indigo-50 rounded-lg p-2 mr-4 flex-shrink-0">
+                    <HelpCircle className="w-5 h-5 text-indigo-600" />
+                  </div>
+                  <div>
+                    <h3 className="text-base font-bold text-slate-900 mb-2">{faq.question}</h3>
+                    <p className="text-slate-600 text-sm leading-relaxed">{faq.answer}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+          
+          <div className="mt-16 text-center">
+             <p className="text-slate-600 mb-4">Still have questions?</p>
+             <a href="mailto:support@careerprep.com" className="text-indigo-600 font-semibold hover:text-indigo-700 hover:underline">
+               Contact our support team
+             </a>
+          </div>
         </div>
       </div>
+
+      {/* Payment Modal Overlay */}
+      {showPayment && (
+        <div className="fixed inset-0 z-50 overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+          <div className="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            {/* Backdrop */}
+            <div 
+              className="fixed inset-0 bg-slate-900 bg-opacity-75 transition-opacity backdrop-blur-sm" 
+              aria-hidden="true"
+              onClick={() => setShowPayment(false)}
+            ></div>
+
+            {/* Modal Panel */}
+            <span className="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+            <div className="inline-block align-bottom bg-white rounded-2xl text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-md w-full">
+              <div className="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                <div className="flex justify-between items-center mb-6">
+                  <h3 className="text-xl font-bold text-slate-900" id="modal-title">Upgrade to Pro</h3>
+                  <button onClick={() => setShowPayment(false)} className="text-slate-400 hover:text-slate-500 transition-colors">
+                    <span className="sr-only">Close</span>
+                    <X className="w-6 h-6" />
+                  </button>
+                </div>
+
+                <div className="bg-indigo-50 border border-indigo-100 rounded-xl p-4 mb-8">
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-sm font-medium text-indigo-900">Professional Plan</span>
+                    <span className="text-lg font-bold text-indigo-700">₹499<span className="text-xs font-normal text-indigo-500">/mo</span></span>
+                  </div>
+                  <div className="flex items-center text-indigo-700 text-xs mt-2">
+                    <Clock className="w-3 h-3 mr-1" />
+                    7-day free trial ending on {new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toLocaleDateString()}
+                  </div>
+                </div>
+
+                <div className="mt-4">
+                   <RazorpayPayment 
+                     amount={499}
+                     onSuccess={handlePaymentSuccess}
+                     onClose={() => setShowPayment(false)}
+                   />
+                </div>
+                
+                <p className="mt-4 text-center text-xs text-slate-400">
+                  Secured by Razorpay. 128-bit SSL Encrypted.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

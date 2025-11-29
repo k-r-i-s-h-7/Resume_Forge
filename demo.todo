@@ -1,0 +1,53 @@
+Projects: 
+    □ Habit Tracker App:
+        □ Build backend routes in Flask @2h
+        □ Connect routes in React Native @1h
+        □ Add graph for progress tracking @30m
+
+    □ AI Code Editor Agent:
+        □ File reader tool @45m
+        □ Code writer tool @50m
+        □ Agent evaluation flow @35m
+
+    □ Pharmacy App:
+        □ Add medicine search component in React @40m
+        □ Connect Express backend route @20m
+        □ UI polish with Tailwind @20m
+
+    □ Web3 Learning:
+        □ Smart contract basics @30m
+        □ Wallet connection flow @40m
+
+    Nested: (3)
+    □ Parent Task
+        □ Subtask 1
+            □ Subtask 1.1
+            □ Subtask 1.2
+        □ Subtask 2
+    □ Another Parent
+
+Todos: 
+
+
+    New:
+    □ Press Cmd/Ctrl+Enter to add a new todo
+
+    Done:
+        ✔ Done @done(25-11-28 15:16)
+        ✔ Press it again to undo the action
+
+    Cancelled:
+        ✘ Press Alt+C to mark a todo as cancelled  
+        ✘ Press it again to undo the action
+
+    Tagging: 
+        □ You can add tags using the @ symbol, like this @learning  
+        □ Customizable tags: @critical @high @low @today  
+        □ Multiple tags are allowed @backend @react @urgent
+
+    Timekeeping:
+        ✔ Completed todos can show a timestamp @done(2025-11-28 15:45)
+        ☐ Press Alt+S to mark a todo as started @started(2025-11-28 11:20)
+        □ Now it will show elapsed time @started(2025-11-28 12:10) @done(2025-11-28 14:40) @lasted(2h30m)
+        □ You can provide time estimates @1h30m
+        □ Natural langu

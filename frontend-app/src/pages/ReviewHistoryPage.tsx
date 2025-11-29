@@ -1,46 +1,20 @@
 // src/pages/ReviewHistoryPage.tsx
 import React, { useState, useEffect } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/utils/SupabaseClient';
 import {
-  Calendar,
-  Clock,
-  Star,
-  TrendingUp,
-  Brain,
-  Trophy,
-  XCircle,
-  ChevronRight,
-  Search,
-  Filter,
-  Loader,
-  AlertCircle,
-  Crown,
-  CheckCircle,
-  Users,
-  Award,
-  Shield,
-  BarChart3,
-  PieChart,
-  TrendingUp as TrendingUpIcon,
-  Target
+  Calendar, Star, TrendingUp, Brain, Trophy,
+  ChevronRight, Search, Filter, Loader2,
+  AlertCircle, Crown, CheckCircle2, BarChart3,
+  ArrowUpRight, LayoutDashboard,
+  PieChart as PieIcon, Activity
 } from 'lucide-react';
 
 // Import chart components
 import {
-  LineChart,
-  Line,
-  BarChart,
-  Bar,
-  PieChart as RechartsPieChart,
-  Pie,
-  Cell,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
+  LineChart, Line, BarChart, Bar, PieChart as RechartsPieChart,
+  Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend,
   ResponsiveContainer
 } from 'recharts';
 
@@ -62,9 +36,9 @@ const ReviewHistoryPage: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [filterSelected, setFilterSelected] = useState<'all' | 'selected' | 'not-selected'>('all');
   const [activeChart, setActiveChart] = useState<'progress' | 'distribution' | 'comparison'>('progress');
+  
   const auth = useAuth();
   const navigate = useNavigate();
-  const serverUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
 
   useEffect(() => {
     fetchReviews();
@@ -73,26 +47,16 @@ const ReviewHistoryPage: React.FC = () => {
   const fetchReviews = async () => {
     try {
       const userid = auth.user?.id;
-      if (!userid) {
-        throw new Error('User not authenticated');
-      }
+      if (!userid) throw new Error('User not authenticated');
 
-      // Fetch reviews directly from Supabase
       const { data, error } = await supabase
-        .from('inter_review')        // just a string, no generic
+        .from('inter_review')
         .select('*')
         .eq('user_id', userid)
         .order('created_at', { ascending: false });
 
-      if (error) {
-        console.error('Error fetching reviews:', error.message);
-        setError(error.message);
-        return;
-      }
-
-      // Cast to Review[] safely
-      const reviewsData: Review[] = (data ?? []) as Review[];
-      setReviews(reviewsData);
+      if (error) throw error;
+      setReviews((data ?? []) as Review[]);
     } catch (err: any) {
       console.error('Error fetching reviews:', err);
       setError(err.message || 'Failed to load reviews');
@@ -100,612 +64,369 @@ const ReviewHistoryPage: React.FC = () => {
       setLoading(false);
     }
   };
-  // Chart Data Calculations
+
+  // --- Data Processors (Kept the same) ---
   const getProgressChartData = () => {
-    return reviews
+    return [...reviews]
       .sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime())
       .map((review, index) => ({
-        session: `Session ${index + 1}`,
-        date: new Date(review.created_at).toLocaleDateString(),
-        rating: review.rating,
+        session: `S${index + 1}`,
+        date: new Date(review.created_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }),
+        rating: review.rating * 20, // Scale to 100
         confidence: Math.round((review.confidence / 5) * 100),
         knowledge: review.knowledge ? (review.knowledge / 5) * 100 : null,
-        timestamp: new Date(review.created_at).getTime()
       }));
   };
 
-  const getRatingDistributionData = () => {
-    const distribution = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
-    reviews.forEach(review => {
-      distribution[review.rating as keyof typeof distribution]++;
-    });
-
-    return Object.entries(distribution).map(([rating, count]) => ({
-      rating: `${rating} Star${rating !== '1' ? 's' : ''}`,
-      count,
-      percentage: Math.round((count / reviews.length) * 100)
-    }));
-  };
-
   const getMetricComparisonData = () => {
-    const avgRating = reviews.reduce((acc, review) => acc + review.rating, 0) / reviews.length;
-    const avgConfidence = (reviews.reduce((acc, review) => acc + review.confidence, 0) / reviews.length);
-    const avgKnowledge = reviews.reduce((acc, review) => acc + (review.knowledge || 0), 0) / reviews.length;
+    if (reviews.length === 0) return [];
+    const avgRating = reviews.reduce((acc, r) => acc + r.rating, 0) / reviews.length;
+    const avgConfidence = reviews.reduce((acc, r) => acc + r.confidence, 0) / reviews.length;
+    const avgKnowledge = reviews.reduce((acc, r) => acc + (r.knowledge || 0), 0) / reviews.length;
 
     return [
-      { metric: 'Rating', value: avgRating * 20, target: 80, color: '#3b82f6' },
-      { metric: 'Confidence', value: avgConfidence, target: 75, color: '#10b981' },
-      { metric: 'Knowledge', value: avgKnowledge, target: 70, color: '#8b5cf6' }
+      { metric: 'Rating', value: Math.round(avgRating * 20), target: 80, color: '#3b82f6' },
+      { metric: 'Confidence', value: Math.round(avgConfidence * 20), target: 75, color: '#0ea5e9' }, // Changed to sky blue
+      { metric: 'Knowledge', value: Math.round(avgKnowledge * 20), target: 70, color: '#6366f1' }  // Changed to indigo blue
     ];
   };
 
   const getSelectionData = () => {
     const selected = reviews.filter(review => review.selected === "Yes").length;
     const notSelected = reviews.length - selected;
-
     return [
-      { name: 'Selected', value: selected, color: '#10b981' },
-      { name: 'Not Selected', value: notSelected, color: '#ef4444' }
+      { name: 'Selected', value: selected, color: '#3b82f6' }, // Blue for positive
+      { name: 'Not Selected', value: notSelected, color: '#94a3b8' } // Slate for negative
     ];
   };
 
-  // Helper functions
-  const getRatingColor = (rating: number) => {
-    if (rating >= 4) return 'text-green-600';
-    if (rating >= 3) return 'text-amber-500';
-    if (rating >= 2) return 'text-orange-500';
-    return 'text-red-500';
-  };
-
-  const getConfidenceColor = (confidence: number) => {
-    const percentage = Math.round((confidence / 5) * 100);
-    if (percentage >= 80) return 'text-green-600';
-    if (percentage >= 60) return 'text-amber-500';
-    if (percentage >= 40) return 'text-orange-500';
-    return 'text-red-500';
-  };
-
-  const getSafeFeedback = (review: Review): string => {
-    return review.note || 'No feedback available for this interview.';
-  };
-
-  const getSafeSessionId = (review: Review): string => {
-    return review.session_id || `session-${Math.random().toString(36).substr(2, 9)}`;
+  // --- Helper Functions ---
+  const getReviewStats = () => {
+    if (reviews.length === 0) return { avgRating: 0, avgConf: 0, selectedCount: 0 };
+    return {
+      avgRating: (reviews.reduce((acc, r) => acc + r.rating, 0) / reviews.length).toFixed(1),
+      avgConf: Math.round((reviews.reduce((acc, r) => acc + r.confidence, 0) / reviews.length / 5) * 100),
+      selectedCount: reviews.filter(r => r.selected === "Yes").length
+    };
   };
 
   const filteredReviews = reviews.filter(review => {
-    const safeFeedback = getSafeFeedback(review).toLowerCase();
-    const safeSessionId = getSafeSessionId(review).toLowerCase();
-    const searchTermLower = searchTerm.toLowerCase();
-
-    const matchesSearch = safeFeedback.includes(searchTermLower) ||
-      safeSessionId.includes(searchTermLower);
-
+    const matchesSearch = (review.note || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
+      review.session_id.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesFilter = filterSelected === 'all' ||
-      (filterSelected === 'selected' && review.selected) ||
-      (filterSelected === 'not-selected' && !review.selected);
-
+      (filterSelected === 'selected' && review.selected === "Yes") ||
+      (filterSelected === 'not-selected' && review.selected !== "Yes");
     return matchesSearch && matchesFilter;
   });
 
-  const handleReviewClick = (review: Review) => {
-    navigate('/review-detail', { state: { review } });
-  };
-
-  // Stats calculations
-  const stats = [
-    {
-      value: reviews.length.toString(),
-      label: 'Total Interviews',
-      icon: Users,
-      change: '+12%',
-      trend: 'up'
-    },
-    {
-      value: `${(reviews.reduce((acc, review) => acc + review.rating, 0) / (reviews.length || 1)).toFixed(1)}/5`,
-      label: 'Avg Rating',
-      icon: Award,
-      change: '+0.3',
-      trend: 'up'
-    },
-    {
-      value: `${Math.round((reviews.reduce((acc, review) => acc + review.confidence, 0) / (reviews.length || 1) / 5) * 100)}%`,
-      label: 'Avg Confidence',
-      icon: TrendingUpIcon,
-      change: '+5%',
-      trend: 'up'
-    },
-    {
-      value: `${reviews.filter(r => r.selected === "Yes").length}`,
-      label: 'Selected',
-      icon: Shield,
-      change: '+2',
-      trend: 'up'
-    }
-  ];
-
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-blue-400 flex items-center justify-center p-6">
-        <div className="bg-white rounded-2xl p-10 max-w-md w-full border border-gray-200 shadow-lg text-center">
-          <Loader className="w-16 h-16 text-blue-600 mx-auto mb-6 animate-spin" />
-          <h2 className="text-gray-900 text-2xl font-bold mb-4">Loading Reviews</h2>
-          <p className="text-gray-600 text-lg">Please wait while we fetch your interview history...</p>
-        </div>
+  // --- Render Loading/Error ---
+  if (loading) return (
+    <div className="min-h-screen bg-blue-50/50 flex items-center justify-center">
+      <div className="flex flex-col items-center gap-4">
+        <Loader2 className="w-10 h-10 text-blue-600 animate-spin" />
+        <p className="text-blue-900 font-medium">Loading your analytics...</p>
       </div>
-    );
-  }
+    </div>
+  );
 
-  if (error) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-blue-400 flex items-center justify-center p-6">
-        <div className="bg-white rounded-2xl p-10 max-w-md w-full border border-red-200 shadow-lg text-center">
-          <AlertCircle className="w-16 h-16 text-red-500 mx-auto mb-6" />
-          <h2 className="text-gray-900 text-2xl font-bold mb-4">Error Loading Reviews</h2>
-          <p className="text-gray-600 text-lg mb-8">{error}</p>
-          <button
-            onClick={fetchReviews}
-            className="w-full py-4 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white rounded-xl font-semibold transition-all duration-300 shadow-md"
-          >
-            Try Again
-          </button>
-        </div>
+  if (error) return (
+    <div className="min-h-screen bg-blue-50/50 flex items-center justify-center p-6">
+      <div className="bg-white rounded-xl p-8 max-w-md w-full border border-blue-100 shadow-xl text-center">
+        <AlertCircle className="w-12 h-12 text-red-500 mx-auto mb-4" />
+        <h2 className="text-blue-900 text-lg font-bold mb-2">Unable to load data</h2>
+        <p className="text-blue-700/70 mb-6">{error}</p>
+        <button onClick={fetchReviews} className="w-full py-2.5 bg-blue-900 text-white rounded-lg font-medium hover:bg-blue-800 transition-colors">
+          Retry
+        </button>
       </div>
-    );
-  }
+    </div>
+  );
+
+  const stats = getReviewStats();
 
   return (
-    <div className="min-h-screen bg-gradient-to-r from-white to-blue-400 py-8 px-6">
-      <div className="max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="flex justify-between items-center mb-8">
-          <div className="flex items-center space-x-3">
-            <div className="w-3 h-3 bg-blue-600 rounded-full"></div>
-            <span className="text-blue-800 font-semibold text-lg">CareerPrep AI</span>
+    // Changed background to a subtle blue tint
+    <div className="min-h-screen bg-blue-50/30 font-sans text-slate-900 selection:bg-blue-200 selection:text-blue-900">
+      
+      {/* 1. Header - Changed to dark blue gradient for stronger branding */}
+      <header className="bg-gradient-to-r from-blue-800 to-blue-900 shadow-md sticky top-0 z-20 text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <LayoutDashboard className="w-5 h-5 text-blue-200" />
+            <span className="font-bold text-lg tracking-tight">CareerPrep<span className="text-blue-300">AI</span></span>
+          </div>
+          <button 
+            onClick={() => navigate('/payment')}
+            className="hidden sm:flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 text-white text-sm font-medium rounded-lg transition-colors border border-white/10"
+          >
+            <Crown className="w-4 h-4 text-yellow-400" />
+            Upgrade Plan
+          </button>
+        </div>
+      </header>
+
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+        
+        {/* 2. Stats Grid (Bento Style) - Unified icons to Blue theme */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+          <div className="bg-white p-5 rounded-xl border border-blue-100/50 shadow-sm">
+            <div className="flex justify-between items-start mb-2">
+              {/* Changed to blue accent */}
+              <div className="p-2 bg-blue-100 rounded-lg text-blue-600"><Activity className="w-5 h-5" /></div>
+              <span className="flex items-center text-xs font-bold text-blue-700 bg-blue-50 px-2 py-1 rounded-full">
+                <ArrowUpRight className="w-3 h-3 mr-1" /> 12%
+              </span>
+            </div>
+            <div className="text-2xl font-bold text-blue-900">{reviews.length}</div>
+            <div className="text-sm text-blue-700/70">Total Sessions</div>
           </div>
 
-          <Link
-            to="/payment"
-            className="inline-flex items-center bg-gradient-to-r from-blue-700 to-blue-800 text-white px-6 py-2.5 rounded-lg font-semibold hover:from-blue-800 hover:to-blue-900 transition-all shadow-md text-sm"
-          >
-            <Crown className="w-4 h-4 mr-2" />
-            Upgrade to Premium
-          </Link>
+          <div className="bg-white p-5 rounded-xl border border-blue-100/50 shadow-sm">
+            <div className="flex justify-between items-start mb-2">
+               {/* Unified to blue accent */}
+              <div className="p-2 bg-blue-100 rounded-lg text-blue-600"><Star className="w-5 h-5" /></div>
+              <span className="flex items-center text-xs font-bold text-blue-700 bg-blue-50 px-2 py-1 rounded-full">
+                <ArrowUpRight className="w-3 h-3 mr-1" /> 0.3
+              </span>
+            </div>
+            <div className="text-2xl font-bold text-blue-900">{stats.avgRating}</div>
+            <div className="text-sm text-blue-700/70">Avg. Rating</div>
+          </div>
+
+          <div className="bg-white p-5 rounded-xl border border-blue-100/50 shadow-sm">
+            <div className="flex justify-between items-start mb-2">
+               {/* Unified to blue accent */}
+              <div className="p-2 bg-blue-100 rounded-lg text-blue-600"><TrendingUp className="w-5 h-5" /></div>
+              <span className="flex items-center text-xs font-bold text-blue-700 bg-blue-50 px-2 py-1 rounded-full">
+                <ArrowUpRight className="w-3 h-3 mr-1" /> 5%
+              </span>
+            </div>
+            <div className="text-2xl font-bold text-blue-900">{stats.avgConf}%</div>
+            <div className="text-sm text-blue-700/70">Confidence Score</div>
+          </div>
+
+          <div className="bg-white p-5 rounded-xl border border-blue-100/50 shadow-sm">
+            <div className="flex justify-between items-start mb-2">
+               {/* Unified to blue accent */}
+              <div className="p-2 bg-blue-100 rounded-lg text-blue-600"><Trophy className="w-5 h-5" /></div>
+            </div>
+            <div className="text-2xl font-bold text-blue-900">{stats.selectedCount}</div>
+            <div className="text-sm text-blue-700/70">Selections</div>
+          </div>
         </div>
 
-        {/* Main Content */}
-        <div className="space-y-8">
-          {/* Analytics Dashboard */}
-          <div className="  rounded-2xl p-8">
-            {/* bg-white/40 shadow-lg border border-blue-400 */}
-            <div className="flex items-center justify-between mb-8">
-              <div>
-                <h1 className="text-3xl font-bold text-gray-900 mb-2">Interview Analytics</h1>
-                <p className="text-gray-600">Track your progress and performance metrics</p>
-              </div>
-              <div className="flex items-center space-x-2 bg-blue-50 text-blue-700 px-4 py-2 rounded-lg">
-                <BarChart3 className="w-5 h-5" />
-                <span className="font-semibold">{reviews.length} Sessions Analyzed</span>
+        {/* 3. Analytics Section */}
+        <div className="grid lg:grid-cols-3 gap-8 mb-8">
+          
+          {/* Main Chart Card */}
+          <div className="lg:col-span-2 bg-white rounded-xl border border-blue-100 shadow-sm flex flex-col overflow-hidden">
+            {/* Header background changed to light blue */}
+            <div className="px-6 py-4 border-b border-blue-100 bg-blue-50/50 flex items-center justify-between">
+              <h3 className="font-bold text-blue-900">Performance Trends</h3>
+              <div className="flex bg-blue-100/50 p-1 rounded-lg border border-blue-100">
+                <button 
+                  onClick={() => setActiveChart('progress')}
+                  // Active state is now strong blue
+                  className={`px-3 py-1 text-xs font-semibold rounded-md transition-all ${activeChart === 'progress' ? 'bg-blue-600 text-white shadow-sm' : 'text-blue-700 hover:text-blue-900'}`}
+                >
+                  History
+                </button>
+                <button 
+                  onClick={() => setActiveChart('comparison')}
+                  className={`px-3 py-1 text-xs font-semibold rounded-md transition-all ${activeChart === 'comparison' ? 'bg-blue-600 text-white shadow-sm' : 'text-blue-700 hover:text-blue-900'}`}
+                >
+                  Metrics
+                </button>
               </div>
             </div>
-
-            {/* Stats Grid */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-              {stats.map((stat, index) => {
-                const IconComponent = stat.icon;
-                return (
-                  <div key={index} className="bg-white rounded-xl p-6 border border-gray-200">
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center">
-                        <IconComponent className="w-6 h-6 text-blue-100" />
-                      </div>
-                      <div className={`flex items-center text-sm font-semibold ${stat.trend === 'up' ? 'text-green-600' : 'text-red-600'
-                        }`}>
-                        <TrendingUpIcon className="w-4 h-4 mr-1" />
-                        {stat.change}
-                      </div>
-                    </div>
-                    <div className="text-2xl font-bold text-gray-900 mb-1">{stat.value}</div>
-                    <div className="text-gray-500 text-sm">{stat.label}</div>
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* Chart Navigation */}
-            <div className="flex space-x-4 mb-6">
-              <button
-                onClick={() => setActiveChart('progress')}
-                className={`px-6 py-3 rounded-xl font-semibold transition-all duration-300 ${activeChart === 'progress'
-                    ? 'bg-blue-600 text-white shadow-md'
-                    : 'bg-white text-gray-700 hover:bg-blue-200'
-                  }`}
-              >
-                Progress Over Time
-              </button>
-              <button
-                onClick={() => setActiveChart('distribution')}
-                className={`px-6 py-3 rounded-xl font-semibold transition-all duration-300 ${activeChart === 'distribution'
-                    ? 'bg-blue-600 text-white shadow-md'
-                    : 'bg-white text-gray-700 hover:bg-blue-200'
-                  }`}
-              >
-                Rating Distribution
-              </button>
-              <button
-                onClick={() => setActiveChart('comparison')}
-                className={`px-6 py-3 rounded-xl font-semibold transition-all duration-300 ${activeChart === 'comparison'
-                    ? 'bg-blue-600 text-white shadow-md'
-                    : 'bg-white text-gray-700 hover:bg-blue-200'
-                  }`}
-              >
-                Metric Comparison
-              </button>
-            </div>
-
-            {/* Charts */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-              {/* Main Chart */}
-              <div className="bg-white rounded-xl p-6  border-gray-200 border">
-                <h3 className="text-lg font-semibold text-gray-900 mb-4">
-                  {activeChart === 'progress' && 'Performance Progress'}
-                  {activeChart === 'distribution' && 'Rating Distribution'}
-                  {activeChart === 'comparison' && 'Metrics vs Targets'}
-                </h3>
-                <div className="h-80">
-                  <ResponsiveContainer width="100%" height="100%">
-                    {(() => {
-                      if (activeChart === 'progress') {
-                        return (
-                          <LineChart data={getProgressChartData()}>
-                            <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                            <XAxis
-                              dataKey="session"
-                              stroke="#6b7280"
-                              fontSize={12}
-                            />
-                            <YAxis
-                              stroke="#6b7280"
-                              fontSize={12}
-                              domain={[0, 100]}
-                            />
-                            <Tooltip
-                              contentStyle={{
-                                backgroundColor: 'white',
-                                border: '1px solid #e5e7eb',
-                                borderRadius: '8px',
-                                boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
-                              }}
-                            />
-                            <Legend />
-                            <Line
-                              type="monotone"
-                              dataKey="rating"
-                              stroke="#3b82f6"
-                              strokeWidth={3}
-                              dot={{ fill: '#3b82f6', strokeWidth: 2, r: 4 }}
-                              name="Rating (x20)"
-                            />
-                            <Line
-                              type="monotone"
-                              dataKey="confidence"
-                              stroke="#10b981"
-                              strokeWidth={3}
-                              dot={{ fill: '#10b981', strokeWidth: 2, r: 4 }}
-                              name="Confidence %"
-                            />
-                            <Line
-                              type="monotone"
-                              dataKey="knowledge"
-                              stroke="#8b5cf6"
-                              strokeWidth={3}
-                              dot={{ fill: '#8b5cf6', strokeWidth: 2, r: 4 }}
-                              name="Knowledge %"
-                            />
-                          </LineChart>
-                        );
-                      } else if (activeChart === 'distribution') {
-                        return (
-                          <BarChart data={getRatingDistributionData()}>
-                            <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                            <XAxis
-                              dataKey="rating"
-                              stroke="#6b7280"
-                              fontSize={12}
-                            />
-                            <YAxis
-                              stroke="#6b7280"
-                              fontSize={12}
-                            />
-                            <Tooltip
-                              contentStyle={{
-                                backgroundColor: 'white',
-                                border: '1px solid #e5e7eb',
-                                borderRadius: '8px',
-                                boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
-                              }}
-                            />
-                            <Bar
-                              dataKey="count"
-                              fill="#3b82f6"
-                              radius={[4, 4, 0, 0]}
-                            >
-                              {getRatingDistributionData().map((entry, index) => (
-                                <Cell key={`cell-${index}`} fill={[
-                                  '#ef4444',
-                                  '#f97316',
-                                  '#eab308',
-                                  '#84cc16',
-                                  '#10b981'
-                                ][index]} />
-                              ))}
-                            </Bar>
-                          </BarChart>
-                        );
-                      } else {
-                        return (
-                          <BarChart data={getMetricComparisonData()}>
-                            <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                            <XAxis
-                              dataKey="metric"
-                              stroke="#6b7280"
-                              fontSize={12}
-                            />
-                            <YAxis
-                              stroke="#6b7280"
-                              fontSize={12}
-                              domain={[0, 100]}
-                            />
-                            <Tooltip
-                              contentStyle={{
-                                backgroundColor: 'white',
-                                border: '1px solid #e5e7eb',
-                                borderRadius: '8px',
-                                boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
-                              }}
-                            />
-                            <Bar
-                              dataKey="value"
-                              radius={[4, 4, 0, 0]}
-                            >
-                              {getMetricComparisonData().map((entry, index) => (
-                                <Cell key={`cell-${index}`} fill={entry.color} />
-                              ))}
-                            </Bar>
-                            <Bar
-                              dataKey="target"
-                              radius={[4, 4, 0, 0]}
-                              fill="none"
-                              stroke="#6b7280"
-                              strokeDasharray="5 5"
-                            />
-                          </BarChart>
-                        );
-                      }
-                    })()}
-                  </ResponsiveContainer>
-                </div>
-              </div>
-
-              {/* Side Charts */}
-              <div className="space-y-6">
-                {/* Selection Pie Chart */}
-                <div className="bg-white rounded-xl p-6 border border-gray-200">
-                  <h3 className="text-lg font-semibold text-gray-900 mb-4">Selection Rate</h3>
-                  <div className="h-40">
-                    <ResponsiveContainer width="100%" height="100%">
-                      <RechartsPieChart>
-                        <Pie
-                          data={getSelectionData()}
-                          cx="50%"
-                          cy="50%"
-                          innerRadius={40}
-                          outerRadius={60}
-                          paddingAngle={5}
-                          dataKey="value"
-                        >
-                          {getSelectionData().map((entry, index) => (
-                            <Cell key={`cell-${index}`} fill={entry.color} />
-                          ))}
-                        </Pie>
-                        <Tooltip />
-                        <Legend />
-                      </RechartsPieChart>
-                    </ResponsiveContainer>
-                  </div>
-                </div>
-
-                {/* Metric Summary */}
-                <div className="bg-white rounded-xl p-6 border border-gray-200">
-                  <h3 className="text-lg font-semibold text-gray-900 mb-4">Performance Summary</h3>
-                  <div className="space-y-4">
-                    {getMetricComparisonData().map((metric, index) => (
-                      <div key={index} className="flex items-center justify-between">
-                        <div className="flex items-center space-x-3">
-                          <div
-                            className="w-3 h-3 rounded-full"
-                            style={{ backgroundColor: metric.color }}
-                          ></div>
-                          <span className="text-gray-700 font-medium">{metric.metric}</span>
-                        </div>
-                        <div className="text-right">
-                          <div className="text-gray-900 font-bold">{metric.value}%</div>
-                          <div className="text-gray-500 text-sm">Target: {metric.target}%</div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
+            
+            <div className="p-6 flex-1 min-h-[300px]">
+              <ResponsiveContainer width="100%" height="100%">
+                {activeChart === 'progress' ? (
+                  <LineChart data={getProgressChartData()}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#e0f2fe" vertical={false} />
+                    <XAxis dataKey="date" stroke="#64748b" fontSize={12} tickLine={false} axisLine={false} dy={10} />
+                    <YAxis stroke="#64748b" fontSize={12} tickLine={false} axisLine={false} domain={[0, 100]} />
+                    <Tooltip 
+                      contentStyle={{ backgroundColor: '#fff', border: '1px solid #bfdbfe', borderRadius: '8px', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1)' }}
+                    />
+                    <Legend iconType="circle" wrapperStyle={{ paddingTop: '20px' }}/>
+                    <Line type="monotone" dataKey="rating" name="Overall (0-100)" stroke="#3b82f6" strokeWidth={3} dot={false} activeDot={{ r: 6 }} />
+                    <Line type="monotone" dataKey="confidence" name="Confidence %" stroke="#0ea5e9" strokeWidth={3} dot={false} />
+                  </LineChart>
+                ) : (
+                  <BarChart data={getMetricComparisonData()} layout="vertical">
+                    <CartesianGrid strokeDasharray="3 3" horizontal={true} vertical={false} stroke="#e0f2fe"/>
+                    <XAxis type="number" domain={[0, 100]} hide />
+                    <YAxis dataKey="metric" type="category" width={100} tick={{fill: '#475569', fontSize: 12, fontWeight: 500}} axisLine={false} tickLine={false} />
+                    <Tooltip cursor={{fill: '#f0f9ff'}} contentStyle={{ borderRadius: '8px', border: '1px solid #bfdbfe', boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)' }}/>
+                    <Bar dataKey="value" radius={[0, 4, 4, 0]} barSize={32}>
+                       {getMetricComparisonData().map((entry, index) => (
+                         <Cell key={`cell-${index}`} fill={entry.color} />
+                       ))}
+                    </Bar>
+                    <Bar dataKey="target" radius={[0, 4, 4, 0]} barSize={32} fill="transparent" stroke="#94a3b8" strokeDasharray="5 5" />
+                  </BarChart>
+                )}
+              </ResponsiveContainer>
             </div>
           </div>
 
-          {/* Reviews List Section */}
-          <div className=" bg-white/40 rounded-2xl shadow-lg border  p-8">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-2xl font-bold text-gray-900">Interview History</h2>
-              <div className="flex items-center space-x-4">
-                <div className="relative">
-                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-blue-600 w-4 h-4" />
-                  <input
-                    type="text"
-                    placeholder="Search reviews..."
-                    value={searchTerm}
-                    onChange={(e) => setSearchTerm(e.target.value)}
-                    className="pl-10 pr-4 py-2 bg-white border border-gray-200 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
-                  />
-                </div>
+          {/* Secondary Stats Column */}
+          <div className="space-y-6">
+            <div className="bg-white rounded-xl border border-blue-100 shadow-sm p-6">
+               <h3 className="font-bold text-blue-900 mb-4 flex items-center gap-2">
+                 <PieIcon className="w-4 h-4 text-blue-500" />
+                 Selection Rate
+               </h3>
+               <div className="h-48 relative">
+                 <ResponsiveContainer width="100%" height="100%">
+                   <RechartsPieChart>
+                     <Pie
+                       data={getSelectionData()}
+                       innerRadius={60}
+                       outerRadius={80}
+                       paddingAngle={5}
+                       dataKey="value"
+                     >
+                       {getSelectionData().map((entry, index) => (
+                         <Cell key={`cell-${index}`} fill={entry.color} />
+                       ))}
+                     </Pie>
+                     <Tooltip contentStyle={{border: '1px solid #bfdbfe', borderRadius: '8px'}}/>
+                   </RechartsPieChart>
+                 </ResponsiveContainer>
+                 {/* Center Text */}
+                 <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                    <span className="text-3xl font-bold text-blue-900">{stats.selectedCount}</span>
+                    <span className="text-xs text-blue-500 uppercase tracking-wider">Selected</span>
+                 </div>
+               </div>
+               
+               {/* Contextual Diagram Tag - Blue tinted background */}
+               <div className="mt-4 pt-4 border-t border-blue-100 bg-blue-50/30 -mx-6 px-6 -mb-6 pb-6 rounded-b-xl">
+                  <p className="text-xs text-blue-700 mb-2 font-medium">Understanding distribution:</p>
+                  
+               </div>
+            </div>
+          </div>
+        </div>
+
+        {/* 4. List View Section */}
+        <div className="space-y-6">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <h2 className="text-xl font-bold text-blue-900">Session History</h2>
+            
+            <div className="flex flex-col sm:flex-row gap-3">
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-blue-400 w-4 h-4" />
+                <input
+                  type="text"
+                  placeholder="Search notes..."
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  // Inputs have slight blue background
+                  className="pl-10 pr-4 py-2 bg-blue-50/50 border border-blue-100 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 w-full sm:w-64 text-blue-900 placeholder-blue-400"
+                />
+              </div>
+              <div className="relative">
+                <Filter className="absolute left-3 top-1/2 -translate-y-1/2 text-blue-400 w-4 h-4" />
                 <select
                   value={filterSelected}
                   onChange={(e) => setFilterSelected(e.target.value as any)}
-                  className="px-4 py-2 bg-white border border-gray-200 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="pl-10 pr-8 py-2 bg-blue-50/50 border border-blue-100 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 appearance-none w-full text-blue-900"
                 >
-                  <option value="all">All Reviews</option>
-                  <option value="selected">Selected</option>
+                  <option value="all">All Outcomes</option>
+                  <option value="selected">Selected Only</option>
                   <option value="not-selected">Not Selected</option>
                 </select>
               </div>
             </div>
+          </div>
 
-            {/* Reviews List */}
-            <div className="space-y-0 max-h-[600px] overflow-y-auto border border-gray-200 rounded-xl">
-              {filteredReviews.length === 0 ? (
-                <div className="bg-white rounded-xl p-12 border-b border-gray-200 text-center">
-                  <Trophy className="w-16 h-16 text-blue-600 mx-auto mb-6" />
-                  <h3 className="text-gray-900 text-2xl font-bold mb-4">
-                    {reviews.length === 0 ? 'No Reviews Yet' : 'No Matching Reviews'}
-                  </h3>
-                  <p className="text-gray-600 text-lg mb-8">
-                    {reviews.length === 0
-                      ? 'Complete your first interview to see your reviews here!'
-                      : 'Try adjusting your search or filter criteria.'
-                    }
-                  </p>
-                  {reviews.length === 0 && (
-                    <button
-                      onClick={() => navigate('/voice-chat')}
-                      className="px-6 py-3 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white rounded-xl font-semibold transition-all duration-300 shadow-md"
-                    >
-                      Start Your First Interview
-                    </button>
-                  )}
+          <div className="space-y-3">
+            {filteredReviews.length === 0 ? (
+              <div className="bg-white rounded-xl p-12 text-center border border-blue-100 border-dashed">
+                <div className="w-16 h-16 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Search className="w-6 h-6 text-blue-400" />
                 </div>
-              ) : (
-                filteredReviews.map((review, index) => (
-                  <div
-                    key={getSafeSessionId(review)}
-                    onClick={() => handleReviewClick(review)}
-                    className="bg-white border-b border-gray-200 last:border-b-0 p-6 cursor-pointer transition-all duration-300 hover:bg-blue-50 group"
-                  >
-                    <div className="flex items-center justify-between">
-                      {/* Left Section - Session Info */}
-                      <div className="flex items-center space-x-6 min-w-0 flex-1">
-                        <div className={`w-12 h-12 rounded-xl flex items-center justify-center shadow-sm ${review.selected === "Yes"
-                            ? 'bg-gradient-to-r from-green-500 to-green-600'
-                            : 'bg-gradient-to-r from-red-500 to-red-600'
-                          }`}>
-                          {review.selected === "Yes" ? (
-                            <CheckCircle className="w-6 h-6 text-white" />
-                          ) : (
-                            <XCircle className="w-6 h-6 text-white" />
-                          )}
-                        </div>
-
-                        <div className="min-w-0 flex-1">
-                          <h3 className="text-gray-900 font-semibold text-lg mb-1 truncate">
-                            Interview Session #{index + 1}
-                          </h3>
-                          <div className="flex items-center space-x-4 text-sm text-gray-500">
-                            <div className="flex items-center space-x-1">
-                              <Calendar className="w-4 h-4" />
-                              <span>{new Date(review.created_at).toLocaleDateString()}</span>
-                            </div>
-                            <div className="flex items-center space-x-1">
-                              <Clock className="w-4 h-4" />
-                              <span>{new Date(review.created_at).toLocaleTimeString()}</span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Vertical Separator */}
-                      <div className="w-px h-12 bg-gray-200 mx-6"></div>
-
-                      {/* Middle Section - Metrics */}
-                      <div className="flex items-center space-x-8 min-w-0 flex-1">
-                        {/* Rating */}
-                        <div className="text-center">
-                          <div className="flex items-center space-x-1 mb-1">
-                            <Star className={`w-5 h-5 ${getRatingColor(review.rating)}`} fill="currentColor" />
-                            <span className={`text-lg font-semibold ${getRatingColor(review.rating)}`}>
-                              {review.rating}/5
-                            </span>
-                          </div>
-                          <div className="text-gray-500 text-sm">Rating</div>
-                        </div>
-
-                        {/* Vertical Separator */}
-                        <div className="w-px h-12 bg-gray-200"></div>
-
-                        {/* Confidence */}
-                        <div className="text-center">
-                          <div className="flex items-center space-x-1 mb-1">
-                            <TrendingUp className={`w-5 h-5 ${getConfidenceColor(review.confidence)}`} />
-                            <span className={`text-lg font-semibold ${getConfidenceColor(review.confidence)}`}>
-                              {Math.round((review.confidence / 5) * 100)}%
-                            </span>
-                          </div>
-                          <div className="text-gray-500 text-sm">Confidence</div>
-                        </div>
-
-                        {/* Vertical Separator */}
-                        <div className="w-px h-12 bg-gray-200"></div>
-
-                        {/* Knowledge */}
-                        {review.knowledge && (
-                          <div className="text-center">
-                            <div className="flex items-center space-x-1 mb-1">
-                              <Brain className="w-5 h-5 text-purple-600" />
-                              <span className="text-lg font-semibold text-purple-600">
-                                {review.knowledge}/5
-                              </span>
-                            </div>
-                            <div className="text-gray-500 text-sm">Knowledge</div>
-                          </div>
-                        )}
-                      </div>
-
-                      {/* Vertical Separator */}
-                      <div className="w-px h-12 bg-gray-200 mx-6"></div>
-
-                      {/* Right Section - Status & Action */}
-                      <div className="flex items-center space-x-4 min-w-0">
-                        <div className={`px-4 py-2 rounded-lg font-semibold text-sm ${review.selected === "Yes"
-                            ? 'bg-green-50 text-green-700 border border-green-200'
-                            : 'bg-red-50 text-red-700 border border-red-200'
-                          }`}>
-                          {review.selected === "Yes" ? 'Selected' : 'Not Selected'}
-                        </div>
-                        <ChevronRight className="w-5 h-5 text-blue-600 transform group-hover:translate-x-1 transition-transform duration-300" />
-                      </div>
+                <h3 className="text-blue-900 font-bold mb-1">No sessions found</h3>
+                <p className="text-blue-700/70 mb-6">Try adjusting your filters or search terms.</p>
+                <button 
+                  onClick={() => navigate('/voice-chat')}
+                  className="px-6 py-2.5 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-colors shadow-sm shadow-blue-200"
+                >
+                  Start New Session
+                </button>
+              </div>
+            ) : (
+              filteredReviews.map((review, i) => (
+                <div 
+                  key={review.session_id || i}
+                  onClick={() => navigate('/review-detail', { state: { review } })}
+                  // Added blue hover effect and border
+                  className="group bg-white rounded-xl p-5 border border-blue-100/50 hover:border-blue-300 hover:bg-blue-50/30 transition-all cursor-pointer flex flex-col md:flex-row md:items-center gap-6 shadow-sm"
+                >
+                  {/* Left: Icon & Date */}
+                  <div className="flex items-center gap-4 min-w-[180px]">
+                    {/* Icon background always blue tint now */}
+                    <div className={`w-10 h-10 rounded-lg flex items-center justify-center bg-blue-100 border border-blue-200`}>
+                      {review.selected === "Yes" ? (
+                        <CheckCircle2 className="w-5 h-5 text-blue-600" />
+                      ) : (
+                        <BarChart3 className="w-5 h-5 text-blue-400" />
+                      )}
                     </div>
-
-                    {/* Feedback Preview */}
-                    <div className="mt-4 pt-4 border-t border-gray-100">
-                      <p className="text-gray-600 text-sm line-clamp-2">
-                        {getSafeFeedback(review)}
-                      </p>
+                    <div>
+                      <div className="text-sm font-bold text-blue-900">Session {filteredReviews.length - i}</div>
+                      <div className="flex items-center text-xs text-blue-500 gap-1">
+                        <Calendar className="w-3 h-3" />
+                        {new Date(review.created_at).toLocaleDateString()}
+                      </div>
                     </div>
                   </div>
-                ))
-              )}
-            </div>
+
+                  {/* Middle: Metrics Grid */}
+                  <div className="flex-1 grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div>
+                      <div className="text-xs text-blue-500 mb-1">Rating</div>
+                      <div className="flex items-center gap-1 font-bold text-blue-900">
+                        <Star className="w-3.5 h-3.5 text-blue-500 fill-blue-500" />
+                        {review.rating}/5
+                      </div>
+                    </div>
+                    <div>
+                      <div className="text-xs text-blue-500 mb-1">Confidence</div>
+                      <div className={`font-bold ${review.confidence >= 4 ? 'text-blue-700' : 'text-blue-900'}`}>
+                        {Math.round((review.confidence/5)*100)}%
+                      </div>
+                    </div>
+                    <div className="col-span-2">
+                       <div className="text-xs text-blue-500 mb-1">Feedback Summary</div>
+                       <p className="text-sm text-blue-700/80 truncate max-w-[200px]">
+                         {review.note || "No specific notes recorded."}
+                       </p>
+                    </div>
+                  </div>
+
+                  {/* Right: Action */}
+                  <div className="flex items-center justify-between md:justify-end gap-4 min-w-[120px]">
+                    <span className={`px-3 py-1 rounded-full text-xs font-bold border ${
+                      review.selected === "Yes" 
+                        ? 'bg-blue-100 text-blue-700 border-blue-200' 
+                        : 'bg-slate-100 text-slate-600 border-slate-200'
+                    }`}>
+                      {review.selected === "Yes" ? "Selected" : "Not Selected"}
+                    </span>
+                    <ChevronRight className="w-5 h-5 text-blue-300 group-hover:text-blue-600 transition-colors" />
+                  </div>
+                </div>
+              ))
+            )}
           </div>
         </div>
-
-        {/* CTA Section */}
-
-      </div>
+        
+      </main>
     </div>
   );
 };
