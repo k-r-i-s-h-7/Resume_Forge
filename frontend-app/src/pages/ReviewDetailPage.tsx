@@ -1,13 +1,23 @@
 // src/pages/ReviewDetailPage.tsx
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import { 
   CheckCircle, XCircle, Star, TrendingUp, FileText, Calendar,
   Clock, Download, ArrowLeft, MessageSquare, RotateCcw,
-  BarChart3, Brain, Target, Zap, ChevronRight, Share2, Printer
+  BarChart3, Brain, Target, Zap, ChevronRight, Share2, Printer,
+  Home, Award, Loader, Sparkles, Trophy, Lightbulb, Crown, Shield, Users
 } from 'lucide-react';
+import { useAuth } from '@/contexts/AuthContext';
+import { supabase } from '@/utils/SupabaseClient';
 import remarkGfm from 'remark-gfm';
+
+interface QuestionBreakdown {
+  Question: string;
+  ExpectedAnswer: string;
+  MainFlaw: string;
+  ConfidenceBehavior: string;
+}
 
 interface ReviewDetail {
   session_id: string;
@@ -17,23 +27,125 @@ interface ReviewDetail {
   selected: string;
   note: string;
   created_at: string;
-  question_breakdown?: any[];
+  question_breakdown: QuestionBreakdown[];
+}
+
+interface LocationState {
+  sessionId?: string;
+  review?: ReviewDetail;
 }
 
 const ReviewDetailPage: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
+  const state = location.state as LocationState;
   const [activeTab, setActiveTab] = useState('overview');
-  
-  const review = location.state?.review as ReviewDetail;
+  const [loading, setLoading] = useState<boolean>(true);
+  const [error, setError] = useState<string | null>(null);
+  const [review, setReview] = useState<ReviewDetail | null>(null);
+  const auth = useAuth();
+  const userid = auth.user?.id ?? "";
+  const serverUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
 
-  if (!review) {
+  // If review comes from location state (first page scenario)
+  const staticReview = state?.review;
+
+  useEffect(() => {
+    const fetchReviewFromSessionId = async () => {
+      // If we have static review data, use it
+      if (staticReview) {
+        setReview(staticReview);
+        setLoading(false);
+        return;
+      }
+
+      // Otherwise fetch from sessionId (second page scenario)
+      const sessionId = state?.sessionId;
+      if (!sessionId) {
+        setError("No session ID provided");
+        setLoading(false);
+        return;
+      }
+
+      try {
+        const formdata = new FormData();
+        formdata.append('session_id', sessionId);
+        formdata.append('user_id', userid);
+
+        const sessionResponse = await supabase.auth.getSession();
+        const accessToken = sessionResponse.data.session?.access_token;
+
+        const res = await fetch(`${serverUrl}/end_session`, {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${accessToken}`
+          },
+          body: formdata,
+        });
+
+        if (!res.ok) {
+          const data = await res.json();
+          const message = data?.detail ? data.detail : "Error";
+          throw new Error(message);
+        }
+
+        const resultData = await res.json();
+        
+        // Transform the response to match ReviewDetail interface
+        const transformedReview: ReviewDetail = {
+          session_id: sessionId,
+          confidence: resultData.Confidence || 0,
+          rating: resultData.Rating || 0,
+          knowledge: resultData.Knowledge || 0,
+          selected: resultData.Selected === true || resultData.Selected === "true" || resultData.Selected === "Yes" ? "Yes" : "No",
+          note: resultData.Feedback || "",
+          created_at: new Date().toISOString(), // Or get from API if available
+          question_breakdown: resultData.QuestionBreakdown || []
+        };
+
+        setReview(transformedReview);
+      } catch (err: any) {
+        console.error('Error fetching results:', err);
+        setError(err.message || 'Failed to load interview results');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchReviewFromSessionId();
+  }, [staticReview, state?.sessionId, serverUrl, userid]);
+
+  // Loading state
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
+        <div className="bg-white rounded-2xl p-10 max-w-md w-full border border-slate-200 shadow-xl text-center">
+          <div className="relative mb-6">
+            <Loader className="w-16 h-16 text-blue-600 mx-auto animate-spin" />
+            <Sparkles className="w-6 h-6 text-yellow-500 absolute -top-1 -right-1 animate-pulse" />
+          </div>
+          <h2 className="text-slate-900 text-xl font-bold mb-4">Analyzing Performance</h2>
+          <p className="text-slate-500 mb-8">Please wait while we process your interview results...</p>
+          <div className="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+            <div className="h-full bg-gradient-to-r from-blue-500 to-blue-600 animate-pulse rounded-full"></div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Error or no review state
+  if (error || !review) {
     return (
       <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
         <div className="bg-white rounded-2xl p-10 max-w-md w-full border border-slate-200 shadow-xl text-center">
           <XCircle className="w-16 h-16 text-red-500 mx-auto mb-6" />
-          <h2 className="text-slate-900 text-xl font-bold mb-2">Report Not Found</h2>
-          <p className="text-slate-500 mb-8">We couldn't locate the data for this session.</p>
+          <h2 className="text-slate-900 text-xl font-bold mb-2">
+            {error ? 'Error Loading Report' : 'Report Not Found'}
+          </h2>
+          <p className="text-slate-500 mb-8">
+            {error || 'We couldn\'t locate the data for this session.'}
+          </p>
           <button
             onClick={() => navigate('/review-history')}
             className="w-full py-3 bg-slate-900 text-white rounded-lg font-medium hover:bg-slate-800 transition-colors"
@@ -248,13 +360,23 @@ const ReviewDetailPage: React.FC = () => {
                      Success Factors Visualized
                    </h3>
                    <div className="flex justify-center py-4">
-                     {/* Diagram Trigger: This helps the user visualize how the 3 metrics combine 
-                       to form a successful interview outcome.
-                     */}
-                     
-
-[Image of venn diagram showing intersection of Confidence, Knowledge, and Communication as Interview Success]
-
+                     {/* Diagram Placeholder */}
+                     <div className="relative w-64 h-64">
+                       <div className="absolute inset-0 flex items-center justify-center">
+                         <div className="w-48 h-48 rounded-full border-4 border-slate-200 flex items-center justify-center">
+                           <div className="text-center">
+                             <div className="text-3xl font-bold text-slate-900">{rating}/5</div>
+                             <div className="text-sm text-slate-500">Overall Score</div>
+                           </div>
+                         </div>
+                       </div>
+                       <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-2">
+                         <div className="text-xs font-bold text-blue-600">Confidence</div>
+                       </div>
+                       <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-2">
+                         <div className="text-xs font-bold text-amber-600">Knowledge</div>
+                       </div>
+                     </div>
                    </div>
                    <p className="text-xs text-center text-slate-500 mt-2">
                      Your score is a weighted average of these three key pillars.
@@ -318,7 +440,7 @@ const ReviewDetailPage: React.FC = () => {
                 {/* Educational Context for Feedback */}
                 <div className="mb-8 bg-blue-50 p-4 rounded-lg border border-blue-100 flex gap-4">
                   <div className="shrink-0">
-                     
+                    <Lightbulb className="w-6 h-6 text-blue-600" />
                   </div>
                   <div>
                     <h4 className="text-sm font-bold text-blue-900">Structuring Your Answers</h4>

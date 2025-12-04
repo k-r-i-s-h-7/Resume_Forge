@@ -39,21 +39,6 @@ async def is_request_allowed(redis_client, user_id, endpoint, rate_limits):
         logger.error(f"Rate limiter failed: {e}")
         return False, {}
     
-# async def rate_limiter_dependency(
-#     request: Request,
-#     user: dict = Depends(get_current_user),
-    
-# ):
-#     endpoint = request.url.path
-#     logger.info(f"[ENDPOINT] : {endpoint}")
-#     # logger.info(user)
-    
-#     tier_info = await fetch_user_tier_info(user["sub"])
-#     allowed, meta = await is_request_allowed(redis_client, user["sub"], endpoint, tier_info["rate_limits"])
-
-#     if not allowed:
-#         raise HTTPException(429, "Rate limit exceeded", headers={"X-RateLimit-Reset": str(meta.get("reset_time", ""))})
-#     return {"user": user, "meta": meta}
 
 async def rate_limiter_dependency(
         request: Request, 

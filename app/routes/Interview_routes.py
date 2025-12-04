@@ -9,6 +9,7 @@ from fastapi.responses import JSONResponse
 from langchain_cerebras import ChatCerebras 
 from datetime import datetime
 from groq import AsyncGroq
+from langchain_groq import ChatGroq
 from asyncio import timeout
 import asyncio
 import httpx
@@ -27,16 +28,21 @@ router = APIRouter(tags=["interview"])
 
 groq_client = AsyncGroq(api_key=config.GROQ_API_KEY)
 
-model_speed = ChatCerebras(
-    model="llama-3.3-70b",
-    api_key=config.CEREBRAS_API_KEY,
-    temperature=0.2,
-    max_tokens=60)
+model_2 = ChatGroq(
+    model="openai/gpt-oss-20b",
+    api_key=config.GROQ_API_KEY,
 
+)
+model_speed = ChatCerebras(
+    model="gpt-oss-120b",
+    api_key=config.CEREBRAS_API_KEY,
+    
+    )
+# llama-3.3-70b 
+chain_2 = Prompts.interview_prompt_base | model_2
 chain_speed = Prompts.interview_prompt_base | model_speed
 
 reviewer = Reviewer()
-
 
 @router.post("/upload_resume")
 async def upload_resume(
@@ -67,7 +73,24 @@ async def upload_resume(
         logger.exception("Error occured:{e}",exc_info=True)
         raise HTTPException(status_code=500,detail="Internal server error")
 
-
+@router.post("/use_resume")
+async def use_previous_resume(
+    session_id:str = Form(...),
+    resume_text:str = Form(...),
+    resp = Depends(rate_limiter_dependency)
+    ):
+    try:
+        user = resp["user"]
+        # logger.info(f"\n==========\nUser ID is: {user}\n=============")
+        user_id = user["sub"]
+        session_user = await session_manager.get_session_user_id(session_id)
+        if session_user!=user_id:
+            raise HTTPException(403, "Not authorized to access this session")
+        await session_manager.add_resume(session_id=session_id,resume=resume_text)
+    except:
+        logger.exception("Error occured:{e}",exc_info=True)
+        raise HTTPException(status_code=500,detail="Internal server error")
+        
 @router.post("/upload_desc")
 async def upload_desc(
     session_id:str= Form(...),
@@ -139,8 +162,14 @@ async def websocket_interview(
                 processed_audio = await process_audio_data(session_id, data)
                 end_time = time.perf_counter()
                 if processed_audio["text"]=="Completed":
+                    response = {
+                        "type":"Session_Complete"
+                    }
+                    await websocket.send_json(response)
+
                     await websocket.close()
                     await manager.disconnect(session_id=session_id)
+                    break
                 logger.info(f"[TIME] Total Time -> {end_time - start_time:.3f}s")
                 await manager.send_to_client(session_id, processed_audio["audio"])
 
@@ -217,7 +246,7 @@ async def process_audio_data(session_id,audio_data):
         timings["response_generation"] = t4 - t3
         logger.info(f"Response time:{timings['response_generation']}")
 
-        # logger.info(res)
+        logger.info(f"The LLM Response is:{res}")
 
         response_text = res.content
         # logger.info(f"LLM Response:{res.content}")

@@ -1,5 +1,5 @@
 import React, { useState, useRef, useCallback, useEffect } from 'react';
-import { Mic, MicOff, Trash2, Volume2, VolumeX, ArrowLeft } from 'lucide-react';
+import { Mic, MicOff, PhoneOff, Video, VideoOff, Settings, MoreVertical } from 'lucide-react';
 import { useNavigate, useLocation } from "react-router-dom";
 import { supabase } from '@/utils/SupabaseClient';
 import { toast } from 'sonner';
@@ -12,20 +12,28 @@ interface LocationState {
 }
 
 const InterviewPage: React.FC = () => {
-
+  // State
   const [isRecording, setIsRecording] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [status, setStatus] = useState("Connecting to interview session...");
   const [isConnected, setIsConnected] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [cameraEnabled, setCameraEnabled] = useState(true);
 
+  // Navigation & Router
   const navigate = useNavigate();
   const location = useLocation();
-
-  // Get session data from navigation state
   const sessionData = location.state as LocationState;
 
-  // Redirect if no session data
+  // Refs
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const audioChunksRef = useRef<Blob[]>([]);
+  const audioContextRef = useRef<AudioContext | null>(null);
+  const currentAudioRef = useRef<HTMLAudioElement | null>(null);
+  const websocketRef = useRef<WebSocket | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null); // For self-view
+
+  // 1. Session Validation
   useEffect(() => {
     if (!sessionData?.sessionId) {
       navigate('/');
@@ -33,15 +41,33 @@ const InterviewPage: React.FC = () => {
     }
   }, [sessionData, navigate]);
 
-  const { sessionId, serverUrl, hasResume, hasJobDescription } = sessionData || {};
+  const { sessionId, serverUrl } = sessionData || {};
 
-  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
-  const audioChunksRef = useRef<Blob[]>([]);
-  const audioContextRef = useRef<AudioContext | null>(null);
-  const currentAudioRef = useRef<HTMLAudioElement | null>(null);
-  const websocketRef = useRef<WebSocket | null>(null);
+  // 2. Initialize User Video Feed (Visual Only)
+  useEffect(() => {
+    const startVideo = async () => {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        if (videoRef.current) {
+          videoRef.current.srcObject = stream;
+        }
+      } catch (err) {
+        console.error("Error accessing camera for self-view:", err);
+        setCameraEnabled(false);
+      }
+    };
+    startVideo();
 
-  // Initialize WebSocket connection
+    return () => {
+      // Cleanup video tracks on unmount
+      if (videoRef.current && videoRef.current.srcObject) {
+        const stream = videoRef.current.srcObject as MediaStream;
+        stream.getTracks().forEach(track => track.stop());
+      }
+    };
+  }, []);
+
+  // 3. WebSocket Connection Logic
   useEffect(() => {
     if (!sessionId || !serverUrl) return;
 
@@ -71,36 +97,30 @@ const InterviewPage: React.FC = () => {
       ws.onopen = () => {
         console.log('WebSocket connected, authenticating...');
         setStatus("Authenticating...");
-
-        // Send authentication as first message
-        ws.send(JSON.stringify({
-          type: 'auth',
-          token: accessToken
-        }));
+        ws.send(JSON.stringify({ type: 'auth', token: accessToken }));
       };
 
       ws.onmessage = async (event) => {
         if (typeof event.data === 'string') {
-          // Handle text messages (authentication responses)
           try {
             const data = JSON.parse(event.data);
-
             if (data.type === 'auth_success') {
               console.log('Authentication successful');
               authenticated = true;
               setIsAuthenticated(true);
               setIsConnected(true);
-              setStatus("Connected");
+              setStatus("Ready");
             } else if (data.type === 'auth_failed') {
-              console.error('Authentication failed');
-              setStatus("Authentication failed - Please refresh the page");
+              setStatus("Authentication failed - Please refresh");
               ws.close();
+            } else if (data.type === "Session_Complete") {
+              ws.close();
+              endSession();
             }
           } catch (e) {
             console.error('Error parsing message:', e);
           }
         } else if (event.data instanceof Blob) {
-          // Only process audio if we're authenticated
           if (authenticated) {
             await playAudio(event.data);
           }
@@ -108,16 +128,12 @@ const InterviewPage: React.FC = () => {
       };
 
       ws.onclose = (event) => {
-        console.log('WebSocket disconnected:', event.code, event.reason);
         setIsConnected(false);
         setIsAuthenticated(false);
-
         if (event.code === 4401 || event.code === 4403) {
-          setStatus("Authentication failed - Please refresh the page");
-          toast.error(status)
+          setStatus("Authentication failed");
         } else {
-          setStatus("Disconnected - Reconnect...");
-          // Attempt to reconnect after a delay
+          setStatus("Reconnecting...");
           setTimeout(() => {
             if (websocketRef.current?.readyState === WebSocket.CLOSED) {
               connectWebSocket();
@@ -125,12 +141,6 @@ const InterviewPage: React.FC = () => {
           }, 3000);
         }
       };
-
-      ws.onerror = (error) => {
-        console.error('WebSocket error:', error);
-        setStatus("Connection error");
-      };
-
     } catch (error) {
       console.error('WebSocket connection failed:', error);
       setStatus("Failed to connect");
@@ -146,50 +156,35 @@ const InterviewPage: React.FC = () => {
     setIsAuthenticated(false);
   };
 
-  // Initialize audio context
+  // 4. Audio Processing Logic
   useEffect(() => {
     audioContextRef.current = new (window.AudioContext || (window as any).webkitAudioContext)();
-
     return () => {
-      if (audioContextRef.current) {
-        audioContextRef.current.close();
-      }
+      if (audioContextRef.current) audioContextRef.current.close();
     };
   }, []);
 
-  // Keyboard event handlers - changed to toggle mode
   const handleKeyDown = useCallback((event: KeyboardEvent) => {
     if (event.code === 'Space' && !event.repeat && !isPlaying && isAuthenticated) {
       event.preventDefault();
-
-      if (!isRecording) {
-        // Start recording if not already recording
-        startRecording();
-      } else {
-        // Stop recording if currently recording
-        stopRecording();
-      }
+      if (!isRecording) startRecording();
+      else stopRecording();
     }
   }, [isRecording, isPlaying, isAuthenticated]);
 
-  // Add keyboard listeners
   useEffect(() => {
     window.addEventListener('keydown', handleKeyDown);
-
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-    };
+    return () => window.removeEventListener('keydown', handleKeyDown);
   }, [handleKeyDown]);
 
   const startRecording = async () => {
     if (!websocketRef.current || websocketRef.current.readyState !== WebSocket.OPEN || !isAuthenticated) {
-      setStatus("Not authenticated or connected to server");
+      toast.error("Connection lost. Please wait.");
       return;
     }
 
     try {
-      setStatus("Requesting microphone access...");
-
+      // Audio stream for recording (separate from visual video stream)
       const stream = await navigator.mediaDevices.getUserMedia({
         audio: {
           sampleRate: 44100,
@@ -199,41 +194,29 @@ const InterviewPage: React.FC = () => {
         }
       });
 
-      const mediaRecorder = new MediaRecorder(stream, {
-        mimeType: 'audio/webm;codecs=opus'
-      });
-
+      const mediaRecorder = new MediaRecorder(stream, { mimeType: 'audio/webm;codecs=opus' });
       mediaRecorderRef.current = mediaRecorder;
       audioChunksRef.current = [];
 
       mediaRecorder.ondataavailable = (event) => {
-        if (event.data.size > 0) {
-          audioChunksRef.current.push(event.data);
-        }
+        if (event.data.size > 0) audioChunksRef.current.push(event.data);
       };
 
       mediaRecorder.onstop = async () => {
-        const audioBlob = new Blob(audioChunksRef.current, {
-          type: 'audio/webm;codecs=opus'
-        });
-
-        // Convert blob to array buffer and send via WebSocket
+        const audioBlob = new Blob(audioChunksRef.current, { type: 'audio/webm;codecs=opus' });
         const arrayBuffer = await audioBlob.arrayBuffer();
-        if (websocketRef.current && websocketRef.current.readyState === WebSocket.OPEN && isAuthenticated) {
+        if (websocketRef.current?.readyState === WebSocket.OPEN) {
           websocketRef.current.send(arrayBuffer);
         }
-
-        // Stop all tracks
         stream.getTracks().forEach(track => track.stop());
       };
 
       mediaRecorder.start();
       setIsRecording(true);
-      setStatus("Recording... (Press SPACE to stop)");
-
+      setStatus("Listening...");
     } catch (error) {
-      console.error('Error accessing microphone:', error);
-      setStatus(`Microphone error: ${error instanceof Error ? error.message : 'Unknown error'}`);
+      console.error('Microphone error:', error);
+      toast.error("Could not access microphone");
     }
   };
 
@@ -241,16 +224,15 @@ const InterviewPage: React.FC = () => {
     if (mediaRecorderRef.current && isRecording) {
       mediaRecorderRef.current.stop();
       setIsRecording(false);
-      setStatus("Processing audio...");
+      setStatus("Processing answer...");
     }
   };
 
   const playAudio = async (audioBlob: Blob) => {
     try {
       setIsPlaying(true);
-      setStatus("AI is speaking...");
-
-      // Stop any currently playing audio
+      setStatus("Interviewer is speaking...");
+      
       if (currentAudioRef.current) {
         currentAudioRef.current.pause();
         currentAudioRef.current = null;
@@ -269,202 +251,158 @@ const InterviewPage: React.FC = () => {
 
       audio.onerror = () => {
         setIsPlaying(false);
-        setStatus("Error playing audio");
-        URL.revokeObjectURL(audioUrl);
-        currentAudioRef.current = null;
-        setTimeout(() => setStatus("Ready"), 3000);
+        setStatus("Ready");
       };
 
       await audio.play();
-
     } catch (error) {
-      console.error('Error playing audio:', error);
       setIsPlaying(false);
-      setStatus("Audio playback error");
-      setTimeout(() => setStatus("Ready - Press SPACE to start/stop recording"), 3000);
-    }
-  };
-
-  const deleteSession = async () => {
-    try {
-      setStatus("Deleting session...");
-      const { data: sessionData } = await supabase.auth.getSession();
-      const accessToken = sessionData.session?.access_token;
-      const response = await fetch(`${serverUrl}/delete_session`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${accessToken}`,
-        },
-        body: JSON.stringify({ session_id: sessionId }),
-      });
-
-      if (response.ok) {
-        setStatus("Session deleted successfully");
-        setTimeout(() => {
-          navigate('/');
-        }, 2000);
-      } else {
-        setStatus(`Failed to delete session: ${response.status}`);
-        setTimeout(() => setStatus("Ready - Press SPACE to start/stop recording"), 3000);
-      }
-    } catch (error) {
-      console.error('Error deleting session:', error);
-      setStatus("Error deleting session");
-      setTimeout(() => setStatus("Ready - Press SPACE to start/stop recording"), 3000);
-    }
-  };
-
-  const stopCurrentAudio = () => {
-    if (currentAudioRef.current) {
-      currentAudioRef.current.pause();
-      currentAudioRef.current = null;
-      setIsPlaying(false);
-      setStatus("Ready");
+      setStatus("Playback error");
     }
   };
 
   const endSession = () => {
-    navigate("/session_result", { state: { sessionId } });
+    navigate("/review-detail", { state: { sessionId } });
   };
 
-  const goBack = () => {
-    navigate('/');
+  const toggleMic = () => {
+    if(isRecording) stopRecording();
+    else startRecording();
   };
 
-  if (!sessionData?.sessionId) {
-    return null; // Will redirect in useEffect
-  }
+  if (!sessionData?.sessionId) return null;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800">
-      {/* Background Image Overlay */}
-      <div
-        className="fixed inset-0 bg-cover bg-center bg-no-repeat opacity-80"
-        style={{ backgroundImage: 'url("/Interviewer_image.png")' }}
-      />
+    <div className="h-screen w-full bg-[#121212] text-white flex flex-col overflow-hidden font-sans">
+      
+      {/* --- Main Video Stage --- */}
+      <div className="flex-1 relative flex items-center justify-center p-4 md:p-8">
+        
+        {/* Interviewer "Feed" */}
+        <div className={`relative w-full max-w-5xl aspect-video bg-neutral-800 rounded-2xl overflow-hidden shadow-2xl transition-all duration-300 ${isPlaying ? 'ring-4 ring-blue-500/50 scale-[1.01]' : ''}`}>
+          
+          {/* Interviewer Image */}
+          <img 
+            src="/Interviewer_image.png" 
+            alt="Interviewer" 
+            className="w-full h-full object-cover object-center"
+          />
 
-      {/* Dark overlay for better contrast */}
-      {/* <div className="absolute inset-0 bg-black opacity-40" /> */}
+          {/* Overlays */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent">
+            {/* Status Pill */}
+            <div className="absolute top-6 left-6 flex items-center gap-2 bg-black/40 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10">
+              <div className={`w-2 h-2 rounded-full ${isConnected ? 'bg-green-500' : 'bg-red-500'}`} />
+              <span className="text-xs font-medium text-white/90">{status}</span>
+            </div>
 
-      <div className="relative z-10 min-h-screen">
-        {/* Header - Session Info */}
-        <div className="fixed top-6 left-6 right-6 z-20">
-          <div className="flex items-center space-x-4">
-            <button
-              onClick={goBack}
-              className="flex items-center justify-center w-10 h-10 
-                        bg-gray-400/30 hover:bg-white/40 
-                        rounded-lg 
-                        transition-colors duration-500 ease-in-out"
-            >
-              <ArrowLeft className="w-5 h-5 text-white" />
-            </button>
+            {/* Name Tag */}
+            <div className="absolute bottom-6 left-6">
+              <h2 className="text-xl font-semibold text-white tracking-wide">HR Manager</h2>
+              <p className="text-white/60 text-sm">Talent Acquisition Team</p>
+            </div>
+          </div>
+
+          {/* AI Audio Visualizer (Simulated) */}
+          {isPlaying && (
+             <div className="absolute bottom-6 right-6 flex items-end gap-1 h-8">
+               {[...Array(5)].map((_, i) => (
+                 <div key={i} className="w-1.5 bg-blue-400 animate-pulse rounded-t-full" style={{ height: `${Math.random() * 100}%`, animationDelay: `${i * 0.1}s` }} />
+               ))}
+             </div>
+          )}
+        </div>
+
+        {/* User Self View (Picture in Picture) */}
+        <div className={`absolute bottom-8 right-8 w-48 md:w-64 aspect-video bg-black rounded-xl overflow-hidden shadow-2xl border-2 border-neutral-800 transition-all duration-300 ${isRecording ? 'border-red-500 shadow-red-500/20' : ''}`}>
+          {cameraEnabled ? (
+            <video 
+              ref={videoRef} 
+              autoPlay 
+              muted 
+              playsInline 
+              className="w-full h-full object-cover transform scale-x-[-1]" // Mirror effect
+            />
+          ) : (
+            <div className="w-full h-full flex items-center justify-center bg-neutral-800">
+              <VideoOff className="w-8 h-8 text-neutral-500" />
+            </div>
+          )}
+          <div className="absolute bottom-2 left-2 text-xs font-medium bg-black/50 px-2 py-0.5 rounded">You</div>
+          
+          {/* Mic Status Icon on Self View */}
+          <div className="absolute top-2 right-2 p-1.5 rounded-full bg-black/50 backdrop-blur-sm">
+             {isRecording ? <Mic className="w-3 h-3 text-red-500" /> : <MicOff className="w-3 h-3 text-red-500" />}
           </div>
         </div>
-
-        {/* Recording Interface - Bottom Right */}
-        {/* <div className="fixed bottom-6 right-6 bg-white/10 backdrop-blur-md rounded-3xl p-6 w-60 border border-white/20 shadow-2xl">
-
-          
-          <div className="text-center mb-6"> */}
-            {/* <div className="mb-4">
-              <div className={`w-16 h-16 mx-auto rounded-full flex items-center justify-center transition-all duration-300 ${isRecording
-                  ? 'bg-red-500 shadow-lg shadow-red-500/50 animate-pulse'
-                  : isPlaying
-                    ? 'bg-green-500 shadow-lg shadow-green-500/50'
-                    : isAuthenticated
-                      ? 'bg-blue-500/20 border-2 border-blue-400'
-                      : isConnected
-                        ? 'bg-yellow-500/20 border-2 border-yellow-400'
-                        : 'bg-gray-500/20 border-2 border-gray-400'
-                }`}>
-                {isRecording ? (
-                  <Mic className="w-6 h-6 text-white" />
-                ) : isPlaying ? (
-                  <Volume2 className="w-6 h-6 text-white animate-bounce" />
-                ) : isAuthenticated ? (
-                  <MicOff className="w-6 h-6 text-blue-400" />
-                ) : (
-                  <MicOff className="w-6 h-6 text-gray-400" />
-                )}
-              </div>
-            </div> */}
-
-            {/* All status indicators now inside the control panel */}
-            
-
-            {/* Instructions */}
-{/*             
-          </div> */}
-
-          {/* Control Buttons */}
-          <div className="space-y-3">
-            {/* {isPlaying && (
-              <button
-                onClick={stopCurrentAudio}
-                className="w-full flex items-center justify-center space-x-2 py-2 bg-orange-500 hover:bg-orange-600 text-white rounded-xl transition-colors font-medium text-sm"
-              >
-                <VolumeX className="w-4 h-4" />
-                <span>Stop Audio</span>
-              </button>
-            )} */}
-
-            {/* <button
-              onClick={deleteSession}
-              disabled={isRecording || isPlaying}
-              className="w-full flex items-center justify-center space-x-2 py-2 bg-red-500 hover:bg-red-600 disabled:bg-gray-600 disabled:cursor-not-allowed text-white rounded-xl transition-colors font-medium text-sm"
-            >
-              <Trash2 className="w-4 h-4" />
-              <span>Delete Session</span>
-            </button> */}
-
-            
-          
-        </div>
-        <div className='fixed p-3 bottom-0 right-0'>
-        <button
-              onClick={endSession}
-              className="p-4 flex items-center justify-center space-x-2 py-2 bg-red-600/30 hover:bg-red-500/80  text-white rounded-xl transition-colors text-xs shadow-lg duration-300 "
-            >
-              <span>End</span>
-        </button>
-        </div>
-        <div className={`fixed p-3 top-0 right-0`}>
-          {/* ${status.includes("Processing") || status.includes("Authenticating") || status.includes("Connecting") 
-                ? 'bg-blue-500/20 border border-blue-500/30'
-                : (status.includes("AI is speaking") || status.includes("Connected") || status.includes("Ready"))
-                  ? 'bg-green-500/20 border border-green-500/30'
-                  : status.includes("Disconnected") || status.includes("Failed") || status.includes("Error") || status.includes("Recording")
-                    ? 'bg-red-500/20 border border-red-500/30'
-                    : 'bg-black/30' */}
-              <div className="flex items-center justify-center space-x-2">
-                {(status.includes("Processing") || status.includes("Authenticating") || status.includes("Connecting")) && (
-                  <div className="w-4 h-4 bg-green-400 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                )}
-                {(status.includes("AI is speaking") || status.includes("Connected")) && (
-                  <div className="w-2 h-2 bg-green-400 rounded-full"></div>
-                )}
-                {status.includes("Recording") && (
-                  <div className="w-2 h-2 bg-red-400 rounded-full animate-ping"></div>
-                )}
-                {(status.includes("Disconnected") || status.includes("Failed") || status.includes("Error")) && (
-                  <div className="w-2 h-2 bg-red-400 rounded-full"></div>
-                )}
-                <p className={`text-xs font-thin ${status.includes("failed")?"text-white":"text-white"}`}>{status}</p>
-              </div>
-            </div>
-        {isAuthenticated && !isRecording && !isPlaying && !status.includes("Processing") && (
-              <div className="fixed bottom-0 left-0 text-white/80 text-sm">
-                <p className=" p-8 flex items-center justify-center space-x-2">
-                  <kbd className="px-2 py-1 bg-white/20 rounded text-xs font-mono">SPACE</kbd>
-                  <span>Press to start/stop recording</span>
-                </p>
-              </div>
-            )}
       </div>
 
-      {/* REMOVED ALL MIDDLE SCREEN OVERLAYS - No floating indicators anymore */}
+      {/* --- Control Bar --- */}
+      <div className="h-20 bg-neutral-900 border-t border-white/5 flex items-center justify-between px-6 md:px-10 z-50">
+        
+        {/* Left: Time / Settings */}
+        <div className="flex items-center gap-4 text-white/50 text-sm font-medium w-1/3">
+          <span>{new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+          <div className="h-4 w-[1px] bg-white/10"></div>
+          <span className="truncate max-w-[150px]">{sessionId.slice(0, 8)}...</span>
+        </div>
+
+        {/* Center: Main Controls */}
+        <div className="flex items-center justify-center gap-4 w-1/3">
+            {/* Cam Toggle (Visual only for now) */}
+            <button 
+              onClick={() => setCameraEnabled(!cameraEnabled)}
+              className={`p-3 rounded-full transition-all duration-200 ${cameraEnabled ? 'bg-neutral-800 hover:bg-neutral-700 text-white' : 'bg-red-500/10 text-red-500'}`}
+            >
+              {cameraEnabled ? <Video className="w-6 h-6" /> : <VideoOff className="w-6 h-6" />}
+            </button>
+
+            {/* Main Mic Button */}
+            <button 
+              onClick={toggleMic}
+              disabled={isPlaying || !isConnected}
+              className={`group relative p-4 rounded-full transition-all duration-300 flex items-center justify-center
+                ${isRecording 
+                  ? 'bg-red-600 hover:bg-red-700 text-white ring-4 ring-red-500/30' 
+                  : isPlaying 
+                    ? 'bg-neutral-800 cursor-not-allowed opacity-50' 
+                    : 'bg-neutral-700 hover:bg-neutral-600 text-white'}`}
+            >
+               {isRecording ? <Mic className="w-6 h-6" /> : <MicOff className="w-6 h-6" />}
+               
+               {/* Spacebar Tooltip */}
+               {!isRecording && !isPlaying && (
+                 <span className="absolute -top-10 left-1/2 -translate-x-1/2 bg-white text-black text-xs font-bold px-2 py-1 rounded shadow-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                   Press SPACE to talk
+                 </span>
+               )}
+            </button>
+
+            {/* End Call */}
+            <button 
+              onClick={endSession}
+              className="p-3 rounded-full bg-red-600/10 hover:bg-red-600 text-red-500 hover:text-white transition-all duration-200"
+              title="End Interview"
+            >
+              <PhoneOff className="w-6 h-6" />
+            </button>
+        </div>
+
+        {/* Right: Secondary Actions */}
+        <div className="flex items-center justify-end gap-3 w-1/3 text-white/70">
+           {/* Visualizer when recording */}
+           {isRecording && (
+              <div className="flex items-center gap-1 h-6">
+                <span className="text-xs font-medium text-red-400 mr-2 animate-pulse">Recording...</span>
+                {[...Array(4)].map((_, i) => (
+                  <div key={i} className="w-1 bg-red-500 animate-[bounce_1s_infinite]" style={{ height: '60%', animationDelay: `${i * 0.1}s` }} />
+                ))}
+              </div>
+           )}
+           <button className="p-2 hover:bg-white/10 rounded-full"><Settings className="w-5 h-5" /></button>
+           <button className="p-2 hover:bg-white/10 rounded-full"><MoreVertical className="w-5 h-5" /></button>
+        </div>
+      </div>
     </div>
   );
 };

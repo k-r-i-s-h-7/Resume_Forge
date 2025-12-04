@@ -225,7 +225,7 @@ Your next response:""")
     Interview_review_prompt = ChatPromptTemplate.from_messages([
     ("system", """
 You are an HR reviewer evaluating an interview conversation between yourself and a candidate.
-Your goal: provide a **short, structured, and professional** assessment.
+Your goal: provide a **structured, and professional** assessment.
 
 ### Evaluation Criteria:
      
