@@ -1,36 +1,13 @@
-Projects: 
-    □ Habit Tracker App:
-        □ Build backend routes in Flask @2h
-        □ Connect routes in React Native @1h
-        □ Add graph for progress tracking @30m
 
-    □ AI Code Editor Agent:
-        □ File reader tool @45m
-        □ Code writer tool @50m
-        □ Agent evaluation flow @35m
-
-    □ Pharmacy App:
-        □ Add medicine search component in React @40m
-        □ Connect Express backend route @20m
-        □ UI polish with Tailwind @20m
-
-    □ Web3 Learning:
-        □ Smart contract basics @30m
-        □ Wallet connection flow @40m
-
-    Nested: (3)
-    □ Parent Task
-        □ Subtask 1
-            □ Subtask 1.1
-            □ Subtask 1.2
-        □ Subtask 2
-    □ Another Parent
 
 Todos: 
 
 
     New:
-    □ Press Cmd/Ctrl+Enter to add a new todo
+    ☐ Add resume pdf file as preview itself instead of string
+    ☐ Roadmap to Shpw user
+    ☐ Better llm for the tool calling
+    
 
     Done:
         ✔ Done @done(25-11-28 15:16)

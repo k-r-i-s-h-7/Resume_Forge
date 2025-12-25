@@ -15,7 +15,9 @@ class Config:
     
     REDIS_URL = os.getenv("REDIS_URL", "redis://localhost:6379/0")
     CEREBRAS_API_KEY = os.getenv("CEREBRAS_API_KEY")
-    
+    SAMBANOVA_API_KEY = os.getenv("SAMBANOVA_API_KEY")
+    GEMINI_API_KEY=os.getenv("GEMINI_API_KEY")
+    CLAUDE_API_KEY = os.getenv("ANTHROPIC_API_KEY")
     SUPABASE_URL = os.getenv("SUPABASE_URL")
     SUPABASE_ANON_KEY = os.getenv("SUPABASE_ANON_KEY")
     SUPABASE_API_KEY = os.getenv("SUPABASE_API_KEY")

@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { useAuth } from "../contexts/AuthContext";
 import { FcGoogle } from "react-icons/fc";
-import { FaGithub, FaUser, FaEnvelope, FaLock, FaArrowRight, FaChild, FaRocket, FaChartLine, FaComments } from "react-icons/fa";
-import { useNavigate } from "react-router-dom";
+import { FaGithub, FaArrowRight, FaEnvelope, FaLock, FaCheckCircle } from "react-icons/fa";
+import { useNavigate, Link } from "react-router-dom";
 
 const Login: React.FC = () => {
   const [email, setEmail] = useState("");
@@ -42,178 +42,175 @@ const Login: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 flex items-center justify-center p-4 relative overflow-hidden">
-      {/* Animated Background Elements */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute -top-40 -right-32 w-80 h-80 bg-blue-600/10 rounded-full blur-3xl"></div>
-        <div className="absolute -bottom-40 -left-32 w-80 h-80 bg-indigo-600/10 rounded-full blur-3xl"></div>
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-sky-600/5 rounded-full blur-3xl"></div>
-      </div>
+    <div className="min-h-screen bg-blue-50/50 flex items-center justify-center p-4 lg:p-8 font-sans">
+      
+      {/* Main Card Container */}
+      <div className="w-full max-w-5xl bg-white rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.1)] overflow-hidden flex flex-col lg:flex-row min-h-[600px]">
+        
+        {/* --- LEFT SIDE: Visual & Branding (The "Image" Area) --- */}
+        <div className="lg:w-1/2 bg-blue-600 relative overflow-hidden flex flex-col justify-between p-12 text-white">
+            {/* Background Decoration */}
+            <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500 rounded-full blur-3xl opacity-50 -mr-16 -mt-16"></div>
+            <div className="absolute bottom-0 left-0 w-64 h-64 bg-blue-700 rounded-full blur-3xl opacity-50 -ml-16 -mb-16"></div>
+            
+            {/* Pattern Overlay */}
+            <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(#ffffff 1px, transparent 1px)', backgroundSize: '24px 24px' }}></div>
 
-      <div className="relative w-full max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-          {/* Left Side - Branding & Features */}
-          <div className="text-white space-y-8">
-            <div className="space-y-4">
-              <div className="flex items-center space-x-3">
-                <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-cyan-400 rounded-2xl flex items-center justify-center shadow-lg">
-                  <FaRocket className="w-6 h-6 text-white" />
+            <div className="relative z-10">
+                <div className="flex items-center gap-2 mb-8">
+                    <div className="w-8 h-8 bg-white/20 backdrop-blur-md rounded-lg flex items-center justify-center">
+                        <div className="w-4 h-4 bg-white rounded-full"></div>
+                    </div>
+                    <span className="font-bold text-xl tracking-tight">InterviewAI</span>
                 </div>
-                <h1 className="text-4xl font-bold bg-gradient-to-r from-white to-blue-200 bg-clip-text text-transparent">
-                  InterviewAI
-                </h1>
-              </div>
-              <p className="text-xl text-blue-200 font-light">
-                {isSignUp 
-                  ? "Transform your interview preparation with AI-powered practice sessions" 
-                  : "Welcome back to your professional interview coach"
-                }
-              </p>
+
+                <h2 className="text-4xl font-bold leading-tight mb-6">
+                    Master your interview skills with AI.
+                </h2>
+                <p className="text-blue-100 text-lg leading-relaxed max-w-md">
+                    Join thousands of professionals who are landing their dream jobs by practicing with our realistic AI voice models.
+                </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {[
-                { icon: FaComments, text: "Real-time AI Conversations", color: "from-green-500 to-emerald-400" },
-                { icon: FaChartLine, text: "Performance Analytics", color: "from-purple-500 to-pink-400" },
-                { icon: FaChild, text: "Enterprise-grade Security", color: "from-orange-500 to-red-400" },
-                { icon: FaUser, text: "Personalized Feedback", color: "from-cyan-500 to-blue-400" }
-              ].map((feature, index) => (
-                <div key={index} className="flex items-center space-x-3 p-4 bg-white/5 rounded-2xl backdrop-blur-sm border border-white/10 hover:bg-white/10 transition-all duration-300">
-                  <div className={`w-10 h-10 bg-gradient-to-r ${feature.color} rounded-xl flex items-center justify-center shadow-lg`}>
-                    <feature.icon className="w-5 h-5 text-white" />
-                  </div>
-                  <span className="text-blue-100 font-medium text-sm">{feature.text}</span>
+            {/* Floating Testimonial Card */}
+            <div className="relative z-10 bg-white/10 backdrop-blur-xl border border-white/20 p-6 rounded-2xl mt-12 transform lg:translate-x-4 hover:scale-[1.02] transition-transform duration-300 cursor-default">
+                <div className="flex items-center gap-2 mb-3 text-yellow-300 text-sm">
+                    ★★★★★
                 </div>
-              ))}
+                <p className="text-sm font-medium leading-relaxed mb-4">
+                    "I used this for 3 days before my Google interview. The feedback on my speaking pace was a game changer. I got the offer!"
+                </p>
+                <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 bg-gradient-to-br from-blue-400 to-cyan-300 rounded-full flex items-center justify-center text-xs font-bold shadow-md">
+                        JD
+                    </div>
+                    <div>
+                        <div className="text-xs font-bold">James D.</div>
+                        <div className="text-[10px] text-blue-200 uppercase tracking-wider">Software Engineer</div>
+                    </div>
+                </div>
             </div>
+        </div>
 
-            <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10">
-              <div className="flex items-center space-x-4">
-                <div className="flex-shrink-0">
-                  <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-cyan-400 rounded-2xl flex items-center justify-center">
-                    <FaChild className="w-6 h-6 text-white" />
-                  </div>
-                </div>
-                <div>
-                  <h3 className="text-white font-semibold">Trusted by Professionals</h3>
-                  <p className="text-blue-200 text-sm mt-1">Join thousands who've improved their interview skills with AI</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Side - Login Form */}
-          <div className="bg-white/10 backdrop-blur-2xl rounded-3xl p-8 border border-white/20 shadow-2xl">
-            <div className="text-center mb-8">
-              <h2 className="text-3xl font-bold text-white mb-2">
-                {isSignUp ? 'Create Account' : 'Welcome Back'}
-              </h2>
-              <p className="text-blue-200/80">
-                {isSignUp ? 'Start your journey to interview mastery' : 'Sign in to continue your progress'}
-              </p>
-            </div>
-
-            {error && (
-              <div className="bg-red-500/10 border border-red-500/20 text-red-200 px-4 py-3 rounded-2xl mb-6 flex items-center space-x-3">
-                <div className="w-2 h-2 bg-red-400 rounded-full"></div>
-                <span className="text-sm font-medium">{error}</span>
-              </div>
-            )}
-
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="space-y-4">
-                <div className="relative group">
-                  <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                    <FaEnvelope className="h-5 w-5 text-blue-300 group-focus-within:text-cyan-400 transition-colors" />
-                  </div>
-                  <input
-                    className="w-full pl-12 pr-4 py-4 bg-white/5 border border-white/10 rounded-2xl focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none transition-all duration-300 text-white placeholder-blue-200/60 backdrop-blur-sm"
-                    placeholder="Enter your email"
-                    value={email}
-                    onChange={e => setEmail(e.target.value)}
-                    type="email"
-                    required
-                    disabled={loading}
-                  />
+        {/* --- RIGHT SIDE: Login Form --- */}
+        <div className="lg:w-1/2 p-8 md:p-12 lg:p-16 flex flex-col justify-center bg-white relative">
+            
+            <div className="max-w-sm mx-auto w-full">
+                <div className="mb-10">
+                    <h3 className="text-3xl font-bold text-slate-900 mb-2">
+                        {isSignUp ? 'Create an account' : 'Welcome back'}
+                    </h3>
+                    <p className="text-slate-500">
+                        {isSignUp ? 'Start your 7-day free trial.' : 'Please enter your details.'}
+                    </p>
                 </div>
 
-                <div className="relative group">
-                  <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                    <FaLock className="h-5 w-5 text-blue-300 group-focus-within:text-cyan-400 transition-colors" />
-                  </div>
-                  <input
-                    className="w-full pl-12 pr-4 py-4 bg-white/5 border border-white/10 rounded-2xl focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none transition-all duration-300 text-white placeholder-blue-200/60 backdrop-blur-sm"
-                    placeholder="Enter your password"
-                    type="password"
-                    value={password}
-                    onChange={e => setPassword(e.target.value)}
-                    required
-                    disabled={loading}
-                  />
-                </div>
-              </div>
-
-              <button
-                className="w-full py-4 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white font-semibold rounded-2xl shadow-2xl hover:shadow-3xl transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 flex items-center justify-center space-x-3 group"
-                type="submit"
-                disabled={loading}
-              >
-                {loading ? (
-                  <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                ) : (
-                  <>
-                    <span className="text-lg">{isSignUp ? 'Create Account' : 'Sign In'}</span>
-                    <FaArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
-                  </>
+                {error && (
+                    <div className="mb-6 bg-red-50 border border-red-100 text-red-600 px-4 py-3 rounded-xl text-sm flex items-center gap-2">
+                        <span className="block w-1.5 h-1.5 bg-red-500 rounded-full"></span>
+                        {error}
+                    </div>
                 )}
-              </button>
-            </form>
 
-            <div className="relative my-8">
-              <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-white/20"></div>
-              </div>
-              <div className="relative flex justify-center">
-                <span className="px-4 bg-transparent text-blue-200/70 text-sm">Or continue with</span>
-              </div>
+                <form onSubmit={handleSubmit} className="space-y-5">
+                    <div className="space-y-1">
+                        <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider ml-1">Email</label>
+                        <div className="relative">
+                            <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
+                                <FaEnvelope />
+                            </div>
+                            <input
+                                type="email"
+                                value={email}
+                                onChange={e => setEmail(e.target.value)}
+                                className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 text-slate-900 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all placeholder-slate-400 font-medium"
+                                placeholder="name@company.com"
+                                required
+                                disabled={loading}
+                            />
+                        </div>
+                    </div>
+
+                    <div className="space-y-1">
+                        <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider ml-1">Password</label>
+                        <div className="relative">
+                            <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
+                                <FaLock />
+                            </div>
+                            <input
+                                type="password"
+                                value={password}
+                                onChange={e => setPassword(e.target.value)}
+                                className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 text-slate-900 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all placeholder-slate-400 font-medium"
+                                placeholder="••••••••"
+                                required
+                                disabled={loading}
+                            />
+                        </div>
+                    </div>
+
+                    {!isSignUp && (
+                        <div className="flex justify-end">
+                            <button type="button" className="text-sm font-semibold text-blue-600 hover:text-blue-700">
+                                Forgot password?
+                            </button>
+                        </div>
+                    )}
+
+                    <button
+                        type="submit"
+                        disabled={loading}
+                        className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 rounded-xl transition-all shadow-lg shadow-blue-600/20 hover:shadow-blue-600/30 active:scale-[0.98] flex items-center justify-center gap-2"
+                    >
+                        {loading ? (
+                            <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                        ) : (
+                            <>
+                                {isSignUp ? 'Get Started' : 'Sign in'}
+                                <FaArrowRight className="w-3.5 h-3.5" />
+                            </>
+                        )}
+                    </button>
+                </form>
+
+                <div className="relative my-8">
+                    <div className="absolute inset-0 flex items-center">
+                        <div className="w-full border-t border-slate-200"></div>
+                    </div>
+                    <div className="relative flex justify-center text-xs uppercase tracking-wider">
+                        <span className="bg-white px-4 text-slate-400 font-semibold">Or continue with</span>
+                    </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                    <button
+                        onClick={handleGoogleLogin}
+                        disabled={loading}
+                        className="flex items-center justify-center gap-2 py-2.5 border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors font-medium text-slate-700"
+                    >
+                        <FcGoogle className="w-5 h-5" />
+                        <span>Google</span>
+                    </button>
+                    <button
+                        onClick={handleGithubLogin}
+                        disabled={loading}
+                        className="flex items-center justify-center gap-2 py-2.5 border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors font-medium text-slate-700"
+                    >
+                        <FaGithub className="w-5 h-5" />
+                        <span>GitHub</span>
+                    </button>
+                </div>
+
+                <p className="mt-8 text-center text-sm text-slate-500">
+                    {isSignUp ? "Already have an account?" : "Don't have an account?"}{" "}
+                    <button
+                        onClick={() => setIsSignUp(!isSignUp)}
+                        className="font-bold text-blue-600 hover:text-blue-700 transition-colors"
+                    >
+                        {isSignUp ? "Log in" : "Sign up"}
+                    </button>
+                </p>
             </div>
-
-            <div className="grid grid-cols-2 gap-4">
-              <button
-                className="py-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl transition-all duration-300 flex items-center justify-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed group"
-                onClick={handleGoogleLogin}
-                disabled={loading}
-              >
-                <FcGoogle size={20} />
-                <span className="text-white text-sm font-medium">Google</span>
-              </button>
-
-              <button
-                className="py-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl transition-all duration-300 flex items-center justify-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed group"
-                onClick={handleGithubLogin}
-                disabled={loading}
-              >
-                <FaGithub size={20} className="text-white" />
-                <span className="text-white text-sm font-medium">GitHub</span>
-              </button>
-            </div>
-
-            <div className="mt-8 text-center">
-              <button
-                className="text-cyan-300 hover:text-cyan-200 font-medium transition-all duration-300 flex items-center justify-center space-x-2 mx-auto group"
-                onClick={() => setIsSignUp(!isSignUp)}
-                type="button"
-              >
-                <span>
-                  {isSignUp 
-                    ? "Already have an account? Sign in" 
-                    : "Don't have an account? Sign up"
-                  }
-                </span>
-                <FaArrowRight className="w-3 h-3 transform group-hover:translate-x-1 transition-transform" />
-              </button>
-            </div>
-          </div>
         </div>
       </div>
     </div>

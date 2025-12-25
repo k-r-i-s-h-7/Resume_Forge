@@ -10,6 +10,8 @@ from langchain_cerebras import ChatCerebras
 from datetime import datetime
 from groq import AsyncGroq
 from langchain_groq import ChatGroq
+from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_anthropic import ChatAnthropic
 from asyncio import timeout
 import asyncio
 import httpx
@@ -29,19 +31,31 @@ router = APIRouter(tags=["interview"])
 groq_client = AsyncGroq(api_key=config.GROQ_API_KEY)
 
 model_2 = ChatGroq(
-    model="openai/gpt-oss-20b",
+    model="openai/gpt-oss-120b",
     api_key=config.GROQ_API_KEY,
-
+    temperature=0.95
+)
+model_smart = ChatGoogleGenerativeAI(
+    model="gemini-3-flash-preview",
+    api_key = config.GEMINI_API_KEY,
+    temperature=0.8
+)
+model_claude = ChatAnthropic(
+    model = "claude-haiku-4-5",
+    api_key = config.CLAUDE_API_KEY,
+    temperature=0.8
 )
 model_speed = ChatCerebras(
     model="gpt-oss-120b",
     api_key=config.CEREBRAS_API_KEY,
-    
+    temperature=0.8
     )
-# llama-3.3-70b 
-chain_2 = Prompts.interview_prompt_base | model_2
-chain_speed = Prompts.interview_prompt_base | model_speed
 
+# llama-3.3-70b
+chain_2 = Prompts.interview_prompt_base | model_2
+chain_speed = Prompts.interview_prompt_base | model_2
+chain_smart = Prompts.interview_prompt_base | model_smart
+chain_claude = Prompts.interview_prompt_base | model_claude
 reviewer = Reviewer()
 
 @router.post("/upload_resume")
@@ -236,7 +250,7 @@ async def process_audio_data(session_id,audio_data):
         history=data["conversation_history"]
         desc = data["job_description"]
         async with timeout(30):
-            res = await chain_speed.ainvoke({
+            res = await chain_claude.ainvoke({
                 "last_text": text,
                 "history": history,
                 "resume": resume,

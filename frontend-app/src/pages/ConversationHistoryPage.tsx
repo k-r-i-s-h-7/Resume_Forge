@@ -358,7 +358,7 @@ const ConversationHistoryPage = () => {
                           <div className={`text-[15px] leading-relaxed whitespace-pre-wrap ${
                             isAi 
                               ? 'text-slate-700 bg-blue-50/50 -mx-4 px-4 py-3 rounded-lg border border-transparent' 
-                              : 'text-slate-600'
+                              : 'text-slate-600 bg-sky-50 -mx-4 px-4 py-3 rounded-lg border border-transparent'
                           }`}>
                             {msg.content}
                           </div>

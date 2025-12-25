@@ -6,11 +6,13 @@ import {
   CheckCircle, XCircle, Star, TrendingUp, FileText, Calendar,
   Clock, Download, ArrowLeft, MessageSquare, RotateCcw,
   BarChart3, Brain, Target, Zap, ChevronRight, Share2, Printer,
-  Home, Award, Loader, Sparkles, Trophy, Lightbulb, Crown, Shield, Users
+  Home, Award, Loader2, Sparkles, Trophy, Lightbulb, Crown, Shield, Users,
+  CheckCircle2, AlertTriangle
 } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/utils/SupabaseClient';
 import remarkGfm from 'remark-gfm';
+import { StaticWavyBackground } from '@/components/StaticWavy';
 
 interface QuestionBreakdown {
   Question: string;
@@ -119,16 +121,9 @@ const ReviewDetailPage: React.FC = () => {
   if (loading) {
     return (
       <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
-        <div className="bg-white rounded-2xl p-10 max-w-md w-full border border-slate-200 shadow-xl text-center">
-          <div className="relative mb-6">
-            <Loader className="w-16 h-16 text-blue-600 mx-auto animate-spin" />
-            <Sparkles className="w-6 h-6 text-yellow-500 absolute -top-1 -right-1 animate-pulse" />
-          </div>
-          <h2 className="text-slate-900 text-xl font-bold mb-4">Analyzing Performance</h2>
-          <p className="text-slate-500 mb-8">Please wait while we process your interview results...</p>
-          <div className="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
-            <div className="h-full bg-gradient-to-r from-blue-500 to-blue-600 animate-pulse rounded-full"></div>
-          </div>
+        <div className="flex flex-col items-center gap-4">
+          <Loader2 className="w-10 h-10 text-blue-600 animate-spin" />
+          <p className="text-slate-600 font-medium">Generating performance analysis...</p>
         </div>
       </div>
     );
@@ -138,7 +133,7 @@ const ReviewDetailPage: React.FC = () => {
   if (error || !review) {
     return (
       <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
-        <div className="bg-white rounded-2xl p-10 max-w-md w-full border border-slate-200 shadow-xl text-center">
+        <div className="bg-white/80 rounded-2xl p-10 max-w-md w-full border border-slate-200 shadow-xl text-center">
           <XCircle className="w-16 h-16 text-red-500 mx-auto mb-6" />
           <h2 className="text-slate-900 text-xl font-bold mb-2">
             {error ? 'Error Loading Report' : 'Report Not Found'}
@@ -148,7 +143,7 @@ const ReviewDetailPage: React.FC = () => {
           </p>
           <button
             onClick={() => navigate('/review-history')}
-            className="w-full py-3 bg-slate-900 text-white rounded-lg font-medium hover:bg-slate-800 transition-colors"
+            className="w-full py-3 bg-slate-900 text-white rounded-xl font-medium hover:bg-slate-800 transition-colors"
           >
             Return to Reviews
           </button>
@@ -161,13 +156,6 @@ const ReviewDetailPage: React.FC = () => {
   const confidencePercentage = Math.round((confidence / 5) * 100);
 
   // --- Helpers ---
-  const getScoreColor = (score: number, max: number = 5) => {
-    const percentage = (score / max) * 100;
-    if (percentage >= 80) return 'text-emerald-600 bg-emerald-50 border-emerald-200';
-    if (percentage >= 60) return 'text-amber-600 bg-amber-50 border-amber-200';
-    return 'text-red-600 bg-red-50 border-red-200';
-  };
-
   const handleDownloadResults = () => {
     const resultData = { ...review, exportedAt: new Date().toISOString() };
     const dataStr = JSON.stringify(resultData, null, 2);
@@ -182,22 +170,26 @@ const ReviewDetailPage: React.FC = () => {
 
   // --- Render ---
   return (
-    <div className="min-h-screen bg-slate-50 font-sans text-slate-900 selection:bg-blue-100 selection:text-blue-900">
-      
-      {/* 1. Sticky Header */}
-      <header className="sticky top-0 z-30 bg-white border-b border-slate-200 shadow-sm">
+    <div className="min-h-screen bg-slate-50/50 font-sans text-slate-900 selection:bg-blue-100 selection:text-blue-900">
+      <StaticWavyBackground
+                backgroundFill='rgb(242 251 255)'
+              colors={["#A3E2FF", "#1D3FFF", "#22d3ee", "#00B7FF", "#0533FF"]}
+              noiseOffset={3} // Change this number to get a different static wave pattern
+            >
+      {/* 1. Sticky Header - Glassmorphism */}
+      <header className="sticky top-0 z-30 bg-white/80 backdrop-blur-md border-b border-slate-200/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-4">
             <button 
               onClick={() => navigate('/review-history')}
-              className="p-2 hover:bg-slate-100 rounded-lg text-slate-500 transition-colors"
+              className="p-2 hover:bg-slate-100 rounded-lg text-slate-500 transition-colors group"
             >
-              <ArrowLeft className="w-5 h-5" />
+              <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
             </button>
             <div>
               <h1 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                Interview Report
-                <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] uppercase tracking-wider font-bold border border-slate-200">
+                Session Report
+                <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-500 text-[11px] uppercase tracking-wider font-bold border border-slate-200">
                   {new Date(created_at).toLocaleDateString()}
                 </span>
               </h1>
@@ -205,14 +197,13 @@ const ReviewDetailPage: React.FC = () => {
           </div>
           
           <div className="flex items-center gap-2">
-            <button onClick={handleDownloadResults} className="hidden sm:flex items-center gap-2 px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 rounded-lg border border-transparent hover:border-slate-200 transition-all">
+            <button onClick={handleDownloadResults} className="hidden sm:flex items-center gap-2 px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100 rounded-lg transition-all">
               <Download className="w-4 h-4" />
               Export
             </button>
-            <div className="h-6 w-px bg-slate-200 mx-1 hidden sm:block" />
             <button 
               onClick={() => navigate('/voice-chat')}
-              className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg shadow-sm transition-all"
+              className="flex items-center gap-2 px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold rounded-lg shadow-sm hover:shadow-md transition-all"
             >
               <RotateCcw className="w-4 h-4" />
               Retake
@@ -223,93 +214,91 @@ const ReviewDetailPage: React.FC = () => {
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
         
-        {/* 2. Hero Scorecards (Bento Grid) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        {/* 2. Hero Scorecards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
           {/* Status Card */}
-          <div className={`p-6 rounded-2xl border flex flex-col justify-between ${selected === "Yes" ? 'bg-emerald-50 border-emerald-100' : 'bg-white border-slate-200'}`}>
+          <div className={`p-6 rounded-2xl border flex flex-col justify-between shadow-sm ${
+            selected === "Yes" 
+              ? 'bg-gradient-to-br from-emerald-50 to-white border-emerald-100' 
+              : 'bg-white/80 border-slate-200'
+          }`}>
             <div className="flex justify-between items-start">
-              <div className="p-2 bg-white rounded-lg shadow-sm">
-                {selected === "Yes" ? <CheckCircle className="w-6 h-6 text-emerald-500" /> : <XCircle className="w-6 h-6 text-slate-400" />}
+              <div className={`p-2.5 rounded-xl ${selected === "Yes" ? 'bg-emerald-100 text-emerald-600' : 'bg-slate-100 text-slate-500'}`}>
+                {selected === "Yes" ? <CheckCircle2 className="w-6 h-6" /> : <XCircle className="w-6 h-6" />}
               </div>
-              <span className={`text-xs font-bold uppercase tracking-wider ${selected === "Yes" ? 'text-emerald-600' : 'text-slate-500'}`}>
-                Outcome
+              <span className={`text-xs font-bold uppercase tracking-wider py-1 px-2 rounded-full ${selected === "Yes" ? 'bg-emerald-100/50 text-emerald-700' : 'bg-slate-100 text-slate-500'}`}>
+                Result
               </span>
             </div>
             <div>
-              <div className={`text-2xl font-bold ${selected === "Yes" ? 'text-emerald-900' : 'text-slate-900'}`}>
+              <div className={`text-3xl font-bold mt-4 ${selected === "Yes" ? 'text-emerald-900' : 'text-slate-900'}`}>
                 {selected === "Yes" ? "Selected" : "Not Selected"}
               </div>
-              <p className={`text-sm ${selected === "Yes" ? 'text-emerald-700' : 'text-slate-500'}`}>
-                Based on AI Analysis
+              <p className={`text-sm mt-1 font-medium ${selected === "Yes" ? 'text-emerald-600' : 'text-slate-400'}`}>
+                Interview Outcome
               </p>
             </div>
           </div>
 
           {/* Overall Rating */}
-          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div className="bg-white/80 p-6 rounded-2xl border border-slate-100 shadow-[0_2px_8px_rgb(0,0,0,0.04)] flex flex-col justify-between">
             <div className="flex justify-between items-start">
-              <div className="p-2 bg-blue-50 rounded-lg">
-                <Star className="w-6 h-6 text-blue-600" />
+              <div className="p-2.5 bg-blue-50 text-blue-600 rounded-xl border border-blue-100">
+                <Star className="w-6 h-6 fill-blue-600" />
               </div>
-              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Overall</span>
             </div>
             <div>
-              <div className="flex items-baseline gap-1">
-                <span className="text-3xl font-bold text-slate-900">{rating}</span>
-                <span className="text-slate-400 font-medium">/5</span>
+              <div className="flex items-baseline gap-1 mt-4">
+                <span className="text-4xl font-bold text-slate-900">{rating}</span>
+                <span className="text-slate-400 font-semibold text-lg">/5</span>
               </div>
-              <div className="flex gap-0.5 mt-2">
-                {[...Array(5)].map((_, i) => (
-                  <div key={i} className={`h-1.5 flex-1 rounded-full ${i < rating ? 'bg-blue-500' : 'bg-slate-100'}`} />
-                ))}
-              </div>
+              <div className="text-sm text-slate-500 font-medium mt-1">Overall Rating</div>
             </div>
           </div>
 
           {/* Confidence */}
-          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div className="bg-white/80 p-6 rounded-2xl border border-slate-100 shadow-[0_2px_8px_rgb(0,0,0,0.04)] flex flex-col justify-between">
              <div className="flex justify-between items-start">
-              <div className="p-2 bg-purple-50 rounded-lg">
-                <TrendingUp className="w-6 h-6 text-purple-600" />
+              <div className="p-2.5 bg-indigo-50 text-indigo-600 rounded-xl border border-indigo-100">
+                <TrendingUp className="w-6 h-6" />
               </div>
-              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Confidence</span>
             </div>
             <div>
-              <div className="flex items-baseline gap-1">
-                <span className="text-3xl font-bold text-slate-900">{confidencePercentage}%</span>
+              <div className="flex items-baseline gap-1 mt-4">
+                <span className="text-4xl font-bold text-slate-900">{confidencePercentage}%</span>
               </div>
-              <div className="w-full bg-slate-100 h-1.5 rounded-full mt-3 overflow-hidden">
+              <div className="w-full bg-slate-100 h-2 rounded-full mt-3 overflow-hidden">
                 <div 
-                  className="bg-purple-600 h-full rounded-full transition-all duration-1000" 
+                  className="bg-indigo-500 h-full rounded-full transition-all duration-1000" 
                   style={{ width: `${confidencePercentage}%` }}
                 />
               </div>
+              <div className="text-sm text-slate-500 font-medium mt-1">Confidence Score</div>
             </div>
           </div>
 
           {/* Knowledge */}
-          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div className="bg-white/80 p-6 rounded-2xl border border-slate-100 shadow-[0_2px_8px_rgb(0,0,0,0.04)] flex flex-col justify-between">
              <div className="flex justify-between items-start">
-              <div className="p-2 bg-amber-50 rounded-lg">
-                <Brain className="w-6 h-6 text-amber-600" />
+              <div className="p-2.5 bg-amber-50 text-amber-600 rounded-xl border border-amber-100">
+                <Brain className="w-6 h-6" />
               </div>
-              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Knowledge</span>
             </div>
             <div>
-              <div className="flex items-baseline gap-1">
-                <span className="text-3xl font-bold text-slate-900">{knowledge}</span>
-                <span className="text-slate-400 font-medium">/5</span>
+              <div className="flex items-baseline gap-1 mt-4">
+                <span className="text-4xl font-bold text-slate-900">{knowledge}</span>
+                <span className="text-slate-400 font-semibold text-lg">/5</span>
               </div>
-              <p className="text-sm text-slate-500 mt-1">Technical Accuracy</p>
+              <div className="text-sm text-slate-500 font-medium mt-1">Technical Accuracy</div>
             </div>
           </div>
         </div>
 
         {/* 3. Main Content Area */}
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm min-h-[600px] flex flex-col lg:flex-row overflow-hidden">
+        <div className="bg-white/80 rounded-3xl border border-slate-200 shadow-sm min-h-[600px] flex flex-col lg:flex-row overflow-hidden">
           
-          {/* Sidebar Tabs (Desktop) / Top Tabs (Mobile) */}
-          <div className="lg:w-64 bg-slate-50 border-b lg:border-b-0 lg:border-r border-slate-200 p-2 lg:p-4 flex lg:flex-col gap-2 overflow-x-auto">
+          {/* Sidebar Tabs */}
+          <div className="lg:w-64 bg-slate-50/50 border-b lg:border-b-0 lg:border-r border-slate-200 p-2 lg:p-4 flex lg:flex-col gap-2 overflow-x-auto">
             {[
               { id: 'overview', label: 'Overview', icon: BarChart3 },
               { id: 'feedback', label: 'AI Feedback', icon: FileText },
@@ -320,9 +309,9 @@ const ReviewDetailPage: React.FC = () => {
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-all whitespace-nowrap ${
+                  className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all whitespace-nowrap ${
                     activeTab === tab.id 
-                      ? 'bg-white text-blue-700 shadow-sm ring-1 ring-slate-200' 
+                      ? 'bg-white/80 text-blue-700 shadow-sm ring-1 ring-slate-200/60' 
                       : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100'
                   }`}
                 >
@@ -333,95 +322,111 @@ const ReviewDetailPage: React.FC = () => {
             })}
             
             <div className="mt-auto hidden lg:block px-4 py-6">
-               <div className="p-4 bg-blue-50 rounded-xl border border-blue-100">
-                  <h4 className="font-bold text-blue-900 text-sm mb-2">Pro Tip</h4>
-                  <p className="text-xs text-blue-700/80 leading-relaxed">
-                    Review the "Q&A Analysis" to see specifically where your answer differed from the expected technical response.
+               <div className="p-5 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl border border-blue-100">
+                  <div className="flex items-center gap-2 mb-2">
+                    <Sparkles className="w-4 h-4 text-blue-600" />
+                    <h4 className="font-bold text-blue-900 text-sm">Quick Tip</h4>
+                  </div>
+                  <p className="text-xs text-blue-800/80 leading-relaxed font-medium">
+                    Check the "Q&A Analysis" tab to see exactly where your answers deviated from the expected technical standard.
                   </p>
                </div>
             </div>
           </div>
 
           {/* Tab Content */}
-          <div className="flex-1 p-6 lg:p-10 overflow-y-auto max-h-[800px]">
+          <div className="flex-1 p-6 lg:p-10 overflow-y-auto max-h-[800px] bg-white">
             
             {/* OVERVIEW TAB */}
             {activeTab === 'overview' && (
               <div className="space-y-8 animate-in fade-in duration-300">
-                <div>
-                  <h2 className="text-xl font-bold text-slate-900 mb-2">Performance Summary</h2>
-                  <p className="text-slate-500">A high-level view of your interview metrics.</p>
+                <div className="flex items-center justify-between">
+                    <div>
+                        <h2 className="text-xl font-bold text-slate-900">Performance Summary</h2>
+                        <p className="text-slate-500 text-sm">A holistic view of your interview metrics.</p>
+                    </div>
                 </div>
                 
                 {/* Visualizing Success Factors */}
-                <div className="bg-slate-50 p-6 rounded-xl border border-slate-200">
-                   <h3 className="text-sm font-bold text-slate-900 mb-4 flex items-center gap-2">
-                     <Target className="w-4 h-4 text-blue-600" />
-                     Success Factors Visualized
-                   </h3>
-                   <div className="flex justify-center py-4">
-                     {/* Diagram Placeholder */}
-                     <div className="relative w-64 h-64">
-                       <div className="absolute inset-0 flex items-center justify-center">
-                         <div className="w-48 h-48 rounded-full border-4 border-slate-200 flex items-center justify-center">
+                <div className="bg-white/20 p-8 rounded-2xl border border-slate-100 shadow-sm relative overflow-hidden">
+                    <div className="relative z-10 grid md:grid-cols-2 gap-8 items-center">
+                        <div>
+                             <h3 className="text-lg font-bold text-slate-900 mb-2 flex items-center gap-2">
+                              <Target className="w-5 h-5 text-blue-600" />
+                              Metrics Visualization
+                            </h3>
+                            <p className="text-slate-600 text-sm leading-relaxed mb-6">
+                                Your performance is balanced between technical knowledge, confidence, and overall rating. See how you stack up across these dimensions.
+                            </p>
+                            
+                            <div className="flex flex-col gap-3">
+                                <div className="flex items-center justify-between text-sm">
+                                    <span className="text-slate-500 font-medium">Rating</span>
+                                    <span className="font-bold text-slate-900">{rating}/5</span>
+                                </div>
+                                <div className="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+                                    <div className="bg-blue-500 h-full" style={{width: `${(rating/5)*100}%`}}></div>
+                                </div>
+
+                                <div className="flex items-center justify-between text-sm mt-2">
+                                    <span className="text-slate-500 font-medium">Confidence</span>
+                                    <span className="font-bold text-slate-900">{confidencePercentage}%</span>
+                                </div>
+                                <div className="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+                                    <div className="bg-indigo-500 h-full" style={{width: `${confidencePercentage}%`}}></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Diagram Injection: Radar Chart */}
+                        <div className="bg-slate-50 rounded-xl border border-slate-100 p-4 flex items-center justify-center min-h-[200px]">
                            <div className="text-center">
-                             <div className="text-3xl font-bold text-slate-900">{rating}/5</div>
-                             <div className="text-sm text-slate-500">Overall Score</div>
+                                
+                                <p className="text-xs text-slate-400 mt-2 font-medium">Visualizing balance across key metrics</p>
                            </div>
-                         </div>
-                       </div>
-                       <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-2">
-                         <div className="text-xs font-bold text-blue-600">Confidence</div>
-                       </div>
-                       <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-2">
-                         <div className="text-xs font-bold text-amber-600">Knowledge</div>
-                       </div>
-                     </div>
-                   </div>
-                   <p className="text-xs text-center text-slate-500 mt-2">
-                     Your score is a weighted average of these three key pillars.
-                   </p>
+                        </div>
+                    </div>
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-6">
-                  <div className="bg-white p-5 rounded-xl border border-slate-200">
+                  <div className="bg-white/80 p-6 rounded-2xl border border-slate-100 shadow-sm">
                     <div className="flex items-center gap-3 mb-4">
-                      <Clock className="w-5 h-5 text-slate-400" />
-                      <h3 className="font-semibold text-slate-900">Session Metadata</h3>
+                      <div className="p-2 bg-slate-100 rounded-lg"><Clock className="w-4 h-4 text-slate-600" /></div>
+                      <h3 className="font-bold text-slate-900">Session Metadata</h3>
                     </div>
                     <div className="space-y-3">
-                      <div className="flex justify-between text-sm py-2 border-b border-slate-100">
-                        <span className="text-slate-500">Session ID</span>
-                        <span className="font-mono text-slate-700">{review.session_id.substring(0,8)}...</span>
+                      <div className="flex justify-between text-sm py-2 border-b border-slate-50">
+                        <span className="text-slate-500 font-medium">Session ID</span>
+                        <span className="font-mono text-slate-700 bg-slate-100 px-2 py-0.5 rounded text-xs">{review.session_id.substring(0,8)}</span>
                       </div>
-                      <div className="flex justify-between text-sm py-2 border-b border-slate-100">
-                        <span className="text-slate-500">Date</span>
-                        <span className="text-slate-700">{new Date(created_at).toLocaleDateString()}</span>
+                      <div className="flex justify-between text-sm py-2 border-b border-slate-50">
+                        <span className="text-slate-500 font-medium">Date</span>
+                        <span className="text-slate-700 font-semibold">{new Date(created_at).toLocaleDateString()}</span>
                       </div>
-                      <div className="flex justify-between text-sm py-2 border-b border-slate-100">
-                        <span className="text-slate-500">Duration</span>
-                        <span className="text-slate-700">~15 Mins</span>
+                      <div className="flex justify-between text-sm py-2 border-b border-slate-50">
+                        <span className="text-slate-500 font-medium">Duration</span>
+                        <span className="text-slate-700 font-semibold">~15 Mins</span>
                       </div>
                     </div>
                   </div>
 
-                  <div className="bg-white p-5 rounded-xl border border-slate-200">
+                  <div className="bg-white/80 p-6 rounded-2xl border border-slate-100 shadow-sm">
                     <div className="flex items-center gap-3 mb-4">
-                      <BarChart3 className="w-5 h-5 text-slate-400" />
-                      <h3 className="font-semibold text-slate-900">Next Steps</h3>
+                      <div className="p-2 bg-blue-50 rounded-lg"><Lightbulb className="w-4 h-4 text-blue-600" /></div>
+                      <h3 className="font-bold text-slate-900">Actionable Steps</h3>
                     </div>
                     <ul className="space-y-3">
-                      <li className="flex gap-3 text-sm text-slate-600">
-                        <div className="w-1.5 h-1.5 rounded-full bg-blue-500 mt-1.5" />
-                        Review the "Main Flaw" in Question 2.
+                      <li className="flex gap-3 text-sm text-slate-600 items-start">
+                        <CheckCircle2 className="w-4 h-4 text-emerald-500 mt-0.5 shrink-0" />
+                        <span>Review the "Main Flaw" in Question 2 to improve technical depth.</span>
                       </li>
-                      <li className="flex gap-3 text-sm text-slate-600">
-                        <div className="w-1.5 h-1.5 rounded-full bg-blue-500 mt-1.5" />
-                        Improve confidence score by reducing pauses.
+                      <li className="flex gap-3 text-sm text-slate-600 items-start">
+                        <CheckCircle2 className="w-4 h-4 text-emerald-500 mt-0.5 shrink-0" />
+                        <span>Work on reducing pauses to boost your confidence score above 80%.</span>
                       </li>
-                      <li className="flex gap-3 text-sm text-slate-600">
-                        <div className="w-1.5 h-1.5 rounded-full bg-blue-500 mt-1.5" />
-                        Retake interview to validate improvements.
+                      <li className="flex gap-3 text-sm text-slate-600 items-start">
+                        <CheckCircle2 className="w-4 h-4 text-emerald-500 mt-0.5 shrink-0" />
+                        <span>Retake the interview to validate these improvements.</span>
                       </li>
                     </ul>
                   </div>
@@ -431,27 +436,32 @@ const ReviewDetailPage: React.FC = () => {
 
             {/* FEEDBACK TAB */}
             {activeTab === 'feedback' && (
-              <div className="animate-in fade-in duration-300 max-w-3xl">
-                <div className="mb-6">
-                  <h2 className="text-xl font-bold text-slate-900 mb-2">AI Interviewer Feedback</h2>
-                  <p className="text-slate-500">Detailed notes on your overall performance and soft skills.</p>
+              <div className="animate-in fade-in duration-300 max-w-3xl mx-auto">
+                <div className="mb-8 text-center">
+                  <h2 className="text-2xl font-bold text-slate-900 mb-2">AI Interviewer Notes</h2>
+                  <p className="text-slate-500">Qualitative feedback on your soft skills and delivery.</p>
                 </div>
                 
                 {/* Educational Context for Feedback */}
-                <div className="mb-8 bg-blue-50 p-4 rounded-lg border border-blue-100 flex gap-4">
-                  <div className="shrink-0">
+                <div className="mb-8 bg-blue-50/50 p-6 rounded-2xl border border-blue-100 flex flex-col sm:flex-row gap-5 items-start">
+                  <div className="shrink-0 p-3 bg-white/80 rounded-xl shadow-sm border border-blue-100">
                     <Lightbulb className="w-6 h-6 text-blue-600" />
                   </div>
-                  <div>
-                    <h4 className="text-sm font-bold text-blue-900">Structuring Your Answers</h4>
-                    <p className="text-xs text-blue-800 mt-1">
-                      The AI evaluates your responses based on clarity and structure. Use the diagram above to structure future answers using the Situation, Task, Action, Result (STAR) method.
+                  <div className="flex-1">
+                    <h4 className="text-base font-bold text-blue-900 mb-2">Structuring Your Answers (STAR Method)</h4>
+                    <p className="text-sm text-blue-800/80 mb-4 leading-relaxed">
+                      The AI evaluates your responses based on clarity and structure. Review the diagram below to understand how to structure future answers using the Situation, Task, Action, Result (STAR) method.
                     </p>
+                    
+                    {/* Diagram Injection: STAR Method */}
+                    <div className="bg-white/80 rounded-xl border border-blue-100 p-4 flex items-center justify-center">
+                         
+                    </div>
                   </div>
                 </div>
 
-                <div className="prose prose-slate prose-lg max-w-none">
-                  <div className="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm leading-relaxed">
+                <div className="prose prose-slate prose-headings:font-bold prose-a:text-blue-600 max-w-none">
+                  <div className="bg-white/80 p-8 rounded-2xl border border-slate-200 shadow-sm leading-relaxed">
                     <ReactMarkdown remarkPlugins={[remarkGfm]}>
                       {note || "No textual feedback generated for this session."}
                     </ReactMarkdown>
@@ -463,10 +473,10 @@ const ReviewDetailPage: React.FC = () => {
             {/* QUESTIONS TAB */}
             {activeTab === 'questions' && (
               <div className="animate-in fade-in duration-300 space-y-8">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between border-b border-slate-100 pb-4">
                   <div>
                     <h2 className="text-xl font-bold text-slate-900 mb-1">Question Analysis</h2>
-                    <p className="text-slate-500">Deep dive into each response.</p>
+                    <p className="text-slate-500 text-sm">Deep dive into each response vs. expected answer.</p>
                   </div>
                   <span className="bg-slate-100 text-slate-600 px-3 py-1 rounded-full text-xs font-bold border border-slate-200">
                     {question_breakdown.length} Questions
@@ -480,64 +490,62 @@ const ReviewDetailPage: React.FC = () => {
                     </div>
                   ) : (
                     question_breakdown.map((q, idx) => (
-                      <div key={idx} className="relative pl-8 md:pl-0">
-                        {/* Timeline Connector */}
-                        {idx !== question_breakdown.length - 1 && (
-                          <div className="absolute left-3.5 top-12 bottom-0 w-px bg-slate-200 md:hidden" />
-                        )}
-
-                        <div className="flex gap-4">
+                      <div key={idx} className="relative pl-0 md:pl-4">
+                        
+                        <div className="flex gap-5">
                           {/* Number Badge */}
-                          <div className="hidden md:flex shrink-0 w-8 h-8 bg-slate-900 text-white rounded-lg items-center justify-center font-bold text-sm">
+                          <div className="hidden md:flex shrink-0 w-8 h-8 bg-slate-800 text-white rounded-lg items-center justify-center font-bold text-sm shadow-md h-fit mt-1">
                             {idx + 1}
                           </div>
 
-                          <div className="flex-1 bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden group hover:border-blue-300 transition-colors">
+                          <div className="flex-1 space-y-4">
                             {/* Question Header */}
-                            <div className="bg-slate-50 px-6 py-4 border-b border-slate-100 flex items-start justify-between">
-                              <div>
-                                <span className="md:hidden text-xs font-bold text-blue-600 mb-1 block">Question {idx + 1}</span>
-                                <h3 className="font-semibold text-slate-900">{q.Question}</h3>
-                              </div>
-                              <ChevronRight className="w-5 h-5 text-slate-300 group-hover:text-blue-400" />
+                            <div className="flex items-start gap-3">
+                                <span className="md:hidden w-6 h-6 bg-slate-800 text-white rounded-md flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">{idx + 1}</span>
+                                <h3 className="font-bold text-slate-900 text-lg leading-snug">{q.Question}</h3>
                             </div>
 
-                            <div className="p-6 grid lg:grid-cols-2 gap-8">
+                            <div className="grid lg:grid-cols-2 gap-6">
                               {/* Left: Critique */}
-                              <div className="space-y-6">
-                                <div>
-                                  <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 flex items-center gap-2">
-                                    <Zap className="w-3 h-3 text-red-500" />
+                              <div className="space-y-4">
+                                <div className="bg-red-50/50 p-5 rounded-2xl border border-red-100">
+                                  <h4 className="text-xs font-bold text-red-600 uppercase tracking-wider mb-2 flex items-center gap-2">
+                                    <AlertTriangle className="w-3.5 h-3.5" />
                                     Identified Flaw
                                   </h4>
-                                  <p className="text-sm text-slate-700 bg-red-50 p-3 rounded-lg border border-red-100">
+                                  <p className="text-sm text-slate-700 leading-relaxed font-medium">
                                     {q.MainFlaw}
                                   </p>
                                 </div>
-                                <div>
-                                  <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 flex items-center gap-2">
-                                    <TrendingUp className="w-3 h-3 text-purple-500" />
+                                <div className="bg-white/80 p-5 rounded-2xl border border-slate-200">
+                                  <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 flex items-center gap-2">
+                                    <TrendingUp className="w-3.5 h-3.5" />
                                     Behavioral Note
                                   </h4>
-                                  <p className="text-sm text-slate-600">
+                                  <p className="text-sm text-slate-600 leading-relaxed">
                                     {q.ConfidenceBehavior}
                                   </p>
                                 </div>
                               </div>
 
                               {/* Right: Ideal Answer */}
-                              <div className="bg-emerald-50/50 p-5 rounded-xl border border-emerald-100/50">
+                              <div className="bg-emerald-50/30 p-6 rounded-2xl border border-emerald-100 h-full">
                                 <h4 className="text-xs font-bold text-emerald-700 uppercase tracking-wider mb-3 flex items-center gap-2">
-                                  <Target className="w-3 h-3" />
+                                  <Target className="w-4 h-4" />
                                   Ideal Response Strategy
                                 </h4>
-                                <p className="text-sm text-slate-700 leading-relaxed">
+                                <p className="text-sm text-slate-800 leading-relaxed">
                                   {q.ExpectedAnswer}
                                 </p>
                               </div>
                             </div>
                           </div>
                         </div>
+                        
+                        {/* Divider */}
+                        {idx !== question_breakdown.length - 1 && (
+                            <div className="h-px bg-slate-100 my-10 ml-12" />
+                        )}
                       </div>
                     ))
                   )}
@@ -552,14 +560,15 @@ const ReviewDetailPage: React.FC = () => {
         <div className="mt-8 flex justify-end gap-4">
            <button 
              onClick={() => navigate('/conversation-history', { state: { session_id: review.session_id } })}
-             className="flex items-center gap-2 px-6 py-3 bg-white text-slate-600 border border-slate-200 hover:border-blue-300 hover:text-blue-600 font-semibold rounded-xl transition-all shadow-sm"
+             className="flex items-center gap-2 px-6 py-3 bg-white/80 text-slate-600 border border-slate-200 hover:border-blue-300 hover:text-blue-600 font-bold rounded-xl transition-all shadow-sm group"
            >
-             <MessageSquare className="w-4 h-4" />
+             <MessageSquare className="w-4 h-4 text-slate-400 group-hover:text-blue-500" />
              View Full Transcript
            </button>
         </div>
 
       </main>
+      </StaticWavyBackground>
     </div>
   );
 };
