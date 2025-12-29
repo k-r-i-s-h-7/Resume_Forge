@@ -152,6 +152,7 @@ const ResumeAnalysisPage: React.FC = () => {
                 className="flex items-center justify-center w-10 h-10 
                          bg-blue-100 hover:bg-blue-200 
                          rounded-lg transition-colors duration-200"
+                         title='Close'
               >
                 <ArrowLeft className="w-5 h-5 text-blue-700" />
               </button>

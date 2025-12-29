@@ -359,6 +359,7 @@ const ReviewHistoryPage: React.FC = () => {
               <div className="relative">
                 <Filter className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
                 <select
+                title='Select'
                   value={filterSelected}
                   onChange={(e) => setFilterSelected(e.target.value as any)}
                   className="pl-10 pr-10 py-2.5 bg-white/80   border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 appearance-none w-full text-slate-900 shadow-sm cursor-pointer"

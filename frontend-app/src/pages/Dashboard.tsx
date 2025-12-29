@@ -1,15 +1,15 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { 
   Mic, CheckCircle2, Clock, Users, Shield, 
   TrendingUp, Zap, ArrowRight, Sparkles, 
-  BarChart3, BrainCircuit, Play, Pause, ChevronRight 
+  BarChart3, BrainCircuit, Play, ChevronRight 
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
-import { WavyBackground } from '@/components/Wavy'; // Assuming this path is correct
+import { WavyBackground } from '@/components/Wavy'; 
 
 // Utility for cleaner tailwind classes
 function cn(...inputs: ClassValue[]) {
@@ -18,26 +18,92 @@ function cn(...inputs: ClassValue[]) {
 
 // --- MICRO COMPONENTS ---
 
-// 1. Animated Audio Visualizer (Simulates AI Listening)
-const AudioVisualizer = () => {
+// 1. IMPROVED: Simulated Voice Visualizer (Adapted from your Reactive code)
+// This simulates the data usually provided by an AnalyserNode so it works on the landing page automatically.
+const SimulatedVoiceVisualizer = ({ className }: { className?: string }) => {
+  const barRefs = useRef<HTMLDivElement[]>([]);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const animationRef = useRef<number>(0);
+  
+  const BAR_COUNT = 10; 
+
+  useEffect(() => {
+    const animate = () => {
+      const time = Date.now() / 150; // Speed of animation
+      let totalVolume = 0;
+      const halfCount = BAR_COUNT / 2;
+
+      // Simulate frequency data generation
+      for (let i = 0; i < halfCount; i++) {
+        // Generate a smooth organic wave + some random noise to look like voice
+        const noise = Math.random() * 30;
+        const wave = Math.sin(time + i * 0.5) * 40 + 60; // Base value between 20-100
+        const value = wave + noise; // 0-255 scale roughly
+        
+        totalVolume += value;
+
+        // Height calculation (kept proportional to your original code)
+        const height_right = Math.max(10, (value / 150) * 50); 
+        const height_left = Math.max(10, (value / 150) * 35);
+        
+        // Opacity calc
+        const opacity = 0.4 + (value / 200) * 0.6;
+
+        // Left Side Mirror
+        const leftIndex = halfCount - 1 - i;
+        if (barRefs.current[leftIndex]) {
+          barRefs.current[leftIndex].style.height = `${height_right}%`;
+          barRefs.current[leftIndex].style.opacity = `${opacity}`;
+        }
+
+        // Right Side Mirror
+        const rightIndex = halfCount + i;
+        if (barRefs.current[rightIndex]) {
+          barRefs.current[rightIndex].style.height = `${height_left}%`;
+          barRefs.current[rightIndex].style.opacity = `${opacity}`;
+        }
+      }
+
+      // Dynamic Circle Scaling
+      const avgVolume = totalVolume / halfCount;
+      const scale = 1 + (avgVolume / 200) * 0.15; // Subtle pulse
+
+      if (containerRef.current) {
+        containerRef.current.style.transform = `scale(${scale})`;
+      }
+
+      animationRef.current = requestAnimationFrame(animate);
+    };
+
+    animate();
+
+    return () => {
+      if (animationRef.current) cancelAnimationFrame(animationRef.current);
+    };
+  }, []);
+
   return (
-    <div className="flex items-center justify-center gap-1 h-12">
-      {[...Array(8)].map((_, i) => (
-        <motion.div
-          key={i}
-          className="w-1.5 bg-blue-500 rounded-full"
-          animate={{
-            height: [10, Math.random() * 40 + 10, 10],
-            opacity: [0.5, 1, 0.5]
-          }}
-          transition={{
-            duration: 0.8,
-            repeat: Infinity,
-            delay: i * 0.1,
-            ease: "easeInOut"
-          }}
-        />
-      ))}
+    <div className={cn("relative z-30 flex items-center justify-center", className)}>
+      {/* Container: w-14/h-14 (56px) */}
+      <div 
+        ref={containerRef}
+        className="relative w-14 h-14 rounded-full bg-white/20 backdrop-blur-xl border-2 border-blue-500 shadow-[0_0_15px_rgba(59,130,246,0.6)] flex items-center justify-center overflow-hidden will-change-transform"
+      >
+        {/* Inner Radial Glow */}
+        <div className="absolute inset-0 bg-radial-gradient from-blue-400/20 to-transparent pointer-events-none" />
+
+        {/* Audio Bars */}
+        <div className="flex items-center justify-center gap-[3px] h-full w-full px-2">
+          {[...Array(BAR_COUNT)].map((_, i) => (
+            <div
+              key={i}
+              ref={(el) => { if (el) barRefs.current[i] = el; }}
+              className="rounded-full bg-gradient-to-t from-blue-600 via-cyan-400 to-white shadow-[0_0_4px_rgba(34,211,238,0.8)] transition-all duration-75"
+              style={{ width: '2px', height: '10%', opacity: 0.3 }}
+            />
+          ))}
+        </div>
+      </div>
     </div>
   );
 };
@@ -82,12 +148,12 @@ const Dashboard = () => {
       
       {/* Wavy Background Container */}
       <WavyBackground
-        colors={["#A3E2FF", "#1D3FFF", "#22d3ee", "#00B7FF", "#0533FF"]}
+        colors={["#A3E2FF", "#0533FF", "#00B7FF", "#00B7FF", "#0533FF"]}
         transparentBackground={true}
         waveWidth={50}
         blur={10}
         speed={0.001} // Slow, elegant movement
-        waveOpacity={0.5}
+        waveOpacity={0.4}
         containerClassName="min-h-screen"
         className="pb-20"
       >
@@ -181,20 +247,24 @@ const Dashboard = () => {
                   </div>
                 </div>
 
-                {/* Dynamic Content Area */}
-                <div className="bg-gradient-to-b from-white/50 to-white/20 rounded-2xl p-6 border border-white/50 mb-6 min-h-[160px] flex flex-col justify-center items-center text-center">
-                   <div className="mb-4">
-                     <AudioVisualizer />
-                   </div>
-                   <p className="text-lg font-medium text-slate-800">
-                     "Can you describe a time you handled a difficult conflict at work?"
-                   </p>
+                {/* Dynamic Content Area - UPDATED WITH NEW VISUALIZER */}
+                <div className="bg-gradient-to-b from-white/50 to-white/20 rounded-2xl p-6 border border-white/50 mb-6 min-h-[160px] flex flex-col justify-center items-center text-center relative overflow-hidden">
+                    {/* Background faint grid for tech feel */}
+                    <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:14px_14px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
+                    
+                    <div className="mb-6 relative z-10">
+                       <SimulatedVoiceVisualizer />
+                    </div>
+                    
+                    <p className="text-lg font-medium text-slate-800 relative z-10">
+                      "Can you describe a time you handled a difficult conflict at work?"
+                    </p>
                 </div>
 
                 {/* User Response Simulation */}
                 <div className="flex items-center gap-4 bg-white rounded-xl p-4 shadow-sm border border-slate-100">
                   <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center border border-slate-200">
-                     <Users className="w-5 h-5 text-slate-500" />
+                      <Users className="w-5 h-5 text-slate-500" />
                   </div>
                   <div className="flex-1">
                     <div className="h-2 w-3/4 bg-slate-100 rounded-full mb-2 overflow-hidden relative">
@@ -251,18 +321,10 @@ const Dashboard = () => {
                             Our AI mimics human intonation, pauses, and follow-up questions. It doesn't just ask; it converses, adapts, and pressures you exactly when needed.
                         </p>
                     </div>
-                    <div className="relative mt-8 h-40 bg-white rounded-xl border border-blue-100 overflow-hidden flex items-end justify-center pb-0 px-4">
-                        {/* Abstract Wave Animation */}
-                        <div className="flex gap-1 items-end h-full w-full justify-center pb-4">
-                             {[...Array(20)].map((_, i) => (
-                                <motion.div 
-                                    key={i}
-                                    className="w-2 bg-blue-400/80 rounded-t-sm"
-                                    animate={{ height: [`${Math.random() * 20}%`, `${Math.random() * 90}%`, `${Math.random() * 20}%`] }}
-                                    transition={{ duration: 0.5 + Math.random(), repeat: Infinity, ease: "easeInOut" }}
-                                />
-                             ))}
-                        </div>
+                    {/* UPDATED VISUALIZER FOR BENTO CARD */}
+                    <div className="relative mt-8 h-40 bg-white/50 rounded-xl border border-blue-100 overflow-hidden flex items-center justify-center">
+                        <div className="absolute inset-0 bg-blue-50/30" />
+                        <SimulatedVoiceVisualizer className="scale-150" />
                     </div>
                 </BentoCard>
 

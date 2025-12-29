@@ -2,9 +2,9 @@
 from llama_cloud_services import LlamaParse
 
 from dotenv import load_dotenv
-load_dotenv()
-from io import BytesIO
 import os
+load_dotenv()
+
 os.environ["LLAMA_CLOUD_API_KEY"]=os.getenv("LLAMA_CLOUD_API_KEY")
 
 # sync

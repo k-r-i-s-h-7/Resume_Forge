@@ -1,14 +1,10 @@
 from app.utils import Prompts
-from langchain_google_genai import ChatGoogleGenerativeAI
-from langchain_cerebras import ChatCerebras
 from langchain_groq import ChatGroq
-from pydantic import BaseModel
 from typing import TypedDict, List
 from asyncio import timeout
 from app.database import insert_interview_review
-from app.config import setup_logging,get_logger
-
-
+from app.config import get_logger, config
+from langchain_google_genai import ChatGoogleGenerativeAI
 logger = get_logger(__name__)
 
 class QuestionAnalysis(TypedDict):
@@ -28,7 +24,11 @@ class Review(TypedDict):
 class Reviewer:
     
     def __init__(self):
-        self.model = ChatGroq(model="openai/gpt-oss-120b")
+        self.model = ChatGoogleGenerativeAI(
+             model = "gemini-3-flash-preview",
+             api_key = config.GEMINI_API_KEY,
+             temperature = 0.8
+        )
         self.prompt = Prompts.Interview_review_prompt
         self.chain = self.prompt | self.model.with_structured_output(Review)
         

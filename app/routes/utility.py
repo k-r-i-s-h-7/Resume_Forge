@@ -4,8 +4,10 @@ from fastapi.responses import JSONResponse
 from langchain_cerebras import ChatCerebras 
 from groq import AsyncGroq
 from app.config import config, get_logger
-logger = get_logger(__name__)
 from app.database import redis_manager
+
+logger = get_logger(__name__)
+
 redis_client = redis_manager.get_client()
 router = APIRouter(tags=["health"])
 @router.get("/ai")

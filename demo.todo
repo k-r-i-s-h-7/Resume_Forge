@@ -4,23 +4,32 @@ Todos:
 
 
     New:
-    ☐ Add resume pdf file as preview itself instead of string
-    ☐ Roadmap to Shpw user
-    ☐ Better llm for the tool calling
     
+    
+    
+    
+    ✔ @low(Rate limit for resume processor ) @done(25-12-29 01:15)
+    
+    ☐ Roadmap to Show user 
+    ☐ @low(User profile and summary management ) 
+    ✘ Refactor frontend code @cancelled(25-12-29 01:19) 
+    ☐ Fix common review page 
+    ☐ Optimize for SEO 
+    ☐ Complete caching system + check if content summary better? 
+    ☐ Smooth out frontend
 
     Done:
-        ✔ Done @done(25-11-28 15:16)
-        ✔ Press it again to undo the action
+        ✔ Done @done(25-12-28 12:36)
+        ✔ Press it again to undo the action 
+        ✔ Add resume pdf file as preview itself instead of string @done(25-12-28 12:36)
+        ✔ @high(Better llm for the tool calling) @done(25-12-29 01:15)
+    ✔ Error Fixes:- @done(25-12-29 01:15)
+        ✔ LLM input context management @started(25-12-26 03:21) @done(25-12-29 01:14) @lasted(2d21h53m58s)
+        ✔ Tool call handling for review generation @done(25-12-29 01:14)
 
     Cancelled:
-        ✘ Press Alt+C to mark a todo as cancelled  
-        ✘ Press it again to undo the action
-
-    Tagging: 
-        □ You can add tags using the @ symbol, like this @learning  
-        □ Customizable tags: @critical @high @low @today  
-        □ Multiple tags are allowed @backend @react @urgent
+        
+        ✘ Time stamping of messages @cancelled(25-12-28 08:58)
 
     Timekeeping:
         ✔ Completed todos can show a timestamp @done(2025-11-28 15:45)

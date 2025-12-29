@@ -183,6 +183,7 @@ const ReviewDetailPage: React.FC = () => {
             <button 
               onClick={() => navigate('/review-history')}
               className="p-2 hover:bg-slate-100 rounded-lg text-slate-500 transition-colors group"
+              title='cLOSE'
             >
               <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
             </button>

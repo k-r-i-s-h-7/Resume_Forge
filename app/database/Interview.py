@@ -1,14 +1,11 @@
-import os
-import logging
 import uuid
-from supabase import create_async_client, AsyncClient
 from datetime import datetime
 from typing import Optional, List, Dict, Any
-import asyncio
-from functools import wraps
-from app.config import get_logger, setup_logging
+from app.config import get_logger,config
 from app.database.ConnectionManager import conn_manager, retry_on_failure
 import json
+
+# from typing import Optional, Dict
 
 logger = get_logger(__name__)
 
@@ -42,46 +39,92 @@ def validate_tier(tier: str) -> bool:
 # ---------------- RESUMES ----------------
 
 @retry_on_failure(max_retries=3)
-async def insert_resume(user_id: str, resume_text: str, resume_url: Optional[str] = None, 
-                       res_id: Optional[str] = None) -> Optional[str]:
-    """Insert a new resume
-    
-    Args:
-        user_id: User ID
-        resume_text: Resume content
-        resume_url: Optional URL to resume file
-        res_id: Optional resume ID, will be generated if not provided
-        
-    Returns:
-        res_id if successful, None otherwise
-    """
+async def insert_resume(
+    user_id: str,
+    resume_text: str,
+    resume_file_bytes: Optional[bytes] = None,
+    resume_filename: Optional[str] = None,
+    res_id: Optional[str] = None
+) -> Optional[str]:
+
+    if not resume_text or not resume_text.strip():
+        raise ValidationError("Resume text is required")
+
+    if not res_id:
+        res_id = str(uuid.uuid4())
+
+    supabase = await conn_manager.get_client()
+    file_path = None
     try:
-        # Validation
-        if not resume_text or not resume_text.strip():
-            raise ValidationError("Resume text is required")
-        
-        # Generate ID if not provided
-        if not res_id:
-            res_id = str(uuid.uuid4())
-        
-        supabase = await conn_manager.get_client()
-        
-        data = {
-            "res_id": res_id,
-            "user_id": user_id,
-            "resume_text": resume_text.strip(),
-            "resume_url": resume_url
-        }
-        
-        result = await supabase.table("resumes").insert(data).execute()
-        logger.info(f"resume created: {res_id} for user: {user_id}")
-        return res_id
-    except ValidationError as e:
-        logger.error(f"Validation error: {e}")
-        raise
+        if resume_file_bytes and resume_filename:
+            file_path = f"{user_id}/{uuid.uuid4()}_{resume_filename}"
+            logger.info("Entered resume storage insertion")
+            await supabase.storage.from_(config.SUPABASE_BUCKET_NAME).upload(
+                path=file_path,
+                file=resume_file_bytes,
+                file_options={"content-type": "application/pdf"}
+            )
     except Exception as e:
-        logger.error(f"Error inserting resume: {e}")
-        raise
+        logger.exception(f"{e}",exc_info=True)
+    
+    await supabase.table("resumes").insert({
+        "res_id": res_id,
+        "user_id": user_id,
+        "resume_text": resume_text.strip(),
+        "resume_url": file_path
+    }).execute()
+
+    return res_id
+
+
+
+@retry_on_failure(max_retries=3)
+async def get_latest_resume(user_id: str, url_expires_in: int = 120) -> Optional[dict]:
+    """
+    Fetch the most recent resume for a user and generate a signed URL
+    for the private resume file (if present).
+    """
+
+    supabase = await conn_manager.get_client()
+
+    # 1. Fetch most recent resume (ownership enforced by user_id filter)
+    response = (
+        await supabase
+        .table("resumes")
+        .select("*")
+        .eq("user_id", user_id)
+        .order("created_at", desc=True)
+        .limit(1)
+        .execute()
+    )
+
+    if not response.data:
+        return None
+
+    resume = response.data[0]
+
+    # 2. Generate signed URL if file exists
+    signed_url = None
+    file_path = resume.get("resume_url")
+
+    if file_path:
+        signed_response = await supabase.storage.from_(
+            config.SUPABASE_BUCKET_NAME
+        ).create_signed_url(
+            path=file_path,
+            expires_in=url_expires_in
+        )
+        logger.info(f"Response : {signed_response}")
+        signed_url = signed_response["signedURL"]
+
+    # 3. Return sanitized response
+    return {
+        "res_id":resume["res_id"],
+        "resume_text": resume["resume_text"],
+        "created_at": resume["created_at"],
+        "signed_url": signed_url
+    }
+
 
 # =========================== INTERVIEW REVIEWS ===================================================
 

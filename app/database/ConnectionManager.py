@@ -1,12 +1,8 @@
-import os
-import logging
-import uuid
-from supabase import create_async_client, AsyncClient
-from datetime import datetime
-from typing import Optional, List, Dict, Any
+from supabase import AsyncClient
+from typing import Optional
 import asyncio
 from functools import wraps
-from app.config import get_logger, setup_logging, config
+from app.config import get_logger, config
 
 # client = AsyncClient()
 logger = get_logger(__name__)

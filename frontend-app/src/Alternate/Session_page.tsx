@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { 
   User, Calendar, Clock, Upload, FileText, X, Check, 
-  Play, Shield, ChevronRight, Eye, RefreshCw, AlertCircle 
+  Play, Shield, ChevronRight, Eye, RefreshCw, AlertCircle ,Zap
 } from 'lucide-react';
 import { useNavigate } from "react-router-dom";
 import { useAuth } from '@/contexts/AuthContext';
@@ -233,7 +233,7 @@ const SessionSetup: React.FC<SessionSetupProps> = ({
             <FileText className="w-5 h-5 text-blue-600" />
             <h3 className="font-semibold">Archived Resume</h3>
           </div>
-          <button onClick={() => setShowPrev(false)} className="p-2 hover:bg-slate-200 rounded-full transition-colors">
+          <button onClick={() => setShowPrev(false)} className="p-2 hover:bg-slate-200 rounded-full transition-colors" title='Close'>
             <X className="w-5 h-5 text-slate-500" />
           </button>
         </div>

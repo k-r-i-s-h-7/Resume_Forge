@@ -1,25 +1,31 @@
 
-from fastapi import APIRouter, Form, Depends, UploadFile, File, HTTPException, WebSocket, WebSocketDisconnect, WebSocketException 
-from app.database import fetch_review_by_session_id, fetch_reviews_by_user_id, insert_interview_session, fetch_interview_session , insert_resume 
-from app.classes import ConnectionManager, InterviewSessions, ResumeProcessor, Reviewer, ResumeChecker 
-from app.middleware import rate_limiter_dependency, verify_jwt_token  
-from app.config import config, get_logger, setup_logging 
+import io
+import traceback
+from fastapi import APIRouter, Form, Depends, UploadFile, File, HTTPException, WebSocket, WebSocketDisconnect
+import httpx 
+from app.database import fetch_reviews_by_user_id, fetch_interview_session , get_latest_resume
+from app.classes import  InterviewSessions, ResumeProcessor, Reviewer 
+from app.database.Interview import fetch_review_by_session_id, insert_interview_session, insert_resume
+from app.middleware import rate_limiter_dependency  
+from app.config import config, get_logger 
 from app.utils import Prompts 
 from fastapi.responses import JSONResponse 
 from langchain_cerebras import ChatCerebras 
-from datetime import datetime
 from groq import AsyncGroq
 from langchain_groq import ChatGroq
 from langchain_google_genai import ChatGoogleGenerativeAI
+from app.utils import Interviewer
 from langchain_anthropic import ChatAnthropic
 from asyncio import timeout
 import asyncio
-import httpx
+from datetime import datetime
 import time
-import io
-import traceback
 from pydantic import BaseModel
-import json
+from app.classes.ConnectionManager import ConnectionManager
+
+
+# from app.utils.Audio_processing import process_audio_data
+
 
 
 logger = get_logger(__name__)
@@ -43,7 +49,8 @@ model_smart = ChatGoogleGenerativeAI(
 model_claude = ChatAnthropic(
     model = "claude-haiku-4-5",
     api_key = config.CLAUDE_API_KEY,
-    temperature=0.8
+    temperature=0.8,
+    
 )
 model_speed = ChatCerebras(
     model="gpt-oss-120b",
@@ -57,40 +64,117 @@ chain_speed = Prompts.interview_prompt_base | model_2
 chain_smart = Prompts.interview_prompt_base | model_smart
 chain_claude = Prompts.interview_prompt_base | model_claude
 reviewer = Reviewer()
+audio_handler = Interviewer()
+# from fastapi import UploadFile, File, Form, Depends, HTTPException
 
 @router.post("/upload_resume")
 async def upload_resume(
-    session_id:str= Form(...),
-    resume:UploadFile=File(...),
-    resp = Depends(rate_limiter_dependency)
-    ):
+    session_id: str = Form(...),
+    resume: UploadFile = File(...),
+    resp=Depends(rate_limiter_dependency)
+):
     try:
+        
         user = resp["user"]
-        # logger.info(f"\n==========\nUser ID is: {user}\n=============")
         user_id = user["sub"]
+
         session_user = await session_manager.get_session_user_id(session_id)
-        if session_user!=user_id:
-            
-            raise HTTPException(403, "Not authorized to access this session")
+        if session_user != user_id:
+            raise HTTPException(status_code=403, detail="Not authorized to access this session")
+
         file_bytes = await resume.read()
         await resume.close()
 
         if len(file_bytes) > config.MAX_FILE_SIZE:
-            raise HTTPException(status_code=400, detail="File too large. Maximum allowed size is 2MB.")
-        
+            raise HTTPException(
+                status_code=400,
+                detail="File too large. Maximum allowed size is 2MB."
+            )
+
         if resume.content_type != "application/pdf":
-            raise HTTPException(status_code=400, detail="Only PDF files are allowed.")
+            raise HTTPException(
+                status_code=400,
+                detail="Only PDF files are allowed."
+            )
+
         resume_processor = ResumeProcessor()
-        text = await resume_processor.process_resume(file_bytes)
-        await session_manager.add_resume(session_id=session_id,resume=text)
-    except Exception as e:
-        logger.exception("Error occured:{e}",exc_info=True)
-        raise HTTPException(status_code=500,detail="Internal server error")
+        resume_text = await resume_processor.process_resume(file_bytes)
+
+        await insert_resume(
+            user_id=user_id,
+            resume_text=resume_text,
+            resume_file_bytes=file_bytes,
+            resume_filename=resume.filename
+        )
+        # latest_resume = await get_latest_resume(user_id)
+
+        # Optional: attach resume text to session
+        await session_manager.add_resume(
+            session_id=session_id,
+            resume=resume_text
+        )
+
+    except HTTPException:
+        raise
+
+    except Exception:
+        logger.exception("Error occurred while uploading resume")
+        raise HTTPException(
+            status_code=500,
+            detail="Internal server error"
+        )
+
+@router.get("/resume")
+async def get_latest_resume_endpoint(
+    session_id: str,
+    resp=Depends(rate_limiter_dependency)
+):
+    try:
+        user = resp["user"]
+        user_id = user["sub"]
+
+        session_user = await session_manager.get_session_user_id(session_id)
+        if session_user != user_id:
+            raise HTTPException(
+                status_code=403,
+                detail="Not authorized to access this session"
+            )
+        resume = await get_latest_resume(user_id)
+
+        if not resume:
+            raise HTTPException(
+                status_code=404,
+                detail="No resume found for this user"
+            )
+
+        await session_manager.cache_resume(
+            session_id=session_id,
+            resid=resume["res_id"],
+            
+            resume=resume["resume_text"]
+        )
+        # logger.info(f"Resume retrieved : {resume}")
+        response = {
+            "res_id": resume["res_id"],
+            "resume_url":resume["signed_url"]
+        }
+        logger.info(f"Response sent : {response}")
+        return response
+    except HTTPException:
+        raise
+    except Exception:
+        logger.exception("Error occurred while fetching latest resume")
+        raise HTTPException(
+            status_code=500,
+            detail="Internal server error"
+        )
+
 
 @router.post("/use_resume")
 async def use_previous_resume(
     session_id:str = Form(...),
-    resume_text:str = Form(...),
+    res_id:str = Form(...),
+    # resume_text:str = Form(...),
     resp = Depends(rate_limiter_dependency)
     ):
     try:
@@ -100,9 +184,10 @@ async def use_previous_resume(
         session_user = await session_manager.get_session_user_id(session_id)
         if session_user!=user_id:
             raise HTTPException(403, "Not authorized to access this session")
-        await session_manager.add_resume(session_id=session_id,resume=resume_text)
-    except:
-        logger.exception("Error occured:{e}",exc_info=True)
+        data = await session_manager.get_cache_resume(session_id,res_id)
+        await session_manager.add_resume(session_id=session_id,resume=data)
+    except Exception as e:
+        logger.exception(f"Error occured:{e}",exc_info=True)
         raise HTTPException(status_code=500,detail="Internal server error")
         
 @router.post("/upload_desc")
@@ -120,7 +205,7 @@ async def upload_desc(
         if len(job_desc)>2000:
             raise HTTPException(400,"Job description too large")
         await session_manager.add_jobdescription(session_id=session_id,job_desc=job_desc) 
-    except:
+    except Exception as e:
         return JSONResponse(
             status_code=500,
             content = {"detail":"Internal server error"}
@@ -157,7 +242,11 @@ async def websocket_interview(
     session_id: str,
 ):
     await manager.connect(session_id, websocket)
-
+    text = "Hello, Good morning"
+    await audio_handler.store_redis(session_id=session_id,response=text,text=" - ")
+    response = await audio_handler.generate_audio(session_id=session_id,text=text)
+    response = await response.read()
+    await manager.send_to_client(session_id, response)
     try:
         # Start a 15-minute (900 seconds) timeout context
         async with timeout(900):  # 900 seconds = 15 minutes
@@ -173,7 +262,7 @@ async def websocket_interview(
                     break
 
                 start_time = time.perf_counter()
-                processed_audio = await process_audio_data(session_id, data)
+                processed_audio = await audio_handler.process_audio_data(session_id, data)
                 end_time = time.perf_counter()
                 if processed_audio["text"]=="Completed":
                     response = {
@@ -195,102 +284,6 @@ async def websocket_interview(
 
     except WebSocketDisconnect:
         await manager.disconnect(session_id)
-
-
-
-# ==========  Interviewer Routes ============
-
-# @router.websocket("/resume_analysis")
-# async def websocket_endpoint(
-#     websocket: WebSocket,
-#     session_id:str
-#     ):
-#     await manager.connect(session_id,  websocket=WebSocket)
-    
-    
-#     try:
-        
-#         user_msg = await websocket.receive_text()
-#         msg = json.loads(user_msg)
-#         content = msg.get("content")
-#         await resume_builder.get_response(content)
-#     except Exception as e:
-#         print(f"WebSocket error: {type(e).__name__}: {e}")
-#         traceback.print_exc()
-
-
-async def process_audio_data(session_id,audio_data):
-    timings = {}
-    start_time = time.perf_counter()
-
-    try:
-        audio_file = io.BytesIO(audio_data)
-        audio_file.name = "audio.mp3"
-        
-        t1 = time.perf_counter()
-        async with timeout(30):
-
-            transcription = await groq_client.audio.transcriptions.create(
-                file=audio_file, 
-                model="whisper-large-v3-turbo", 
-                timeout=httpx.Timeout(10.0)
-                )
-        text = transcription.text
-        
-        t2 = time.perf_counter()
-        timings["transcription"] = t2 - t1
-        logger.info(f"Transcription time:{timings['transcription']}")
-        # logger.info(transcribed_text)
-        
-        logger.info(f"The text is:{text}")
-        t3 = time.perf_counter()
-        data = await session_manager.get_session(session_id=session_id)
-        # logger.info(data)
-        resume = data["resume"]
-        history=data["conversation_history"]
-        desc = data["job_description"]
-        async with timeout(30):
-            res = await chain_claude.ainvoke({
-                "last_text": text,
-                "history": history,
-                "resume": resume,
-                "desc": desc
-            })
-        t4 = time.perf_counter()
-        timings["response_generation"] = t4 - t3
-        logger.info(f"Response time:{timings['response_generation']}")
-
-        logger.info(f"The LLM Response is:{res}")
-
-        response_text = res.content
-        # logger.info(f"LLM Response:{res.content}")
-        if not response_text:
-            return {"text":"Completed","audio":None}
-        await session_manager.append_conversation(session_id=session_id,role="candidate",message=text)
-        await session_manager.append_conversation(session_id=session_id,role="interviewer",message=response_text)
-
-        # audio_buffer = io.BytesIO()
-        
-        t5=time.perf_counter()
-        async with timeout(30):
-            response = await groq_client.audio.speech.create(
-                model="playai-tts",
-                voice="Quinn-PlayAI",
-                input=response_text,
-                response_format="mp3",
-                timeout=httpx.Timeout(10)
-            )
-
-        t6 = time.perf_counter()
-        tts_time = t6-t5
-        logger.info(f"[TIME]:TTS time - {tts_time}")
-        return {"text": text, "audio": await response.read()}
-
-    except Exception as e:
-        # logger.exception(f"Error: {str(e.with_traceback(None))}")
-        logger.exception(traceback.format_exc())
-        return {"text": "Error occurred", "audio": audio_data}
-    
 
 @router.post("/end_session")
 async def end_session(
@@ -318,7 +311,7 @@ async def end_session(
             review = await reviewer.create_review(data)
             await reviewer.store_DB(user_id=user_id_actual,session_id=session_id,review=review)
 
-            await insert_resume(user_id=user_id_actual,resume_text=data.get("resume"))
+            # await insert_resume(user_id=user_id_actual,resume_text=data.get("resume"))
             if data:
                 await insert_interview_session(
                     session_id=session_id,
@@ -339,6 +332,26 @@ async def end_session(
             status_code=500,
             content={"detail": "Internal server error"}
         )
+
+# ==========  Interviewer Routes ============
+
+# @router.websocket("/resume_analysis")
+# async def websocket_endpoint(
+#     websocket: WebSocket,
+#     session_id:str
+#     ):
+#     await manager.connect(session_id,  websocket=WebSocket)
+    
+    
+#     try:
+        
+#         user_msg = await websocket.receive_text()
+#         msg = json.loads(user_msg)
+#         content = msg.get("content")
+#         await resume_builder.get_response(content)
+#     except Exception as e:
+#         print(f"WebSocket error: {type(e).__name__}: {e}")
+#         traceback.print_exc()
 
 class GetReviews(BaseModel):
     user_id:str
@@ -363,13 +376,14 @@ async def get_conversation(
 ):
     data = await fetch_interview_session(session_id=request.session_id)
     return JSONResponse(data)
-
 class SessionDeleteRequest(BaseModel):
     session_id: str
-
-
-
 
 @router.post("/delete_session")
 async def del_session(req: SessionDeleteRequest):
     await session_manager.delete_session(session_id=req.session_id)
+
+
+@router.get("/user-summary")
+async  def get_summary():
+    pass

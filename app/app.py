@@ -5,7 +5,7 @@ import time
 from app.config import config,setup_logging,get_logger
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
-from prometheus_client import Counter, Histogram, generate_latest, CONTENT_TYPE_LATEST
+from prometheus_client import Counter, Histogram, CONTENT_TYPE_LATEST
 from app.routes import Interview_routes, payments,utility, manager
 from app.middleware import shutdown
 # from app.database import conn_manager

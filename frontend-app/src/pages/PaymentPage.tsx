@@ -189,6 +189,7 @@ const PaymentPage: React.FC = () => {
                 <button 
                     onClick={() => setBillingCycle(prev => prev === 'monthly' ? 'yearly' : 'monthly')}
                     className="w-14 h-7 bg-slate-200 rounded-full relative p-1 transition-colors hover:bg-slate-300 focus:outline-none"
+                    title="Payment"
                 >
                     <motion.div 
                         className="w-5 h-5 bg-white rounded-full shadow-md"
@@ -376,6 +377,7 @@ const PaymentPage: React.FC = () => {
                         <button 
                             onClick={() => setShowPayment(false)}
                             className="text-white/70 hover:text-white bg-white/10 hover:bg-white/20 p-1 rounded-full transition-colors"
+                            title='Close'
                         >
                             <X className="w-5 h-5" />
                         </button>

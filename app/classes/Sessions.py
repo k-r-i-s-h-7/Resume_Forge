@@ -1,8 +1,7 @@
 import secrets
-from redis.asyncio import Redis,ConnectionPool
-import redis.asyncio as redis
+# import redis.asyncio as redis
 import json
-from app.config import config, setup_logging,get_logger
+from app.config import get_logger
 from app.database import redis_manager
 logger = get_logger(__name__)
 
@@ -43,10 +42,18 @@ class InterviewSessions:
         return user_id if user_id else None
 
     async def add_resume(self, session_id: str, resume: str):
-        
+        await self.redis.hdel(f"session:{session_id}", "resume")
         await self.redis.hset(f"session:{session_id}", "resume", resume)
         await self.redis.expire(f"session:{session_id}", self.ttl)
 
+    async def cache_resume(self,session_id:str,resid:str,resume:str):
+        await self.redis.hset(f"resume-cache:{session_id}", resid,resume)
+        await self.redis.expire(f"session:{session_id}", self.ttl)
+
+    async def get_cache_resume(self,session_id:str,resid:str):
+        data = await self.redis.hget(f"resume-cache:{session_id}",resid)
+        return data
+    
     async def add_jobdescription(self, session_id: str, job_desc: str):
 
         await self.redis.hset(f"session:{session_id}", "job_description", job_desc)
