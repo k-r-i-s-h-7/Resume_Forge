@@ -24,21 +24,25 @@ class Review(TypedDict):
 class Reviewer:
     
     def __init__(self):
-        self.model = ChatGoogleGenerativeAI(
+        self.model1 = ChatGoogleGenerativeAI(
              model = "gemini-3-flash-preview",
              api_key = config.GEMINI_API_KEY,
              temperature = 0.8
         )
+        self.model2 = ChatGroq(
+             model = "openai/gpt-oss-120b",
+             api_key=config.GROQ_API_KEY
+        )
         self.prompt = Prompts.Interview_review_prompt
-        self.chain = self.prompt | self.model.with_structured_output(Review)
-        
+        self.chain1 = self.prompt | self.model1.with_structured_output(Review)
+        self.chain2 = self.prompt | self.model2.with_structured_output(Review)
     
     async def create_review(self,data):
         resume = data["resume"]
         history = data["conversation_history"]
         job = data["job_description"]
-        async with timeout(30):
-            res = await self.chain.ainvoke({"resume":resume,"Conversation":history,"job":job})
+        async with timeout(180):
+            res = await self.chain2.ainvoke({"resume":resume,"Conversation":history,"job":job})
         self.review = res
         logger.info(res)
         return res

@@ -325,7 +325,7 @@ const SessionSetup: React.FC<SessionSetupProps> = ({
       >
         {showPrev && <PreviousResumeModal />}
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col min-h-screen">
+        <div className="relative max-w-7xl mx-auto  sm:px-6 lg:px-8 py-5 flex flex-col min-h-screen">
 
           {/* Header */}
           <header className="flex flex-col md:flex-row md:items-end justify-between mb-10 pb-6 border-b border-blue-100/60">

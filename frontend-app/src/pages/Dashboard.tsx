@@ -162,7 +162,7 @@ const Dashboard = () => {
         
 
         {/* --- HERO SECTION --- */}
-        <div className="relative z-10 max-w-7xl mx-auto px-6 pt-32 md:pt-40 mb-20">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 pt-4 md:pt-4 mb-20">
           <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
             
             {/* Left: Text Content */}

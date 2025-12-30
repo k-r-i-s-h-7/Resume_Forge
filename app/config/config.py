@@ -7,7 +7,7 @@ load_dotenv()
 class Config:
     
 
-    # MURF_API_KEY = os.getenv("MURF_API_KEY")
+    MURF_API_KEY = os.getenv("MURF_API_KEY")
     # OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
     # GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
     # DEEPGRAM_API_KEY = os.getenv("DEEPGRAM_API_KEY")
@@ -33,7 +33,9 @@ class Config:
     MAX_FILE_SIZE = 5 * 1024 * 1024
     APP_NAME = "ResumeForge"
     DEBUG = os.getenv("DEBUG", "False").lower() == "true"
-
+    SAMPLE_RATE = 24000
+    CHANNELS = 1
+    PCM_WIDTH = 2
     BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     LOG_DIR = os.path.join(BASE_DIR, "logs")
     os.makedirs(LOG_DIR, exist_ok=True)

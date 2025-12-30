@@ -13,10 +13,11 @@ Todos:
     ☐ Roadmap to Show user 
     ☐ @low(User profile and summary management ) 
     ✘ Refactor frontend code @cancelled(25-12-29 01:19) 
-    ☐ Fix common review page 
+    ✔ Fix common review page @done(25-12-30 00:27)
     ☐ Optimize for SEO 
     ☐ Complete caching system + check if content summary better? 
-    ☐ Smooth out frontend
+    ✔ Smooth out frontend @done(25-12-30 00:27)
+    ☐ Switch tts provider
 
     Done:
         ✔ Done @done(25-12-28 12:36)

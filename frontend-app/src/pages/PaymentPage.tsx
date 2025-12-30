@@ -118,7 +118,7 @@ const PaymentPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen relative font-sans selection:bg-blue-200 selection:text-blue-900 overflow-x-hidden">
+    <div className="min-h-screen font-sans selection:bg-blue-200 selection:text-blue-900 overflow-x-hidden">
       
       {/* Background Reuse */}
       <WavyBackground
@@ -130,12 +130,12 @@ const PaymentPage: React.FC = () => {
         waveOpacity={0.3}
         containerClassName="min-h-screen fixed inset-0 z-0"
         className=""
-      />
+      >
 
       <div className="relative z-10">
         
         {/* Navigation / Back Button */}
-        <div className="max-w-7xl mx-auto px-6 py-8">
+        <div className="max-w-7xl mx-auto px-6 py-6">
             <Link 
               to="/" 
               className="inline-flex items-center gap-2 text-slate-600 hover:text-blue-600 transition-colors font-medium bg-white/50 backdrop-blur-md px-4 py-2 rounded-full border border-white/50 shadow-sm"
@@ -422,7 +422,7 @@ const PaymentPage: React.FC = () => {
             </div>
         )}
       </AnimatePresence>
-
+        </WavyBackground>
     </div>
   );
 };

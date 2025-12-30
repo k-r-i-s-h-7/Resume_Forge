@@ -14,7 +14,7 @@ from langchain_cerebras import ChatCerebras
 from groq import AsyncGroq
 from langchain_groq import ChatGroq
 from langchain_google_genai import ChatGoogleGenerativeAI
-from app.utils import Interviewer
+from app.classes import Interviewer
 from langchain_anthropic import ChatAnthropic
 from asyncio import timeout
 import asyncio
@@ -34,35 +34,6 @@ session_manager = InterviewSessions(ttl=1800)
 manager = ConnectionManager()
 router = APIRouter(tags=["interview"])
 
-groq_client = AsyncGroq(api_key=config.GROQ_API_KEY)
-
-model_2 = ChatGroq(
-    model="openai/gpt-oss-120b",
-    api_key=config.GROQ_API_KEY,
-    temperature=0.95
-)
-model_smart = ChatGoogleGenerativeAI(
-    model="gemini-3-flash-preview",
-    api_key = config.GEMINI_API_KEY,
-    temperature=0.8
-)
-model_claude = ChatAnthropic(
-    model = "claude-haiku-4-5",
-    api_key = config.CLAUDE_API_KEY,
-    temperature=0.8,
-    
-)
-model_speed = ChatCerebras(
-    model="gpt-oss-120b",
-    api_key=config.CEREBRAS_API_KEY,
-    temperature=0.8
-    )
-
-# llama-3.3-70b
-chain_2 = Prompts.interview_prompt_base | model_2
-chain_speed = Prompts.interview_prompt_base | model_2
-chain_smart = Prompts.interview_prompt_base | model_smart
-chain_claude = Prompts.interview_prompt_base | model_claude
 reviewer = Reviewer()
 audio_handler = Interviewer()
 # from fastapi import UploadFile, File, Form, Depends, HTTPException
@@ -242,11 +213,11 @@ async def websocket_interview(
     session_id: str,
 ):
     await manager.connect(session_id, websocket)
-    text = "Hello, Good morning"
-    await audio_handler.store_redis(session_id=session_id,response=text,text=" - ")
-    response = await audio_handler.generate_audio(session_id=session_id,text=text)
-    response = await response.read()
-    await manager.send_to_client(session_id, response)
+    # text = "Hello, Good morning"
+    # await audio_handler.store_redis(session_id=session_id,response=text,text=" - ")
+    # response = await audio_handler.generate_audio(session_id=session_id,text=text)
+    # response = await response.read()
+    # await manager.send_to_client(session_id, response)
     try:
         # Start a 15-minute (900 seconds) timeout context
         async with timeout(900):  # 900 seconds = 15 minutes
@@ -262,19 +233,19 @@ async def websocket_interview(
                     break
 
                 start_time = time.perf_counter()
-                processed_audio = await audio_handler.process_audio_data(session_id, data)
+                processed_audio = await audio_handler.process_audio_data(session_id, data, manager)
                 end_time = time.perf_counter()
-                if processed_audio["text"]=="Completed":
-                    response = {
-                        "type":"Session_Complete"
-                    }
-                    await websocket.send_json(response)
+                # if processed_audio["text"]=="Completed":
+                #     response = {
+                #         "type":"Session_Complete"
+                #     }
+                #     await websocket.send_json(response)
 
-                    await websocket.close()
-                    await manager.disconnect(session_id=session_id)
-                    break
-                logger.info(f"[TIME] Total Time -> {end_time - start_time:.3f}s")
-                await manager.send_to_client(session_id, processed_audio["audio"])
+                #     await websocket.close()
+                #     await manager.disconnect(session_id=session_id)
+                #     break
+                # logger.info(f"[TIME] Total Time -> {end_time - start_time:.3f}s")
+                # await manager.send_to_client(session_id, processed_audio["audio"])
 
     except asyncio.TimeoutError:
         # Triggered automatically after 15 minutes

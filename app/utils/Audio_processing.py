@@ -1,9 +1,11 @@
 from asyncio import timeout
 import io
+import logging
 import time
 import traceback
 from typing import Any, Dict, List
-
+from murf import AsyncMurf
+from anthropic import AsyncAnthropic
 from groq import AsyncGroq
 import httpx
 # from langchain_anthropic import ChatAnthropic
@@ -21,10 +23,7 @@ from app.utils import Prompts
 session_manager = InterviewSessions(ttl=1800)
 manager = ConnectionManager()
 logger = get_logger(__name__)
-from anthropic import AsyncAnthropic
-import asyncio
-from typing import Dict, Any
-import logging
+
 
 logger = logging.getLogger(__name__)
 
@@ -240,6 +239,7 @@ model_speed = ChatCerebras(
     model="gpt-oss-120b", api_key=config.CEREBRAS_API_KEY, temperature=0.8
 )
 
+
 # llama-3.3-70b
 chain_2 = Prompts.interview_prompt_base | model_2
 chain_speed = Prompts.interview_prompt_base | model_2
@@ -254,7 +254,7 @@ class Interviewer:
         self.chain_claude = AdvancedCachedInterviewChain(api_key=config.CLAUDE_API_KEY)
 
         self.groq_client = AsyncGroq(api_key=config.GROQ_API_KEY)
-
+        self.murf_client = AsyncMurf(api_key=config.MURF_API_KEY)
     async def transcribe_audio(self, session_id, audio_data):
         try:
             audio_file = io.BytesIO(audio_data)
@@ -299,7 +299,38 @@ class Interviewer:
         await session_manager.append_conversation(
             session_id=session_id, role="interviewer", message=response
         )
+    async def generate_audio_groq(self, session_id: str, text: str):
+        # --- Inline chunking (≈200 chars, sentence-aware) ---
+        chunks = []
+        current = ""
 
+        for sentence in text.split(". "):
+            sentence = sentence.strip()
+            if not sentence:
+                continue
+
+            if len(current) + len(sentence) + 2 <= 200:
+                current += sentence + ". "
+            else:
+                chunks.append(current.strip())
+                current = sentence + ". "
+
+        if current.strip():
+            chunks.append(current.strip())
+
+        # --- Parallel TTS ---
+        async def tts(chunk: str):
+            async with timeout(30):
+                return await self.groq_client.audio.speech.create(
+                    model="canopylabs/orpheus-v1-english",
+                    voice="troy",
+                    input=chunk,
+                    response_format="wav",
+                    timeout=httpx.Timeout(10),
+                )
+
+        # gather preserves order of input list
+        return await asyncio.gather(*(tts(chunk) for chunk in chunks))
     async def generate_audio(self, session_id, text):
         async with timeout(30):
             response = await self.groq_client.audio.speech.create(
@@ -310,7 +341,8 @@ class Interviewer:
                 timeout=httpx.Timeout(10),
             )
         return response
-
+    async def generate_audio_murf(self,session_id,text):
+        pass
     async def process_audio_data(self, session_id, audio_data):
         timings = {}
         start_time = time.perf_counter()  # noqa: F841
@@ -334,7 +366,7 @@ class Interviewer:
 
             logger.info(f"The LLM Response is:{res}")
 
-            response_text = res.content
+            response_text = res
             # logger.info(f"LLM Response:{res.content}")
             if not response_text:
                 return {"text": "Completed", "audio": None}
@@ -344,7 +376,7 @@ class Interviewer:
             text = response_text + text
             t5 = time.perf_counter()
 
-            response = await self.generate_audio(session_id, text)
+            response = await self.generate_audio_groq(session_id, text)
             t6 = time.perf_counter()
             tts_time = t6 - t5
             logger.info(f"[TIME]:TTS time - {tts_time}")
