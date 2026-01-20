@@ -55,7 +55,7 @@ def setup_logging():
 
     # File handler
     file_handler = logging.FileHandler(log_file, encoding='utf-8')
-    file_handler.setFormatter(formatter)
+    # file_handler.setFormatter(formatter)
     file_handler.addFilter(IgnoreMetricsFilter())
 
     # Root logger setup

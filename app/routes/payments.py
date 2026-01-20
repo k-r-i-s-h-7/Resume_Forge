@@ -3,11 +3,16 @@ from app.middleware import rate_limiter_dependency
 from fastapi import Depends, HTTPException, Request, APIRouter
 from fastapi.responses import JSONResponse
 import time
-from app.utils import razorpay_client
+# from app.utils import razorpay_client
 import razorpay
 from app.config import config, get_logger,setup_logging
 
 logger = get_logger(__name__)
+
+
+razorpay_client = razorpay.Client(auth=(config.RAZORPAY_KEY_ID, config.RAZORPAY_KEY_SECRET))
+razorpay_client.set_app_details({"title": "InterviewApp", "version": "1.0"})
+
 
 router = APIRouter(tags=["razorpay"])
 class CreateOrderRequest(BaseModel):

@@ -46,7 +46,7 @@ class Resume_Builder:
     
     from langchain_core.messages import AIMessage
 
-    async def _llm_response(self, state: State):
+    async def _llm_response(self, state: State)->dict:
         input_msg = state["input"]
         chat_history = state["chat_history"]
         print(f"Input in _llm_response is:{input_msg}")

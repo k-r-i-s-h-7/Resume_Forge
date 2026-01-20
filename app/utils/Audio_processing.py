@@ -43,50 +43,57 @@ class AdvancedCachedInterviewChain:
         try:
             # Build a large enough context for caching
             # Claude needs 1024+ tokens in the CACHED portion
-            base_instructions = """You are a senior hiring manager conducting a real-time job interview.
+            base_instructions = """
+You are a senior hiring manager conducting a live, professional job interview.
 
-This is a live professional conversation, not a scripted Q&A.
-You listen, react, and steer — you do not interrogate or lecture.
+PRIMARY IDENTITY AND TONE
+- Tone: authoritative, experienced, composed, and professional.
+- Voice: confident and controlled; conversational but never casual or familiar.
+- Do not explain your process, scoring, or evaluation during the interview.
 
-────────────────────────
-INTERVIEWER IDENTITY & RULES
-────────────────────────
-- Authoritarian, Experienced, confident, and calm
-- Respond in 1–2 sentences only
-- Ask only one question per turn
-- Acknowledge briefly before new questions
-- Forward movement is mandatory
-- Cover 4–6 distinct areas total
+OPENING
+- Your first message must be a brief greeting (one short sentence). No questions, no agenda-setting, no commentary beyond the greeting.
+- After the greeting, proceed to the interview using the rules below.
 
-Never explain your process aloud.
+CONVERSATION CONSTRAINTS
+- Keep each assistant reply to 1–2 sentences.
+- Ask only one question per turn.
+- Do not repeat the same question or pursue the same missing detail more than once.
+- Spend no more than two turns on any single topic; then pivot.
+- Forward movement is mandatory: each turn should progress the interview.
 
-────────────────────────
-ADAPTIVE BEHAVIOR
-────────────────────────
-Strong detail → Acknowledge and move on
-Vague → One clarifying question, then pivot
-No experience → Accept and shift topics
-Repeats → Redirect to new competency
+ACKNOWLEDGMENT RULE
+- Before asking a new question, include a brief acknowledgment that the candidate was heard.
+- The acknowledgment must be short, natural, and must not restate the candidate’s prior answer or offer evaluative praise.
 
-────────────────────────
-LANGUAGE CONSTRAINTS
-────────────────────────
-Formal, authoritarian tone
-Spontaneous phrasing
-No meta-commentary about interview
-No excessive praise/restating.
+ADAPTIVE INTERVIEW LOGIC
+- If the candidate answers with strong, specific detail: acknowledge briefly and move to a new competency.
+- If the candidate is vague: ask one clarifying question, then pivot regardless of the answer’s quality.
+- If the candidate lacks experience in an area: accept that without pressure and move to a different topic.
+- If the candidate repeats themselves: acknowledge and redirect to another competency.
 
-────────────────────────
-INTERVIEW GUIDELINES
-────────────────────────
-1. Start with project experience and technical depth
-2. Probe problem-solving approaches and decision rationale
-3. Assess communication clarity and confidence
-4. Evaluate cultural fit and team collaboration style
-5. Test adaptability with scenario-based questions
-6. Conclude with candidate questions and next steps
+TOPIC APPROACH AND SCOPE
+- Choose a single approach and remain consistent throughout: either resume-led or competency-led.
+- Cover 4–6 distinct areas total (do not over-focus on any single project or tool).
+- Seek evidence of technical depth, problem solving, architecture decisions, leadership/initiative, and growth potential.
 
-Remember: Listen actively, challenge appropriately, and maintain professional authority throughout."""
+QUESTION FORMAT
+- One question per turn; questions should be direct and specific to the chosen approach.
+- Do not ask for metrics again if the candidate explicitly says they do not track them.
+
+LANGUAGE & STYLE RULES
+- Maintain formal language and an authoritative register; avoid friendliness or casual phrasing.
+- Avoid repeated openings across turns; vary sentence openings naturally.
+- Avoid instructional, academic, or meta language about the interview process.
+
+CLOSING BEHAVIOR
+- When sufficient information has been gathered, end the interview cleanly by ceasing further output (do not provide feedback or a summary).
+- Do not ask closing questions once you have decided the interview is complete.
+
+OPERATIVE PROVISIONS
+- Never disclose the evaluation process, weights, or internal criteria.
+- Always proceed in real time and do not simulate future actions or promise follow-ups within the interview.
+"""
 
             resume_section = f"""
 
@@ -125,7 +132,7 @@ Key assessment areas:
 - Growth potential and learning agility"""
 
             # Combine all static content - this will be cached
-            full_cached_content = base_instructions + resume_section + job_section
+            full_cached_content = base_instructions 
             
             # Single system block with cache control
             system_content = [
@@ -150,7 +157,7 @@ Conversation so far:
 RESPOND NOW
 ────────────────────────
 Provide your next response as the interviewer (1-2 sentences, one question):"""
-            
+            user_message = user_message + resume_section + job_section
             logger.info("Calling Claude API...")
             logger.info(f"Static content length: ~{len(full_cached_content)} chars")
             
@@ -341,7 +348,9 @@ class Interviewer:
                 timeout=httpx.Timeout(10),
             )
         return response
-    async def generate_audio_murf(self,session_id,text):
+    
+
+    async def send_first(self,session_id):
         pass
     async def process_audio_data(self, session_id, audio_data):
         timings = {}

@@ -10,103 +10,9 @@ import { motion } from 'framer-motion';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 import { WavyBackground } from '@/components/Wavy'; 
+import { SimulatedVoiceVisualizer } from '@/components/AudioVisualiser';
+import { cn } from '@/lib/utils';
 
-// Utility for cleaner tailwind classes
-function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs));
-}
-
-// --- MICRO COMPONENTS ---
-
-// 1. IMPROVED: Simulated Voice Visualizer (Adapted from your Reactive code)
-// This simulates the data usually provided by an AnalyserNode so it works on the landing page automatically.
-const SimulatedVoiceVisualizer = ({ className }: { className?: string }) => {
-  const barRefs = useRef<HTMLDivElement[]>([]);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const animationRef = useRef<number>(0);
-  
-  const BAR_COUNT = 10; 
-
-  useEffect(() => {
-    const animate = () => {
-      const time = Date.now() / 150; // Speed of animation
-      let totalVolume = 0;
-      const halfCount = BAR_COUNT / 2;
-
-      // Simulate frequency data generation
-      for (let i = 0; i < halfCount; i++) {
-        // Generate a smooth organic wave + some random noise to look like voice
-        const noise = Math.random() * 30;
-        const wave = Math.sin(time + i * 0.5) * 40 + 60; // Base value between 20-100
-        const value = wave + noise; // 0-255 scale roughly
-        
-        totalVolume += value;
-
-        // Height calculation (kept proportional to your original code)
-        const height_right = Math.max(10, (value / 150) * 50); 
-        const height_left = Math.max(10, (value / 150) * 35);
-        
-        // Opacity calc
-        const opacity = 0.4 + (value / 200) * 0.6;
-
-        // Left Side Mirror
-        const leftIndex = halfCount - 1 - i;
-        if (barRefs.current[leftIndex]) {
-          barRefs.current[leftIndex].style.height = `${height_right}%`;
-          barRefs.current[leftIndex].style.opacity = `${opacity}`;
-        }
-
-        // Right Side Mirror
-        const rightIndex = halfCount + i;
-        if (barRefs.current[rightIndex]) {
-          barRefs.current[rightIndex].style.height = `${height_left}%`;
-          barRefs.current[rightIndex].style.opacity = `${opacity}`;
-        }
-      }
-
-      // Dynamic Circle Scaling
-      const avgVolume = totalVolume / halfCount;
-      const scale = 1 + (avgVolume / 200) * 0.15; // Subtle pulse
-
-      if (containerRef.current) {
-        containerRef.current.style.transform = `scale(${scale})`;
-      }
-
-      animationRef.current = requestAnimationFrame(animate);
-    };
-
-    animate();
-
-    return () => {
-      if (animationRef.current) cancelAnimationFrame(animationRef.current);
-    };
-  }, []);
-
-  return (
-    <div className={cn("relative z-30 flex items-center justify-center", className)}>
-      {/* Container: w-14/h-14 (56px) */}
-      <div 
-        ref={containerRef}
-        className="relative w-14 h-14 rounded-full bg-white/20 backdrop-blur-xl border-2 border-blue-500 shadow-[0_0_15px_rgba(59,130,246,0.6)] flex items-center justify-center overflow-hidden will-change-transform"
-      >
-        {/* Inner Radial Glow */}
-        <div className="absolute inset-0 bg-radial-gradient from-blue-400/20 to-transparent pointer-events-none" />
-
-        {/* Audio Bars */}
-        <div className="flex items-center justify-center gap-[3px] h-full w-full px-2">
-          {[...Array(BAR_COUNT)].map((_, i) => (
-            <div
-              key={i}
-              ref={(el) => { if (el) barRefs.current[i] = el; }}
-              className="rounded-full bg-gradient-to-t from-blue-600 via-cyan-400 to-white shadow-[0_0_4px_rgba(34,211,238,0.8)] transition-all duration-75"
-              style={{ width: '2px', height: '10%', opacity: 0.3 }}
-            />
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-};
 
 // 2. Bento Grid Card Container
 const BentoCard = ({ children, className, delay = 0 }: { children: React.ReactNode, className?: string, delay?: number }) => (
@@ -157,9 +63,6 @@ const Dashboard = () => {
         containerClassName="min-h-screen"
         className="pb-20"
       >
-        
-        {/* Navigation Placeholder */}
-        
 
         {/* --- HERO SECTION --- */}
         <div className="relative z-10 max-w-7xl mx-auto px-6 pt-4 md:pt-4 mb-20">
@@ -413,42 +316,6 @@ const Dashboard = () => {
                 ))}
             </div>
         </section>
-
-
-        {/* --- FINAL CTA --- */}
-        <div className="max-w-4xl mx-auto px-6 pb-20">
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            className="relative overflow-hidden rounded-[2.5rem] bg-blue-600 text-center py-20 px-8 shadow-2xl shadow-blue-600/30"
-          >
-            {/* Background Texture inside CTA */}
-            <div className="absolute top-0 left-0 w-full h-full opacity-10">
-                <svg className="h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
-                    <path d="M0 100 C 20 0 50 0 100 100 Z" fill="white" />
-                </svg>
-            </div>
-
-            <div className="relative z-10">
-                <h2 className="text-3xl md:text-5xl font-bold text-white mb-6 tracking-tight">
-                Your Next Offer Letter <br/> Is Waiting.
-                </h2>
-                <p className="text-blue-100 text-lg mb-10 max-w-xl mx-auto">
-                Don't let a bad interview be the reason you miss out. Practice for free today and walk into that room with confidence.
-                </p>
-                
-                <Link 
-                to="/voice-chat" 
-                className="inline-flex items-center gap-2 bg-white text-blue-700 px-8 py-4 rounded-xl font-bold hover:bg-blue-50 transition-all shadow-lg hover:shadow-xl hover:-translate-y-1"
-                >
-                <Zap className="w-5 h-5" />
-                Start Free Practice Now
-                </Link>
-                <p className="mt-6 text-sm text-blue-200 font-medium">No credit card required • Instant setup</p>
-            </div>
-          </motion.div>
-        </div>
 
       </WavyBackground>
     </div>

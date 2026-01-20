@@ -8,43 +8,11 @@ import {
   Share2, Copy, Check, Briefcase, ChevronRight, Hash
 } from 'lucide-react';
 import { supabase } from '@/utils/SupabaseClient';
-
-// --- Types ---
-interface ConversationMessage {
-  role: string;
-  content: string;
-  timestamp?: string;
-}
-
-interface ConversationData {
-  session_id: string;
-  user_id: string;
-  meta: {
-    resume?: string;
-    job_description?: string;
-    created_at?: string;
-  };
-  conversation_history: ConversationMessage[];
-  created_at?: string;
-  updated_at?: string;
-}
-
+import { ConversationData } from '@/types/conversation';
+import { SkeletonLoader } from '@/components/Loaders/Conversation-loader';
 // --- Components ---
 
-const SkeletonLoader = () => (
-  <div className="animate-pulse space-y-8 max-w-4xl mx-auto pt-8">
-    {[1, 2, 3].map((i) => (
-      <div key={i} className="flex gap-4">
-        <div className="w-10 h-10 bg-slate-200 rounded-full flex-shrink-0" />
-        <div className="flex-1 space-y-3">
-          <div className="h-4 bg-slate-200 rounded w-1/4" />
-          <div className="h-4 bg-slate-200 rounded w-3/4" />
-          <div className="h-4 bg-slate-200 rounded w-1/2" />
-        </div>
-      </div>
-    ))}
-  </div>
-);
+
 
 const ConversationHistoryPage = () => {
   const location = useLocation();

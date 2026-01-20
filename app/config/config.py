@@ -11,7 +11,7 @@ class Config:
     # OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
     # GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
     # DEEPGRAM_API_KEY = os.getenv("DEEPGRAM_API_KEY")
-    # CARTESIA_API_KEY = os.getenv("CARTESIA_API_KEY")
+    CARTESIA_API_KEY = os.getenv("CARTESIA_API_KEY")
     
     REDIS_URL = os.getenv("REDIS_URL", "redis://localhost:6379/0")
     CEREBRAS_API_KEY = os.getenv("CEREBRAS_API_KEY")

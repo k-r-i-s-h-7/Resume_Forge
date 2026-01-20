@@ -66,7 +66,7 @@ class ConnectionManager:
     async def send_to_client(self, session_id: str, data: bytes):
         websocket = self.active_connections.get(session_id)
         if websocket:
-            await websocket.send_bytes(data)
+            await websocket.send_bytes(data=data)
     
     async def shutdown(self):
         await self.session_manager.shutdown()

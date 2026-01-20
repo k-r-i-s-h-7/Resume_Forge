@@ -1,21 +1,12 @@
 
-import io
-import traceback
 from fastapi import APIRouter, Form, Depends, UploadFile, File, HTTPException, WebSocket, WebSocketDisconnect
-import httpx 
-from app.database import fetch_reviews_by_user_id, fetch_interview_session , get_latest_resume
+from app.database import get_latest_resume
 from app.classes import  InterviewSessions, ResumeProcessor, Reviewer 
 from app.database.Interview import fetch_review_by_session_id, insert_interview_session, insert_resume
 from app.middleware import rate_limiter_dependency  
 from app.config import config, get_logger 
-from app.utils import Prompts 
 from fastapi.responses import JSONResponse 
-from langchain_cerebras import ChatCerebras 
-from groq import AsyncGroq
-from langchain_groq import ChatGroq
-from langchain_google_genai import ChatGoogleGenerativeAI
 from app.classes import Interviewer
-from langchain_anthropic import ChatAnthropic
 from asyncio import timeout
 import asyncio
 from datetime import datetime
@@ -69,7 +60,7 @@ async def upload_resume(
             )
 
         resume_processor = ResumeProcessor()
-        resume_text = await resume_processor.process_resume(file_bytes)
+        resume_text:str = await resume_processor.process_resume(file=file_bytes)
 
         await insert_resume(
             user_id=user_id,
@@ -217,7 +208,7 @@ async def websocket_interview(
     # await audio_handler.store_redis(session_id=session_id,response=text,text=" - ")
     # response = await audio_handler.generate_audio(session_id=session_id,text=text)
     # response = await response.read()
-    # await manager.send_to_client(session_id, response)
+    await audio_handler.send_first(session_id=session_id, manager=manager)
     try:
         # Start a 15-minute (900 seconds) timeout context
         async with timeout(900):  # 900 seconds = 15 minutes
@@ -246,6 +237,7 @@ async def websocket_interview(
                 #     break
                 # logger.info(f"[TIME] Total Time -> {end_time - start_time:.3f}s")
                 # await manager.send_to_client(session_id, processed_audio["audio"])
+                logger.info(f"Total time taken : {end_time - start_time}")
 
     except asyncio.TimeoutError:
         # Triggered automatically after 15 minutes
@@ -278,8 +270,7 @@ async def end_session(
         if not review:
 
             data = await session_manager.get_session(session_id=session_id)
-            
-            review = await reviewer.create_review(data)
+            review = await reviewer.create_review(data, resp["advanced"])
             await reviewer.store_DB(user_id=user_id_actual,session_id=session_id,review=review)
 
             # await insert_resume(user_id=user_id_actual,resume_text=data.get("resume"))
@@ -294,8 +285,9 @@ async def end_session(
                     },
                     conversation_history=data["conversation_history"]
                 )
-
-        return JSONResponse(review)
+            review_json = review.model_dump()
+            review_json["Job"] = data.get("job_description", "")
+        return JSONResponse(review_json)
         
     except Exception as e:
         logger.error(f"Error :{e}",exc_info=True)
@@ -324,29 +316,6 @@ async def end_session(
 #         print(f"WebSocket error: {type(e).__name__}: {e}")
 #         traceback.print_exc()
 
-class GetReviews(BaseModel):
-    user_id:str
-
-@router.post("/get_reviews")
-async def get_reviews(
-    request:GetReviews,
-    # resp:dict = Depends(verify_jwt_token)
-):
-    user_id = request.user_id
-    reviews = await fetch_reviews_by_user_id(user_id=user_id)
-    return JSONResponse(
-        reviews
-    )
-
-class GetConversation(BaseModel):
-    session_id:str
-
-@router.post("/get_conversation")
-async def get_conversation(
-    request:GetConversation
-):
-    data = await fetch_interview_session(session_id=request.session_id)
-    return JSONResponse(data)
 class SessionDeleteRequest(BaseModel):
     session_id: str
 
@@ -354,7 +323,3 @@ class SessionDeleteRequest(BaseModel):
 async def del_session(req: SessionDeleteRequest):
     await session_manager.delete_session(session_id=req.session_id)
 
-
-@router.get("/user-summary")
-async  def get_summary():
-    pass

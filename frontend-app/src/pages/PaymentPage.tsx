@@ -61,33 +61,37 @@ const PaymentPage: React.FC = () => {
       icon: Star,
       popular: false,
       features: [
+        
         '3 AI Mock Interviews / month',
         'Basic interview feedback',
         'Standard response time',
         'Community support',
+        'Question by question feedback'
       ],
-      limitations: ['No resume generator', 'No advanced analytics'],
+      limitations: ['No advanced analytics'],
       buttonText: 'Current Plan',
       buttonVariant: 'ghost'
     },
     {
       id: 'pro',
       name: 'Professional',
-      price: billingCycle === 'monthly' ? '499' : '4999',
+      price: billingCycle === 'monthly' ? '299' : '2999',
       period: billingCycle === 'monthly' ? 'month' : 'year',
       description: 'The complete toolkit for serious job seekers.',
       icon: Crown,
       popular: true,
       features: [
-        'Unlimited AI Mock Interviews',
-        'Advanced Resume Generator',
+        '20 AI Mock Interviews /month',
         'Deep Performance Analytics',
+        'Resume analysis and feedback',
         'Priority Email Support',
+        'Live interview Feedback',
         'Recording & Playback',
-        'Exportable Reports'
+        'Multiple position based interview templates',
+        'Advanced Guidance for interview preparation'
       ],
       limitations: [],
-      buttonText: 'Start 7-Day Free Trial',
+      buttonText: 'Try it out now',
       buttonVariant: 'primary'
     },
     {
@@ -106,7 +110,7 @@ const PaymentPage: React.FC = () => {
         'SLA Guarantee'
       ],
       limitations: [],
-      buttonText: 'Contact Sales',
+      buttonText: 'Coming Soon',
       buttonVariant: 'outline',
       comingSoon: true
     }

@@ -18,7 +18,7 @@ class ResumeProcessor:
             # parse_mode="parse_page_without_llm"   # optionally define a language, default=en
         )
 
-    async def process_resume(self, file =None):
+    async def process_resume(self, file:bytes =None)->str:
         """
         Asynchronously process a resume PDF and return Markdown.
         """

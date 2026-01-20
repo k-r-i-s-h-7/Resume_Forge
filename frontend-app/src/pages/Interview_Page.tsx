@@ -2,7 +2,7 @@ import React, { useState, useRef, useCallback, useEffect, useMemo } from 'react'
 import { Mic, MicOff, Trash2, Volume2, VolumeX, ArrowLeft, Signal, Loader2 } from 'lucide-react';
 import { useNavigate, useLocation } from "react-router-dom";
 import { supabase } from '@/utils/SupabaseClient';
-import ReactiveAudioVisualizer from '@/components/AudioVisualiser';
+import {ReactiveAudioVisualizer} from '@/components/AudioVisualiser';
 
 // --- Configuration ---
 const VIDEO_PATHS = {
@@ -49,7 +49,8 @@ const InterviewPage: React.FC = () => {
   const nextPlayTimeRef = useRef<number>(0);
   const isPlayingRef = useRef<boolean>(false); // Ref for sync access inside loops
   const playbackCheckFrameRef = useRef<number | null>(null);
-
+  const isMountedRef = useRef(true);
+  const reconnectTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const { sessionId, serverUrl, hasResume } = sessionData || {};
 
   // --- Redirect Protection ---
@@ -85,8 +86,20 @@ const InterviewPage: React.FC = () => {
     connectWebSocket();
     return () => disconnectWebSocket();
   }, [sessionId, serverUrl]);
-
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+      if (reconnectTimeoutRef.current) {
+        clearTimeout(reconnectTimeoutRef.current);
+      }
+      disconnectWebSocket();
+    };
+  }, []);
   const connectWebSocket = async () => {
+    // Prevent connection if component unmounted
+    if (!isMountedRef.current) return;
+
     try {
       const { data: sessionData } = await supabase.auth.getSession();
       const accessToken = sessionData.session?.access_token;
@@ -99,17 +112,24 @@ const InterviewPage: React.FC = () => {
       const wsUrl = serverUrl.replace('http://', 'ws://').replace('https://', 'wss://');
       const ws = new WebSocket(`${wsUrl}/interview/${sessionId}`);
       websocketRef.current = ws;
-      ws.binaryType = 'arraybuffer'; // Crucial for receiving PCM chunks
+      ws.binaryType = 'arraybuffer'; 
 
       let authenticated = false;
 
       ws.onopen = () => {
+        if (!isMountedRef.current) {
+            ws.close(); 
+            return;
+        }
         setStatus("Authenticating...");
+        // Send Auth Token as String
         ws.send(JSON.stringify({ type: 'auth', token: accessToken }));
+        
       };
 
       ws.onmessage = async (event) => {
-        // 1. Handle Text Messages (Auth, Control)
+        if (!isMountedRef.current) return;
+        
         if (typeof event.data === 'string') {
           try {
             const data = JSON.parse(event.data);
@@ -126,30 +146,28 @@ const InterviewPage: React.FC = () => {
             console.error('Error parsing JSON:', e);
           }
         } 
-        // 2. Handle Binary Messages (PCM Audio Stream)
         else if (event.data instanceof ArrayBuffer && authenticated) {
            handleAudioStream(event.data);
-        }
-        else if (event.data instanceof Blob && authenticated) {
-            // Fallback if backend sends Blob instead of ArrayBuffer
-            const buffer = await event.data.arrayBuffer();
-            handleAudioStream(buffer);
         }
       };
 
       ws.onclose = () => {
+        if (!isMountedRef.current) return; // STOP HERE if we left the page
+
         setIsConnected(false);
         setIsAuthenticated(false);
         setStatus("Disconnected - Reconnecting...");
-        setTimeout(() => {
-            if (!websocketRef.current || websocketRef.current.readyState === WebSocket.CLOSED) {
+        
+        // Save timeout ID so we can clear it if user leaves page
+        reconnectTimeoutRef.current = setTimeout(() => {
+            if (isMountedRef.current) {
                 connectWebSocket();
             }
         }, 3000);
       };
     } catch (error) {
       console.error(error);
-      setStatus("Failed to connect");
+      if (isMountedRef.current) setStatus("Failed to connect");
     }
   };
 
@@ -175,44 +193,27 @@ const InterviewPage: React.FC = () => {
   const handleAudioStream = async (arrayBuffer: ArrayBuffer) => {
     if (!audioContextRef.current) return;
     const ctx = audioContextRef.current;
-
-    // Ensure context is running (browsers suspend it until interaction)
     if (ctx.state === 'suspended') {
       await ctx.resume();
     }
-
-    // 1. Convert PCM to Float32
     const float32Data = convertInt16ToFloat32(arrayBuffer);
 
-    // 2. Create Audio Buffer
     const audioBuffer = ctx.createBuffer(1, float32Data.length, SAMPLE_RATE);
     audioBuffer.copyToChannel(float32Data, 0);
-
-    // 3. Create Source Node
     const source = ctx.createBufferSource();
     source.buffer = audioBuffer;
-
-    // 4. Setup Analyser (if not already set)
     let analyser = audioAnalyser;
     if (!analyser) {
         analyser = ctx.createAnalyser();
         analyser.fftSize = 64;
         setAudioAnalyser(analyser);
     }
-    
-    // 5. Connect Graph: Source -> Analyser -> Speaker
     source.connect(analyser);
     analyser.connect(ctx.destination);
-
-    // 6. Schedule Playback
-    // Ensure we schedule it right after the previous chunk finishes
     const scheduleTime = Math.max(ctx.currentTime, nextPlayTimeRef.current);
     source.start(scheduleTime);
-
-    // Update next available play time
     nextPlayTimeRef.current = scheduleTime + audioBuffer.duration;
 
-    // 7. Update State
     if (!isPlayingRef.current) {
         isPlayingRef.current = true;
         setIsPlaying(true);
@@ -221,7 +222,6 @@ const InterviewPage: React.FC = () => {
     }
   };
 
-  // Polls the AudioContext to see if we are still playing audio
   const startPlaybackLoop = () => {
     if (playbackCheckFrameRef.current) cancelAnimationFrame(playbackCheckFrameRef.current);
 
@@ -380,7 +380,7 @@ const InterviewPage: React.FC = () => {
         {/* Header */}
         <header className="px-6 py-4 flex items-center justify-between bg-white/70 backdrop-blur-xl border-b border-white/50 shadow-sm z-20">
           <div className="flex items-center space-x-4">
-            <button onClick={() => navigate('/')} className="flex items-center justify-center w-10 h-10 bg-white hover:bg-slate-100 rounded-xl border border-slate-200 text-slate-600 shadow-sm">
+            <button onClick={() => navigate('/')} className="flex items-center justify-center w-10 h-10 bg-white hover:bg-slate-100 rounded-xl border border-slate-200 text-slate-600 shadow-sm" title="Close">
               <ArrowLeft className="w-5 h-5" />
             </button>
             <div>

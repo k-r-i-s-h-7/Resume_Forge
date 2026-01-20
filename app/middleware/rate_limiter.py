@@ -77,7 +77,11 @@ async def rate_limiter_dependency(
             headers={"X-RateLimit-Reset": str(meta.get("reset_time", ""))}
         )
 
-    return {"user": user, "meta": meta}
+    if tier_info["tier_name"]!="free":
+
+        return {"user": user, "meta": meta, "advanced":True}
+    
+    return {"user": user, "meta": meta, "advanced":True}
 
 async def shutdown():
     await redis_client.close()

@@ -17,7 +17,7 @@ const ResumeAnalysisPage: React.FC = () => {
   const [isStreaming, setIsStreaming] = useState(false);
   const [error, setError] = useState('');
   const [sessionData, setSessionData] = useState<any>(null);
-  
+
   const navigate = useNavigate();
   const location = useLocation();
   const websocketRef = useRef<WebSocket | null>(null);
@@ -67,17 +67,17 @@ const ResumeAnalysisPage: React.FC = () => {
       ws.onmessage = async (event) => {
         try {
           const data = JSON.parse(event.data);
-          
+
           switch (data.type) {
             case 'output':
               setAnalysis(prev => prev + data.content);
               break;
-              
+
             case 'done':
               setIsStreaming(false);
               toast.success('Resume analysis completed!');
               break;
-              
+
             case 'error':
               setError(data.content);
               setIsStreaming(false);
@@ -152,11 +152,11 @@ const ResumeAnalysisPage: React.FC = () => {
                 className="flex items-center justify-center w-10 h-10 
                          bg-blue-100 hover:bg-blue-200 
                          rounded-lg transition-colors duration-200"
-                         title='Close'
+                title='Close'
               >
                 <ArrowLeft className="w-5 h-5 text-blue-700" />
               </button>
-              
+
               <div className="flex items-center space-x-3">
                 <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center">
                   <FileText className="w-6 h-6 text-white" />
@@ -175,7 +175,7 @@ const ResumeAnalysisPage: React.FC = () => {
                   <span className="text-blue-700 text-sm font-medium">Analyzing...</span>
                 </div>
               )}
-              
+
               {analysis && !isStreaming && (
                 <button
                   onClick={downloadAnalysis}
@@ -186,7 +186,7 @@ const ResumeAnalysisPage: React.FC = () => {
                   <span>Download</span>
                 </button>
               )}
-              
+
               <button
                 onClick={restartAnalysis}
                 disabled={isStreaming}
@@ -215,7 +215,7 @@ const ResumeAnalysisPage: React.FC = () => {
               {isConnected ? 'Connected to analysis service' : 'Disconnected'}
             </p>
           </div>
-          
+
           <div className="bg-white rounded-xl p-6 shadow-lg border border-blue-100">
             <div className="flex items-center space-x-3">
               <div className={`w-3 h-3 rounded-full ${isStreaming ? 'bg-blue-500 animate-pulse' : isLoading ? 'bg-yellow-500' : 'bg-green-500'}`}></div>
@@ -225,7 +225,7 @@ const ResumeAnalysisPage: React.FC = () => {
               {isLoading ? 'Initializing...' : isStreaming ? 'Analysis in progress' : 'Analysis complete'}
             </p>
           </div>
-          
+
           <div className="bg-white rounded-xl p-6 shadow-lg border border-blue-100">
             <div className="flex items-center space-x-3">
               <Sparkles className="w-4 h-4 text-blue-500" />

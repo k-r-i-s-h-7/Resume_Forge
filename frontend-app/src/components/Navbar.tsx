@@ -58,10 +58,10 @@ const Navigation: React.FC = () => {
   if (location.pathname === '/interview') return null;
 
   const navLinks = [
-    { to: "/", icon: LayoutDashboard, label: "Dashboard" },
-    { to: "/voice-chat", icon: Mic, label: "Interview" },
-    { to: "/reviews", icon: History, label: "Reviews" },
-    { to: "/payment", icon: Crown, label: "Pricing" },
+    { to: "/", label: "Dashboard" },
+    { to: "/voice-chat",  label: "Interview" },
+    { to: "/reviews",  label: "Reviews" },
+    { to: "/payment", label: "Pricing" },
   ];
 
   return (
@@ -77,8 +77,8 @@ const Navigation: React.FC = () => {
           layout
           className={`pointer-events-auto w-full max-w-5xl backdrop-blur-xl border shadow-xl rounded-2xl transition-all duration-300 ease-in-out
             ${isScrolled 
-              ? 'bg-white/90 dark:bg-slate-900/90 border-slate-200/50 dark:border-slate-700/50 shadow-slate-200/50 py-2.5' 
-              : 'bg-white/70 dark:bg-slate-900/70 border-white/20 dark:border-white/10 shadow-black/5 py-3'
+              ? 'bg-white/70 dark:bg-slate-900/90 border-slate-200/50 dark:border-slate-700/50 shadow-slate-200/50 py-2.5' 
+              : 'bg-white/70 dark:bg-slate-900/70 border-white/20 dark:border-white/10 shadow-black/10 py-3'
             }`}
         >
           <div className="flex justify-between items-center px-4">
@@ -106,7 +106,7 @@ const Navigation: React.FC = () => {
             {user && (
               <div className="hidden md:flex items-center space-x-1 relative z-10">
                 {navLinks.map((link) => {
-                  const Icon = link.icon;
+                  // const Icon = link.icon;
                   const isActive = location.pathname === link.to;
                   return (
                     <Link
@@ -123,7 +123,7 @@ const Navigation: React.FC = () => {
                           transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
                         />
                       )}
-                      <Icon className={`w-4 h-4 relative z-10 ${isActive ? 'stroke-[2.5px]' : 'stroke-2'}`} />
+                      {/* <Icon className={`w-4 h-4 relative z-10 ${isActive ? 'stroke-[2.5px]' : 'stroke-2'}`} /> */}
                       <span className="relative z-10">{link.label}</span>
                     </Link>
                   );
@@ -240,7 +240,7 @@ const Navigation: React.FC = () => {
             >
               <div className="p-2 grid gap-1">
                 {navLinks.map((link, index) => {
-                  const Icon = link.icon;
+                  // const Icon = link.icon;
                   const isActive = location.pathname === link.to;
                   return (
                     <motion.div
@@ -258,7 +258,7 @@ const Navigation: React.FC = () => {
                             : 'text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800'
                           }`}
                       >
-                        <Icon className={`w-5 h-5 ${isActive ? 'stroke-[2.5px]' : 'stroke-2'}`} />
+                        {/* <Icon className={`w-5 h-5 ${isActive ? 'stroke-[2.5px]' : 'stroke-2'}`} /> */}
                         <span>{link.label}</span>
                         {isActive && <motion.div layoutId="mobile-indicator" className="ml-auto w-1.5 h-1.5 rounded-full bg-blue-600" />}
                       </Link>
