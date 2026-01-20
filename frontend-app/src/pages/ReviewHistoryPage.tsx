@@ -412,7 +412,7 @@ const ReviewHistoryPage: React.FC = () => {
                       )}
                     </div>
                     <div>
-                      <div className="text-base font-bold text-slate-900">{review.job}</div>
+                      {/* <div className="text-base font-bold text-slate-900"></div> */}
                       <div className="flex items-center text-sm text-slate-500 gap-1.5 mt-0.5">
                         <Calendar className="w-3.5 h-3.5" />
                         {new Date(review.created_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}
