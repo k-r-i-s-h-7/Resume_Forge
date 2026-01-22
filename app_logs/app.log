@@ -25836,3 +25836,119 @@ The LLM Response is:Acknowledged.
 How did you measure the quality and reliability of the generated code, and what metrics or testing strategies did you implement?
 HTTP Request: POST https://api.groq.com/openai/v1/audio/speech "HTTP/1.1 200 OK"
 [INFO] Client disconnected: B-d-9BJxrIPiRDwayboaH9dt2V4a4Qad8UoazX_bxbQ
+[ENDPOINT] : /create_session
+✅ Supabase client created
+HTTP Request: GET https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/user_subscriptions?select=%2A%2Csubscription_tiers%28%2A%29&user_id=eq.ccde296c-7a66-4486-b012-e8666bee0af3&status=eq.active&order=subscription_start.desc&limit=1 "HTTP/2 200 OK"
+Cached tier info for user ccde296c-7a66-4486-b012-e8666bee0af3 for 64353 seconds
+[CURRENT REQUESTS] : 242
+[TIER LIMIT] : 10000
+[REMAINING REQUESTS] : 9758
+[ENDPOINT] : /resume
+Using cached tier info for user ccde296c-7a66-4486-b012-e8666bee0af3
+[CURRENT REQUESTS] : 132
+[TIER LIMIT] : 10000
+[REMAINING REQUESTS] : 9868
+HTTP Request: GET https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/resumes?select=%2A&user_id=eq.ccde296c-7a66-4486-b012-e8666bee0af3&order=created_at.desc&limit=1 "HTTP/2 200 OK"
+HTTP Request: POST https://zhyfjeobgvhfhrkbbwcw.supabase.co/storage/v1/object/sign/Interview-Resume/ccde296c-7a66-4486-b012-e8666bee0af3/be2c6ed3-9698-4b6c-9e61-a563118ab4e7_Resume%20(14).pdf "HTTP/2 200 OK"
+Response : {'signedURL': 'https://zhyfjeobgvhfhrkbbwcw.supabase.co/storage/v1/object/sign/Interview-Resume/ccde296c-7a66-4486-b012-e8666bee0af3/be2c6ed3-9698-4b6c-9e61-a563118ab4e7_Resume%20%2814%29.pdf?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV85NGEzMTM1MS03ZWNmLTQxNWUtYmFmNi1jZTZkZWE0YmIyMjMiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJJbnRlcnZpZXctUmVzdW1lL2NjZGUyOTZjLTdhNjYtNDQ4Ni1iMDEyLWU4NjY2YmVlMGFmMy9iZTJjNmVkMy05Njk4LTRiNmMtOWU2MS1hNTYzMTE4YWI0ZTdfUmVzdW1lICgxNCkucGRmIiwiaWF0IjoxNzY5MDYyMDQ4LCJleHAiOjE3NjkwNjIxNjh9.x1iQaDqoi0qfkZKdLyecgPeloTB79_zrZd909sId4t8', 'signedUrl': 'https://zhyfjeobgvhfhrkbbwcw.supabase.co/storage/v1/object/sign/Interview-Resume/ccde296c-7a66-4486-b012-e8666bee0af3/be2c6ed3-9698-4b6c-9e61-a563118ab4e7_Resume%20%2814%29.pdf?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV85NGEzMTM1MS03ZWNmLTQxNWUtYmFmNi1jZTZkZWE0YmIyMjMiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJJbnRlcnZpZXctUmVzdW1lL2NjZGUyOTZjLTdhNjYtNDQ4Ni1iMDEyLWU4NjY2YmVlMGFmMy9iZTJjNmVkMy05Njk4LTRiNmMtOWU2MS1hNTYzMTE4YWI0ZTdfUmVzdW1lICgxNCkucGRmIiwiaWF0IjoxNzY5MDYyMDQ4LCJleHAiOjE3NjkwNjIxNjh9.x1iQaDqoi0qfkZKdLyecgPeloTB79_zrZd909sId4t8'}
+Response sent : {'res_id': '9c34e59e-da6c-44b4-b16a-f5aa787fa71b', 'resume_url': 'https://zhyfjeobgvhfhrkbbwcw.supabase.co/storage/v1/object/sign/Interview-Resume/ccde296c-7a66-4486-b012-e8666bee0af3/be2c6ed3-9698-4b6c-9e61-a563118ab4e7_Resume%20%2814%29.pdf?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV85NGEzMTM1MS03ZWNmLTQxNWUtYmFmNi1jZTZkZWE0YmIyMjMiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJJbnRlcnZpZXctUmVzdW1lL2NjZGUyOTZjLTdhNjYtNDQ4Ni1iMDEyLWU4NjY2YmVlMGFmMy9iZTJjNmVkMy05Njk4LTRiNmMtOWU2MS1hNTYzMTE4YWI0ZTdfUmVzdW1lICgxNCkucGRmIiwiaWF0IjoxNzY5MDYyMDQ4LCJleHAiOjE3NjkwNjIxNjh9.x1iQaDqoi0qfkZKdLyecgPeloTB79_zrZd909sId4t8'}
+[ENDPOINT] : /use_resume
+Using cached tier info for user ccde296c-7a66-4486-b012-e8666bee0af3
+[CURRENT REQUESTS] : 53
+[TIER LIMIT] : 10000
+[REMAINING REQUESTS] : 9947
+[ENDPOINT] : /upload_desc
+Using cached tier info for user ccde296c-7a66-4486-b012-e8666bee0af3
+[CURRENT REQUESTS] : 27
+[TIER LIMIT] : 10000
+[REMAINING REQUESTS] : 9973
+User verified
+[INFO] Client authenticated: QLwqCsHIgPcdq0Gkz4RchjbSQfLzc9kng8ICXnsbY_M
+[INFO] Client connected: QLwqCsHIgPcdq0Gkz4RchjbSQfLzc9kng8ICXnsbY_M
+HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+The LLM Response is:Good morning. Could you describe your experience with deploying machine learning models in production environments?
+HTTP Request: POST https://api.groq.com/openai/v1/audio/speech "HTTP/1.1 200 OK"
+HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+The text is: Euh, hallo ?
+📊 Static content: ~1776 tokens (~7106 chars)
+🔄 Calling Claude API with prompt caching...
+HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+📋 Full usage object: Usage(cache_creation=CacheCreation(ephemeral_1h_input_tokens=0, ephemeral_5m_input_tokens=1741), cache_creation_input_tokens=1741, cache_read_input_tokens=0, input_tokens=100, output_tokens=54, server_tool_use=None, service_tier='standard')
+📊 Token usage breakdown:
+   • Input tokens (uncached): 100
+   • Output tokens: 54
+   • Cache read tokens: 0
+   • Cache creation tokens: 1741
+📝 CACHE MISS - Creating new cache with 1741 tokens
+⏱️  Cache valid for 5 minutes - next request will hit cache
+💡 First call pays full price: 100 tokens
+💵 Total cost equivalent: 154 tokens
+LLM : Good morning. I see you're a student at Sardar Patel Institute of Technology with strong AI and ML project experience. Tell me about the architecture decisions you made when building your Personal Assistant App with Langchain and Groq API.
+The LLM Response is:Good morning. I see you're a student at Sardar Patel Institute of Technology with strong AI and ML project experience. Tell me about the architecture decisions you made when building your Personal Assistant App with Langchain and Groq API.
+HTTP Request: POST https://api.groq.com/openai/v1/audio/speech "HTTP/1.1 200 OK"
+Total time taken : 7.043643899989547
+[INFO] Client disconnected: QLwqCsHIgPcdq0Gkz4RchjbSQfLzc9kng8ICXnsbY_M
+[ENDPOINT] : /create_session
+Using cached tier info for user ccde296c-7a66-4486-b012-e8666bee0af3
+[CURRENT REQUESTS] : 243
+[TIER LIMIT] : 10000
+[REMAINING REQUESTS] : 9757
+[ENDPOINT] : /resume
+Using cached tier info for user ccde296c-7a66-4486-b012-e8666bee0af3
+[CURRENT REQUESTS] : 133
+[TIER LIMIT] : 10000
+[REMAINING REQUESTS] : 9867
+HTTP Request: GET https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/resumes?select=%2A&user_id=eq.ccde296c-7a66-4486-b012-e8666bee0af3&order=created_at.desc&limit=1 "HTTP/2 200 OK"
+HTTP Request: POST https://zhyfjeobgvhfhrkbbwcw.supabase.co/storage/v1/object/sign/Interview-Resume/ccde296c-7a66-4486-b012-e8666bee0af3/be2c6ed3-9698-4b6c-9e61-a563118ab4e7_Resume%20(14).pdf "HTTP/2 200 OK"
+Response : {'signedURL': 'https://zhyfjeobgvhfhrkbbwcw.supabase.co/storage/v1/object/sign/Interview-Resume/ccde296c-7a66-4486-b012-e8666bee0af3/be2c6ed3-9698-4b6c-9e61-a563118ab4e7_Resume%20%2814%29.pdf?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV85NGEzMTM1MS03ZWNmLTQxNWUtYmFmNi1jZTZkZWE0YmIyMjMiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJJbnRlcnZpZXctUmVzdW1lL2NjZGUyOTZjLTdhNjYtNDQ4Ni1iMDEyLWU4NjY2YmVlMGFmMy9iZTJjNmVkMy05Njk4LTRiNmMtOWU2MS1hNTYzMTE4YWI0ZTdfUmVzdW1lICgxNCkucGRmIiwiaWF0IjoxNzY5MDYyMTA5LCJleHAiOjE3NjkwNjIyMjl9.l2QRDc0hGogMild5nHv7FRNffzBoy9Ma72SezalVJhU', 'signedUrl': 'https://zhyfjeobgvhfhrkbbwcw.supabase.co/storage/v1/object/sign/Interview-Resume/ccde296c-7a66-4486-b012-e8666bee0af3/be2c6ed3-9698-4b6c-9e61-a563118ab4e7_Resume%20%2814%29.pdf?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV85NGEzMTM1MS03ZWNmLTQxNWUtYmFmNi1jZTZkZWE0YmIyMjMiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJJbnRlcnZpZXctUmVzdW1lL2NjZGUyOTZjLTdhNjYtNDQ4Ni1iMDEyLWU4NjY2YmVlMGFmMy9iZTJjNmVkMy05Njk4LTRiNmMtOWU2MS1hNTYzMTE4YWI0ZTdfUmVzdW1lICgxNCkucGRmIiwiaWF0IjoxNzY5MDYyMTA5LCJleHAiOjE3NjkwNjIyMjl9.l2QRDc0hGogMild5nHv7FRNffzBoy9Ma72SezalVJhU'}
+Response sent : {'res_id': '9c34e59e-da6c-44b4-b16a-f5aa787fa71b', 'resume_url': 'https://zhyfjeobgvhfhrkbbwcw.supabase.co/storage/v1/object/sign/Interview-Resume/ccde296c-7a66-4486-b012-e8666bee0af3/be2c6ed3-9698-4b6c-9e61-a563118ab4e7_Resume%20%2814%29.pdf?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV85NGEzMTM1MS03ZWNmLTQxNWUtYmFmNi1jZTZkZWE0YmIyMjMiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJJbnRlcnZpZXctUmVzdW1lL2NjZGUyOTZjLTdhNjYtNDQ4Ni1iMDEyLWU4NjY2YmVlMGFmMy9iZTJjNmVkMy05Njk4LTRiNmMtOWU2MS1hNTYzMTE4YWI0ZTdfUmVzdW1lICgxNCkucGRmIiwiaWF0IjoxNzY5MDYyMTA5LCJleHAiOjE3NjkwNjIyMjl9.l2QRDc0hGogMild5nHv7FRNffzBoy9Ma72SezalVJhU'}
+[ENDPOINT] : /use_resume
+Using cached tier info for user ccde296c-7a66-4486-b012-e8666bee0af3
+[CURRENT REQUESTS] : 54
+[TIER LIMIT] : 10000
+[REMAINING REQUESTS] : 9946
+[ENDPOINT] : /upload_desc
+Using cached tier info for user ccde296c-7a66-4486-b012-e8666bee0af3
+[CURRENT REQUESTS] : 28
+[TIER LIMIT] : 10000
+[REMAINING REQUESTS] : 9972
+User verified
+[INFO] Client authenticated: YTyd28hfqAA82zdT0PkhnS7fJJBPkMjX8MhrSKXdrGc
+[INFO] Client connected: YTyd28hfqAA82zdT0PkhnS7fJJBPkMjX8MhrSKXdrGc
+HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+The LLM Response is:Good morning.
+HTTP Request: POST https://api.groq.com/openai/v1/audio/speech "HTTP/1.1 200 OK"
+HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+The text is: Hello
+📊 Static content: ~1776 tokens (~7106 chars)
+🔄 Calling Claude API with prompt caching...
+HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+📋 Full usage object: Usage(cache_creation=CacheCreation(ephemeral_1h_input_tokens=0, ephemeral_5m_input_tokens=1741), cache_creation_input_tokens=1741, cache_read_input_tokens=0, input_tokens=79, output_tokens=31, server_tool_use=None, service_tier='standard')
+📊 Token usage breakdown:
+   • Input tokens (uncached): 79
+   • Output tokens: 31
+   • Cache read tokens: 0
+   • Cache creation tokens: 1741
+📝 CACHE MISS - Creating new cache with 1741 tokens
+⏱️  Cache valid for 5 minutes - next request will hit cache
+💡 First call pays full price: 79 tokens
+💵 Total cost equivalent: 110 tokens
+LLM : Please take a seat. Tell me about your current academic standing and what drew you to pursue AI and machine learning engineering as a career path.
+The LLM Response is:Please take a seat. Tell me about your current academic standing and what drew you to pursue AI and machine learning engineering as a career path.
+HTTP Request: POST https://api.groq.com/openai/v1/audio/speech "HTTP/1.1 200 OK"
+Total time taken : 5.153279999998631
+[INFO] Client disconnected: YTyd28hfqAA82zdT0PkhnS7fJJBPkMjX8MhrSKXdrGc
+[ENDPOINT] : /create_session
+Using cached tier info for user ccde296c-7a66-4486-b012-e8666bee0af3
+[CURRENT REQUESTS] : 244
+[TIER LIMIT] : 10000
+[REMAINING REQUESTS] : 9756
+[ENDPOINT] : /resume
+Using cached tier info for user ccde296c-7a66-4486-b012-e8666bee0af3
+[CURRENT REQUESTS] : 134
+[TIER LIMIT] : 10000
+[REMAINING REQUESTS] : 9866
+HTTP Request: GET https://zhyfjeobgvhfhrkbbwcw.supabase.co/rest/v1/resumes?select=%2A&user_id=eq.ccde296c-7a66-4486-b012-e8666bee0af3&order=created_at.desc&limit=1 "HTTP/2 200 OK"
+HTTP Request: POST https://zhyfjeobgvhfhrkbbwcw.supabase.co/storage/v1/object/sign/Interview-Resume/ccde296c-7a66-4486-b012-e8666bee0af3/be2c6ed3-9698-4b6c-9e61-a563118ab4e7_Resume%20(14).pdf "HTTP/2 200 OK"
+Response : {'signedURL': 'https://zhyfjeobgvhfhrkbbwcw.supabase.co/storage/v1/object/sign/Interview-Resume/ccde296c-7a66-4486-b012-e8666bee0af3/be2c6ed3-9698-4b6c-9e61-a563118ab4e7_Resume%20%2814%29.pdf?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV85NGEzMTM1MS03ZWNmLTQxNWUtYmFmNi1jZTZkZWE0YmIyMjMiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJJbnRlcnZpZXctUmVzdW1lL2NjZGUyOTZjLTdhNjYtNDQ4Ni1iMDEyLWU4NjY2YmVlMGFmMy9iZTJjNmVkMy05Njk4LTRiNmMtOWU2MS1hNTYzMTE4YWI0ZTdfUmVzdW1lICgxNCkucGRmIiwiaWF0IjoxNzY5MDYyMjAyLCJleHAiOjE3NjkwNjIzMjJ9.LH4ClvLrmvGsNFSEX4bYQmrZO27DpBcQ_HnY2joF19M', 'signedUrl': 'https://zhyfjeobgvhfhrkbbwcw.supabase.co/storage/v1/object/sign/Interview-Resume/ccde296c-7a66-4486-b012-e8666bee0af3/be2c6ed3-9698-4b6c-9e61-a563118ab4e7_Resume%20%2814%29.pdf?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV85NGEzMTM1MS03ZWNmLTQxNWUtYmFmNi1jZTZkZWE0YmIyMjMiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJJbnRlcnZpZXctUmVzdW1lL2NjZGUyOTZjLTdhNjYtNDQ4Ni1iMDEyLWU4NjY2YmVlMGFmMy9iZTJjNmVkMy05Njk4LTRiNmMtOWU2MS1hNTYzMTE4YWI0ZTdfUmVzdW1lICgxNCkucGRmIiwiaWF0IjoxNzY5MDYyMjAyLCJleHAiOjE3NjkwNjIzMjJ9.LH4ClvLrmvGsNFSEX4bYQmrZO27DpBcQ_HnY2joF19M'}
+Response sent : {'res_id': '9c34e59e-da6c-44b4-b16a-f5aa787fa71b', 'resume_url': 'https://zhyfjeobgvhfhrkbbwcw.supabase.co/storage/v1/object/sign/Interview-Resume/ccde296c-7a66-4486-b012-e8666bee0af3/be2c6ed3-9698-4b6c-9e61-a563118ab4e7_Resume%20%2814%29.pdf?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV85NGEzMTM1MS03ZWNmLTQxNWUtYmFmNi1jZTZkZWE0YmIyMjMiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJJbnRlcnZpZXctUmVzdW1lL2NjZGUyOTZjLTdhNjYtNDQ4Ni1iMDEyLWU4NjY2YmVlMGFmMy9iZTJjNmVkMy05Njk4LTRiNmMtOWU2MS1hNTYzMTE4YWI0ZTdfUmVzdW1lICgxNCkucGRmIiwiaWF0IjoxNzY5MDYyMjAyLCJleHAiOjE3NjkwNjIzMjJ9.LH4ClvLrmvGsNFSEX4bYQmrZO27DpBcQ_HnY2joF19M'}
