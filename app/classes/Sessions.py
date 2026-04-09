@@ -1,6 +1,7 @@
 import secrets
 # import redis.asyncio as redis
 import json
+import uuid
 from app.config import get_logger
 from app.database import redis_manager
 logger = get_logger(__name__)
@@ -13,18 +14,18 @@ class InterviewSessions:
         :param ttl: Session time-to-live in seconds (default 20 minutes)
         """
         
-        self.redis = redis_client
+        self.redis = redis_client   
         self.ttl = ttl  
 
     async def create_session(self, user_id: str, resume: str = "", job_desc: str = "") -> str:
         """
         Creates a new session and stores metadata in Redis.
         """
-        session_id = secrets.token_urlsafe(32)
+        session_id = str(uuid.uuid4())  
         await self.redis.hset(f"session:{session_id}", mapping={
             "user_id": user_id,
-            "resume": resume,
-            "job_description": job_desc
+            "resume": resume,  
+            "job_description": job_desc  
         })
         
         await self.redis.delete(f"session:{session_id}:history")  
@@ -48,6 +49,7 @@ class InterviewSessions:
 
     async def cache_resume(self,session_id:str,resid:str,resume:str):
         await self.redis.hset(f"resume-cache:{session_id}", resid,resume)
+        await self.redis.expire(f"resume-cache:{session_id}",300)
         await self.redis.expire(f"session:{session_id}", self.ttl)
 
     async def get_cache_resume(self,session_id:str,resid:str):

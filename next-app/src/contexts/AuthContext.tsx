@@ -1,8 +1,6 @@
-'use client'
-
 import React, { createContext, useContext, useEffect, useReducer, ReactNode } from 'react';
-import { supabase } from '@/utils/SupabaseClient';
-import { User, AuthState } from '@/types/auth';
+import { supabase } from '../utils/SupabaseClient';
+import { User, AuthState } from '../types/auth';
 
 interface AuthContextType extends AuthState {
   login: (email: string, password: string) => Promise<void>;
@@ -41,6 +39,28 @@ const initialState: AuthState = {
   error: null,
 };
 
+// Helper function to extract user data from Supabase session/user
+const extractUserData = (supabaseUser: any): User | null => {
+  if (!supabaseUser) return null;
+
+  return {
+    id: supabaseUser.id,
+    email: supabaseUser.email ?? '',
+    user_metadata: {
+      name: supabaseUser.user_metadata?.name || 
+            supabaseUser.user_metadata?.full_name || 
+            supabaseUser.user_metadata?.user_name || 
+            supabaseUser.user_metadata?.preferred_username || 
+            `${supabaseUser.user_metadata?.first_name || ''} ${supabaseUser.user_metadata?.last_name || ''}`.trim() || 
+            supabaseUser.email?.split('@')[0] || 
+            'User',
+      avatar_url: supabaseUser.user_metadata?.avatar_url || 
+                 supabaseUser.user_metadata?.picture || 
+                 supabaseUser.user_metadata?.image_url
+    }
+  };
+};
+
 export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [state, dispatch] = useReducer(authReducer, initialState);
 
@@ -60,11 +80,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
             throw new Error('Invalid user data');
           }
           
-          dispatch({ type: 'SET_USER', payload: {
-            id: session.user.id,
-            email: session.user.email,
-            user_metadata: session.user.user_metadata || {}
-          }});
+          const userData = extractUserData(session.user);
+          dispatch({ type: 'SET_USER', payload: userData });
         } else {
           dispatch({ type: 'SET_USER', payload: null });
         }
@@ -79,13 +96,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     // Listen for auth changes
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       async (event, session) => {
-        dispatch({ type: 'SET_USER', payload: session?.user
-            ? {
-                id: session.user.id,
-                email: session.user.email ?? '',
-                user_metadata: session.user.user_metadata || {}
-              }
-            : null, });
+        const userData = extractUserData(session?.user);
+        dispatch({ type: 'SET_USER', payload: userData });
       }
     );
 
@@ -106,13 +118,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         throw error;
       }
 
-      dispatch({ type: 'SET_USER', payload: data.user
-        ? {
-            id: data.user.id,
-            email: data.user.email ?? '',
-            user_metadata: data.user.user_metadata || {}
-          }
-        : null });
+      const userData = extractUserData(data.user);
+      dispatch({ type: 'SET_USER', payload: userData });
     } catch (error: any) {
       dispatch({ type: 'SET_ERROR', payload: error.message });
       throw error;
@@ -128,6 +135,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         provider: 'google',
         options: {
           redirectTo: `${window.location.origin}`,
+          // Request additional user data from Google
+          scopes: 'https://www.googleapis.com/auth/userinfo.profile'
         },
       });
 
@@ -181,19 +190,20 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       const { data, error } = await supabase.auth.signUp({
         email,
         password,
+        options: {
+          data: {
+            // Set initial name from email username part
+            name: email.split('@')[0]
+          }
+        }
       });
 
       if (error) {
         throw error;
       }
 
-      dispatch({ type: 'SET_USER', payload: data.user
-        ? {
-            id: data.user.id,
-            email: data.user.email ?? '',
-            user_metadata: data.user.user_metadata || {}
-          }
-        : null });
+      const userData = extractUserData(data.user);
+      dispatch({ type: 'SET_USER', payload: userData });
     } catch (error: any) {
       dispatch({ type: 'SET_ERROR', payload: error.message });
       throw error;

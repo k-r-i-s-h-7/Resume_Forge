@@ -1,7 +1,7 @@
 
 from fastapi import APIRouter, Form, Depends, UploadFile, File, HTTPException, WebSocket, WebSocketDisconnect
 from app.database import get_latest_resume
-from app.classes import  InterviewSessions, ResumeProcessor, Reviewer 
+from app.classes import  InterviewSessions, ResumeProcessor, Reviewer , SpeechAnalyzer
 from app.database.Interview import fetch_review_by_session_id, insert_interview_session, insert_resume
 from app.middleware import rate_limiter_dependency  
 from app.config import config, get_logger 
@@ -13,7 +13,7 @@ from datetime import datetime
 import time
 from pydantic import BaseModel
 from app.classes.ConnectionManager import ConnectionManager
-
+import librosa
 
 # from app.utils.Audio_processing import process_audio_data
 
@@ -24,7 +24,7 @@ logger = get_logger(__name__)
 session_manager = InterviewSessions(ttl=1800)
 manager = ConnectionManager()
 router = APIRouter(tags=["interview"])
-
+analyzer = SpeechAnalyzer()
 reviewer = Reviewer()
 audio_handler = Interviewer()
 # from fastapi import UploadFile, File, Form, Depends, HTTPException
@@ -210,7 +210,6 @@ async def websocket_interview(
     # response = await response.read()
     await audio_handler.send_first(session_id=session_id, manager=manager)
     try:
-        # Start a 15-minute (900 seconds) timeout context
         async with timeout(900):  # 900 seconds = 15 minutes
             while True:
                 try:
@@ -222,7 +221,8 @@ async def websocket_interview(
                     logger.exception(f"Error in WebSocket loop: {e}")
                     await websocket.close()
                     break
-
+                
+                
                 start_time = time.perf_counter()
                 processed_audio = await audio_handler.process_audio_data(session_id, data, manager)
                 end_time = time.perf_counter()
@@ -271,6 +271,8 @@ async def end_session(
 
             data = await session_manager.get_session(session_id=session_id)
             review = await reviewer.create_review(data, resp["advanced"])
+            if isinstance(review,BaseModel):
+                review= review.model_dump()
             await reviewer.store_DB(user_id=user_id_actual,session_id=session_id,review=review)
 
             # await insert_resume(user_id=user_id_actual,resume_text=data.get("resume"))
@@ -285,7 +287,7 @@ async def end_session(
                     },
                     conversation_history=data["conversation_history"]
                 )
-            review_json = review.model_dump()
+            review_json = review
             review_json["Job"] = data.get("job_description", "")
         return JSONResponse(review_json)
         
@@ -319,7 +321,7 @@ async def end_session(
 class SessionDeleteRequest(BaseModel):
     session_id: str
 
-@router.post("/delete_session")
-async def del_session(req: SessionDeleteRequest):
-    await session_manager.delete_session(session_id=req.session_id)
+# @router.post("/delete_session")
+# async def del_session(req: SessionDeleteRequest):
+#     await session_manager.delete_session(session_id=req.session_id)
 

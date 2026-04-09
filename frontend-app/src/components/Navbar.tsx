@@ -2,12 +2,12 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  Mic, 
-  History, 
-  Crown, 
-  ChevronDown, 
-  Sparkles, 
+import {
+  Mic,
+  History,
+  Crown,
+  ChevronDown,
+  Sparkles,
   LayoutDashboard,
   Menu,
   X,
@@ -40,8 +40,8 @@ const Navigation: React.FC = () => {
       if (profileRef.current && !profileRef.current.contains(event.target as Node)) {
         setIsProfileOpen(false);
       }
-      if (mobileMenuRef.current && !mobileMenuRef.current.contains(event.target as Node) && 
-          !(event.target as Element).closest('button[aria-label="Toggle menu"]')) {
+      if (mobileMenuRef.current && !mobileMenuRef.current.contains(event.target as Node) &&
+        !(event.target as Element).closest('button[aria-label="Toggle menu"]')) {
         setIsMobileMenuOpen(false);
       }
     };
@@ -59,46 +59,45 @@ const Navigation: React.FC = () => {
 
   const navLinks = [
     { to: "/", label: "Dashboard" },
-    { to: "/voice-chat",  label: "Interview" },
-    { to: "/reviews",  label: "Reviews" },
+    { to: "/voice-chat", label: "Interview" },
+    { to: "/reviews", label: "Reviews" },
     { to: "/payment", label: "Pricing" },
+    { to: "/resume-analysis", label: "Resume"}
   ];
 
   return (
     <>
-      <motion.nav 
+      <motion.nav
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ type: "spring", stiffness: 100, damping: 20 }}
         className="sticky top-0 left-0 right-0 z-50 flex justify-center px-4 pt-4 pb-2 pointer-events-none"
       >
         {/* Main Glass Container */}
-        <motion.div 
+        <motion.div
           layout
           className={`pointer-events-auto w-full max-w-5xl backdrop-blur-xl border shadow-xl rounded-2xl transition-all duration-300 ease-in-out
-            ${isScrolled 
-              ? 'bg-white/70 dark:bg-slate-900/90 border-slate-200/50 dark:border-slate-700/50 shadow-slate-200/50 py-2.5' 
+            ${isScrolled
+              ? 'bg-white/70 dark:bg-slate-900/90 border-slate-200/50 dark:border-slate-700/50 shadow-slate-200/50 py-2.5'
               : 'bg-white/70 dark:bg-slate-900/70 border-white/20 dark:border-white/10 shadow-black/10 py-3'
             }`}
         >
           <div className="flex justify-between items-center px-4">
-            
+
             {/* 1. Logo Section */}
             <Link to="/" className="flex items-center space-x-2 group shrink-0 relative z-10">
-              <motion.div 
-                whileHover={{ rotate: 180, scale: 1.1 }}
-                transition={{ duration: 0.5 }}
-                className="w-9 h-9 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center shadow-lg shadow-blue-500/30"
-              >
-                <Sparkles className="w-5 h-5 text-white" />
-              </motion.div>
+              <div className="w-11 h-11 rounded-xl overflow-hidden bg-transparent dark:bg-slate-800 flex items-center justify-center">
+      <img 
+        src="/logo2.png" 
+        alt="Prepify Icon" 
+        className="w-full h-full object-cover" // scale-150 zooms into the central icon part of your square image
+      />
+    </div>
               <div className="flex flex-col">
                 <span className="font-bold text-lg text-slate-800 dark:text-white leading-none tracking-tight">
-                  CareerPrep
+                  PrepifyX
                 </span>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600">
-                  AI Powered
-                </span>
+                
               </div>
             </Link>
 
@@ -137,7 +136,7 @@ const Navigation: React.FC = () => {
                 <>
                   {/* Profile Dropdown */}
                   <div className="relative" ref={profileRef}>
-                    <motion.button 
+                    <motion.button
                       whileTap={{ scale: 0.95 }}
                       onClick={() => setIsProfileOpen(!isProfileOpen)}
                       className="flex items-center space-x-2 p-1 rounded-full border border-transparent hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
@@ -150,7 +149,7 @@ const Navigation: React.FC = () => {
                         transition={{ duration: 0.2 }}
                         className="hidden sm:block"
                       >
-                         <ChevronDown className="w-4 h-4 text-slate-400" />
+                        <ChevronDown className="w-4 h-4 text-slate-400" />
                       </motion.div>
                     </motion.button>
 
@@ -167,7 +166,7 @@ const Navigation: React.FC = () => {
                             <p className="text-xs text-slate-500 dark:text-slate-400 font-medium uppercase tracking-wider mb-1">Signed in as</p>
                             <p className="text-sm font-bold text-slate-900 dark:text-white truncate">{user.email}</p>
                           </div>
-                          
+
                           <div className="p-2 space-y-1">
                             <Link to="/profile" className="flex items-center space-x-3 px-3 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl transition-colors">
                               <User className="w-4 h-4 text-slate-400" />
@@ -192,7 +191,7 @@ const Navigation: React.FC = () => {
                   </div>
 
                   {/* Mobile Menu Toggle */}
-                  <motion.button 
+                  <motion.button
                     whileTap={{ scale: 0.9 }}
                     aria-label="Toggle menu"
                     onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -204,8 +203,8 @@ const Navigation: React.FC = () => {
               ) : (
                 <div className="flex items-center space-x-2">
                   <Link to="/login" className="px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">Log in</Link>
-                  <Link 
-                    to="/signup" 
+                  <Link
+                    to="/signup"
                     className="px-4 py-2 text-sm font-medium bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-full hover:bg-slate-800 dark:hover:bg-slate-100 transition-all shadow-lg shadow-slate-900/20 hover:shadow-xl hover:-translate-y-0.5"
                   >
                     Get Started
@@ -222,7 +221,7 @@ const Navigation: React.FC = () => {
         {isMobileMenuOpen && user && (
           <>
             {/* Backdrop */}
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -253,8 +252,8 @@ const Navigation: React.FC = () => {
                         to={link.to}
                         onClick={() => setIsMobileMenuOpen(false)}
                         className={`flex items-center space-x-3 px-4 py-3.5 rounded-xl transition-all duration-200
-                          ${isActive 
-                            ? 'bg-blue-50 text-blue-600 dark:bg-blue-500/20 dark:text-blue-400 font-semibold shadow-sm' 
+                          ${isActive
+                            ? 'bg-blue-50 text-blue-600 dark:bg-blue-500/20 dark:text-blue-400 font-semibold shadow-sm'
                             : 'text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800'
                           }`}
                       >
@@ -268,8 +267,8 @@ const Navigation: React.FC = () => {
               </div>
               <div className="p-2 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50">
                 <button
-                   onClick={logout}
-                   className="w-full flex items-center justify-center space-x-2 px-4 py-3 text-sm font-medium text-red-600 bg-red-50 dark:bg-red-900/10 hover:bg-red-100 dark:hover:bg-red-900/20 rounded-xl transition-colors"
+                  onClick={logout}
+                  className="w-full flex items-center justify-center space-x-2 px-4 py-3 text-sm font-medium text-red-600 bg-red-50 dark:bg-red-900/10 hover:bg-red-100 dark:hover:bg-red-900/20 rounded-xl transition-colors"
                 >
                   <LogOut className="w-4 h-4" />
                   <span>Sign Out</span>

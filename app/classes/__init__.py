@@ -9,3 +9,4 @@ from .ConnectionManager import ConnectionManager
 # from .Cache_Manager import AdvancedCachedInterviewChain
 from .ResumeChecker import ResumeChecker
 from .AudioProcessing import Interviewer
+from .SQA import SpeechAnalyzer

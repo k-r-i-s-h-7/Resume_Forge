@@ -8,7 +8,7 @@ logger = get_logger(__name__)
 class AdvancedCachedInterviewChain:
     def __init__(self, api_key: str = None):
         self.client = AsyncAnthropic(api_key=api_key)
-        self.model_name = "claude-sonnet-4-20250514"  # Use Sonnet 4 for better caching
+        self.model_name = "claude-haiku-4-5-20251001"  # Use Sonnet 4 for better caching
         
     async def ainvoke(self, inputs: Dict[str, Any]) -> str:
         resume = inputs.get("resume", "")

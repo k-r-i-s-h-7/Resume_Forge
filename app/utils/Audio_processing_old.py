@@ -14,8 +14,9 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_groq import ChatGroq
 import asyncio
 from app.classes.ConnectionManager import ConnectionManager
-
+import librosa
 from app.classes.Sessions import InterviewSessions
+from app.classes import SpeechAnalyzer
 from app.config import config
 from app.config.logging import get_logger
 from app.utils import Prompts
@@ -262,21 +263,74 @@ class Interviewer:
 
         self.groq_client = AsyncGroq(api_key=config.GROQ_API_KEY)
         self.murf_client = AsyncMurf(api_key=config.MURF_API_KEY)
-    async def transcribe_audio(self, session_id, audio_data):
-        try:
-            audio_file = io.BytesIO(audio_data)
-            audio_file.name = "audio.mp3"
+        async def transcribe_audio(self, session_id, audio_data: bytes):
+            """
+            Transcribes audio and performs speech analysis.
+            Returns:
+                {
+                    "text": str,
+                    "analysis": dict
+                }
+            """
+            try:
+                if not audio_data:
+                    raise ValueError("Empty audio payload received")
 
-            async with timeout(30):
-                transcription = await self.groq_client.audio.transcriptions.create(
-                    file=audio_file,
-                    model="whisper-large-v3-turbo",
-                    timeout=httpx.Timeout(10.0),
+                # ---------- Transcription ----------
+                audio_file = io.BytesIO(audio_data)
+                audio_file.name = "audio.mp3"
+
+                async with timeout(30):
+                    transcription = await self.groq_client.audio.transcriptions.create(
+                        file=audio_file,
+                        model="whisper-large-v3-turbo",
+                        timeout=httpx.Timeout(10.0),
+                    )
+
+                text = transcription.text or ""
+                logger.info(f"[TRANSCRIPTION] Session {session_id} complete")
+
+                # ---------- Speech Analysis ----------
+                try:
+                    # Reset buffer pointer before librosa read
+                    audio_file.seek(0)
+
+                    # Decode audio bytes -> waveform
+                    audio, sr = await asyncio.to_thread(
+                        librosa.load,
+                        audio_file,
+                        sr=16000,
+                        mono=True,
+                    )
+
+                    # Run analysis (SpeechAnalyzer already initialized)
+                    analysis_result = await SpeechAnalyzer().analyze(audio, sr)
+
+                    logger.info(
+                        f"[ANALYSIS] Session {session_id} complete | "
+                        f"Fluency: {analysis_result.get('fluency_score')} | "
+                        f"Delivery: {analysis_result.get('delivery_score')}"
+                    )
+
+                except Exception:
+                    logger.exception(
+                        f"[ANALYSIS ERROR] Session {session_id}",
+                        exc_info=True,
+                    )
+                    analysis_result = {}
+                # logger.info(f"The analyser response is {analysis_result.get("")}")
+                return text,audio_file, analysis_result
+
+            except Exception:
+                logger.exception(
+                    f"[TRANSCRIPTION ERROR] Session {session_id}",
+                    exc_info=True,
                 )
-            text = transcription.text
-            return text, audio_file
-        except Exception as e:
-            logger.exception(f"{e}", exc_info=True)
+                return {
+                    "text": "",
+                    "analysis": {},
+                }
+
 
     async def generate_response(self, session_id, text):
         try:
@@ -358,12 +412,14 @@ class Interviewer:
 
         try:
             t1 = time.perf_counter()
-            text, audio_file = await self.transcribe_audio(session_id, audio_data)
+            text, audio_file,analysis = await self.transcribe_audio(session_id, audio_data)
+
 
             t2 = time.perf_counter()
             timings["transcription"] = t2 - t1
             logger.info(f"Transcription time:{timings['transcription']}")
             # logger.info(transcribed_text)
+
 
             logger.info(f"The text is:{text}")
             t3 = time.perf_counter()
@@ -380,7 +436,7 @@ class Interviewer:
             if not response_text:
                 return {"text": "Completed", "audio": None}
             await self.store_redis(session_id, response_text, text)
-            text = "[formally]"
+            # text = "[formally]"
             # audio_buffer = io.BytesIO()
             text = response_text + text
             t5 = time.perf_counter()

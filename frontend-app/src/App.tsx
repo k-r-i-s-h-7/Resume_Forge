@@ -1,88 +1,55 @@
 // App.tsx
-import React, { useState } from 'react';
-import { BrowserRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom';
-import { AuthProvider, useAuth } from './contexts/AuthContext';
-import Dashboard from './pages/Dashboard';
-// import VoiceClient from './pages/VoiceClient';
-// import FaceDetectionApp from './pages/Face_Detection';
-// import WebSocketChat from './pages/WebSocketChat';
-import Login from './components/AuthComponents';
-import SessionSetup from './pages/Session_page';
-import InterviewPage from './pages/Interview_Page';
-// import SessionResultPage from './pages/Review_page';
-import ReviewHistoryPage from './pages/ReviewHistoryPage';
-import ReviewDetailPage from './pages/ReviewDetailPage';
+import React, { Suspense, lazy } from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { AuthProvider } from './contexts/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
-import PaymentPage from './pages/PaymentPage';
-import ConversationHistoryPage from './pages/ConversationHistoryPage';
-import Navigation from "@/components/Navbar"
+import Navigation from "@/components/Navbar";
 
-// --- Enhanced Navigation Component ---
+// ── Lazy-loaded routes ──────────────────────────────────────────────────────
+// Each page is a separate chunk — users only download what they visit.
+const Dashboard            = lazy(() => import('./pages/Dashboard'));
+const Login                = lazy(() => import('./components/AuthComponents'));
+const SessionSetup         = lazy(() => import('./pages/Session_page'));
+const InterviewPage        = lazy(() => import('./pages/Interview_Page'));
+const ReviewHistoryPage    = lazy(() => import('./pages/ReviewHistoryPage'));
+const ReviewDetailPage     = lazy(() => import('./pages/ReviewDetailPage'));
+const PaymentPage          = lazy(() => import('./pages/PaymentPage'));
+const ConversationHistory  = lazy(() => import('./pages/ConversationHistoryPage'));
+const ResumeAnalysis       = lazy(() => import('./pages/ResumePage'));
+
+// Minimal full-screen spinner shown while a chunk is downloading
+const PageLoader = () => (
+  <div className="flex items-center justify-center min-h-screen bg-[#F0F9FF]">
+    <div className="w-10 h-10 rounded-full border-4 border-blue-200 border-t-blue-600 animate-spin" />
+  </div>
+);
+// ────────────────────────────────────────────────────────────────────────────
+
 
 
 const App: React.FC = () => {
   return (
     <AuthProvider>
       <Router>
-        {/* Background matches Dashboard's WavyBackground base colors */}
-        <div className="h-screen bg-[#F0F9FF] overscroll-none overflow-y-autoe2"> 
+        <div className="h-screen bg-[#F0F9FF] overscroll-none overflow-y-auto">
           <Navigation />
-          <main className=""> {/* Added padding-top to account for fixed navbar */}
-            <Routes>
-              <Route path="/" element={<Dashboard />} />
-              <Route path="/sign-up" element={<Login />} />
-              
-              {/* Protected Routes */}
-              <Route 
-                path="/voice-chat" 
-                element={
-                  <ProtectedRoute>
-                    <SessionSetup />
-                  </ProtectedRoute>
-                } 
-              />
-              
-              <Route 
-                path="/interview" 
-                element={
-                  <ProtectedRoute>
-                    <InterviewPage />
-                  </ProtectedRoute>
-                }
-              />
-              <Route 
-                path="/payment" 
-                element={
-                  <ProtectedRoute>
-                    <PaymentPage />
-                  </ProtectedRoute>
-                }
-              />
-              <Route 
-                path="/reviews" 
-                element={
-                  <ProtectedRoute>
-                    <ReviewHistoryPage />
-                  </ProtectedRoute>
-                }
-              />
-              <Route 
-                path="/review-detail" 
-                element={
-                  <ProtectedRoute>
-                    <ReviewDetailPage />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/conversation-history"
-                element={
-                  <ProtectedRoute>
-                    <ConversationHistoryPage/>
-                  </ProtectedRoute>
-                }
-              />
-            </Routes>
+          <main>
+            <Suspense fallback={<PageLoader />}>
+              <Routes>
+                <Route path="/" element={<Dashboard />} />
+                <Route path="/sign-up" element={<Login />} />
+                <Route path="/login" element={<Login />} />
+
+                {/* Protected Routes */}
+                <Route path="/voice-chat" element={<ProtectedRoute><SessionSetup /></ProtectedRoute>} />
+                <Route path="/interview" element={<ProtectedRoute><InterviewPage /></ProtectedRoute>} />
+                <Route path="/payment" element={<ProtectedRoute><PaymentPage /></ProtectedRoute>} />
+                <Route path="/reviews" element={<ProtectedRoute><ReviewHistoryPage /></ProtectedRoute>} />
+                <Route path="/review-detail" element={<ProtectedRoute><ReviewDetailPage /></ProtectedRoute>} />
+                <Route path="/conversation-history" element={<ProtectedRoute><ConversationHistory /></ProtectedRoute>} />
+                <Route path="/resume-analysis" element={<ProtectedRoute><ResumeAnalysis /></ProtectedRoute>} />
+              </Routes>
+            </Suspense>
           </main>
         </div>
       </Router>
@@ -90,4 +57,4 @@ const App: React.FC = () => {
   );
 };
 
-export default App;
+export default App;

@@ -69,11 +69,11 @@ declare global {
   }
 }
 
-const RazorpayPayment: React.FC<RazorpayPaymentProps> = ({ 
-  amount, 
-  onSuccess, 
-  onClose, 
-  plan = 'pro' 
+const RazorpayPayment: React.FC<RazorpayPaymentProps> = ({
+  amount,
+  onSuccess,
+  onClose,
+  plan = 'pro'
 }) => {
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string>('');
@@ -83,11 +83,11 @@ const RazorpayPayment: React.FC<RazorpayPaymentProps> = ({
     try {
       const { data: sessionData } = await supabase.auth.getSession();
       const token = sessionData.session?.access_token;
-      
+
       if (!token) {
         throw new Error('No access token found');
       }
-      
+
       return token;
     } catch (error) {
       console.error('Error getting access token:', error);
@@ -148,7 +148,7 @@ const RazorpayPayment: React.FC<RazorpayPaymentProps> = ({
         description: `${getPlanDisplayName(plan)} Subscription`,
         image: '/logo.png',
         order_id: order_id,
-        
+
         // Handler function for successful payment
         handler: async function (response: RazorpayPaymentSuccess): Promise<void> {
           try {
@@ -170,19 +170,19 @@ const RazorpayPayment: React.FC<RazorpayPaymentProps> = ({
 
             if (verifyResponse.data.success) {
               setSuccess('Payment successful! Welcome to CareerPrep Pro!');
-              
+
               // Update user plan in local storage or context
               try {
                 const userDataString = localStorage.getItem('user');
                 const userData: UserData = userDataString ? JSON.parse(userDataString) : {};
-                
+
                 userData.plan = plan;
                 userData.subscription_status = 'active';
                 localStorage.setItem('user', JSON.stringify(userData));
               } catch (storageError) {
                 console.warn('Failed to update user data in localStorage:', storageError);
               }
-              
+
               // Call success callback after a delay
               setTimeout(() => {
                 onSuccess?.();
@@ -190,7 +190,7 @@ const RazorpayPayment: React.FC<RazorpayPaymentProps> = ({
             }
           } catch (error) {
             console.error('Payment verification failed:', error);
-            const errorMessage = axios.isAxiosError(error) 
+            const errorMessage = axios.isAxiosError(error)
               ? error.response?.data?.detail || 'Payment verification failed. Please contact support.'
               : 'Payment verification failed. Please contact support.';
             setError(errorMessage);
@@ -198,29 +198,29 @@ const RazorpayPayment: React.FC<RazorpayPaymentProps> = ({
             setLoading(false);
           }
         },
-        
+
         // Prefill customer details (optional but recommended)
         prefill: {
           name: 'Customer Name', // You can get this from user profile
           email: 'customer@example.com', // You can get this from user profile
           contact: '9999999999'
         },
-        
+
         // Notes for the payment
         notes: {
           plan: plan,
           type: 'subscription',
           user_id: 'user_id_here' // You can get this from auth context
         },
-        
+
         // Theme customization
         theme: {
           color: '#4f46e5'
         },
-        
+
         // Modal options
         modal: {
-          ondismiss: function() {
+          ondismiss: function () {
             setLoading(false);
             setError('Payment cancelled by user');
             onClose?.();
@@ -236,7 +236,7 @@ const RazorpayPayment: React.FC<RazorpayPaymentProps> = ({
 
     } catch (error) {
       console.error('Error creating order:', error);
-      
+
       let errorMessage: string;
       if (axios.isAxiosError(error)) {
         errorMessage = error.response?.data?.detail || error.message;
@@ -245,7 +245,7 @@ const RazorpayPayment: React.FC<RazorpayPaymentProps> = ({
       } else {
         errorMessage = 'Failed to initiate payment. Please try again.';
       }
-      
+
       setError(errorMessage);
       setLoading(false);
     }
@@ -273,8 +273,8 @@ const RazorpayPayment: React.FC<RazorpayPaymentProps> = ({
       </div>
 
       {/* Payment Button */}
-      <button 
-        onClick={handlePayment} 
+      <button
+        onClick={handlePayment}
         disabled={loading}
         className="w-full bg-green-600 hover:bg-green-700 disabled:bg-gray-400 text-white py-4 px-6 rounded-xl font-semibold transition-all duration-200 disabled:cursor-not-allowed flex items-center justify-center space-x-2 shadow-lg hover:shadow-xl disabled:hover:shadow-lg"
       >

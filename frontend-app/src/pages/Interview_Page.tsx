@@ -2,18 +2,18 @@ import React, { useState, useRef, useCallback, useEffect, useMemo } from 'react'
 import { Mic, MicOff, Trash2, Volume2, VolumeX, ArrowLeft, Signal, Loader2 } from 'lucide-react';
 import { useNavigate, useLocation } from "react-router-dom";
 import { supabase } from '@/utils/SupabaseClient';
-import {ReactiveAudioVisualizer} from '@/components/AudioVisualiser';
+import { ReactiveAudioVisualizer } from '@/components/AudioVisualiser';
 
 // --- Configuration ---
 const VIDEO_PATHS = {
-  IDLE: "/Listening-better.mp4",        
-  LISTENING: "/Listening.mp4", 
-  PROCESSING: "/Listening-better.mp4", 
-  SPEAKING: "/Speaking.mp4"   
+  IDLE: "/Listening-better.mp4",
+  LISTENING: "/Listening.mp4",
+  PROCESSING: "/Listening-better.mp4",
+  SPEAKING: "/Speaking2.mp4"
 };
 
 // Match this to your Python config.SAMPLE_RATE
-const SAMPLE_RATE = 24000; 
+const SAMPLE_RATE = 24000;
 
 interface LocationState {
   sessionId: string;
@@ -29,7 +29,7 @@ const InterviewPage: React.FC = () => {
   const [status, setStatus] = useState("Connecting to interview session...");
   const [isConnected, setIsConnected] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  
+
   // --- Audio Context & Analysis ---
   const [audioAnalyser, setAudioAnalyser] = useState<AnalyserNode | null>(null);
 
@@ -65,7 +65,7 @@ const InterviewPage: React.FC = () => {
     // Initialize AudioContext immediately but suspended
     const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext;
     audioContextRef.current = new AudioContextClass({ sampleRate: SAMPLE_RATE });
-    
+
     return () => {
       stopPlaybackLoop();
       audioContextRef.current?.close();
@@ -112,24 +112,24 @@ const InterviewPage: React.FC = () => {
       const wsUrl = serverUrl.replace('http://', 'ws://').replace('https://', 'wss://');
       const ws = new WebSocket(`${wsUrl}/interview/${sessionId}`);
       websocketRef.current = ws;
-      ws.binaryType = 'arraybuffer'; 
+      ws.binaryType = 'arraybuffer';
 
       let authenticated = false;
 
       ws.onopen = () => {
         if (!isMountedRef.current) {
-            ws.close(); 
-            return;
+          ws.close();
+          return;
         }
         setStatus("Authenticating...");
         // Send Auth Token as String
         ws.send(JSON.stringify({ type: 'auth', token: accessToken }));
-        
+
       };
 
       ws.onmessage = async (event) => {
         if (!isMountedRef.current) return;
-        
+
         if (typeof event.data === 'string') {
           try {
             const data = JSON.parse(event.data);
@@ -145,9 +145,9 @@ const InterviewPage: React.FC = () => {
           } catch (e) {
             console.error('Error parsing JSON:', e);
           }
-        } 
+        }
         else if (event.data instanceof ArrayBuffer && authenticated) {
-           handleAudioStream(event.data);
+          handleAudioStream(event.data);
         }
       };
 
@@ -157,12 +157,12 @@ const InterviewPage: React.FC = () => {
         setIsConnected(false);
         setIsAuthenticated(false);
         setStatus("Disconnected - Reconnecting...");
-        
+
         // Save timeout ID so we can clear it if user leaves page
         reconnectTimeoutRef.current = setTimeout(() => {
-            if (isMountedRef.current) {
-                connectWebSocket();
-            }
+          if (isMountedRef.current) {
+            connectWebSocket();
+          }
         }, 3000);
       };
     } catch (error) {
@@ -204,9 +204,9 @@ const InterviewPage: React.FC = () => {
     source.buffer = audioBuffer;
     let analyser = audioAnalyser;
     if (!analyser) {
-        analyser = ctx.createAnalyser();
-        analyser.fftSize = 64;
-        setAudioAnalyser(analyser);
+      analyser = ctx.createAnalyser();
+      analyser.fftSize = 64;
+      setAudioAnalyser(analyser);
     }
     source.connect(analyser);
     analyser.connect(ctx.destination);
@@ -215,10 +215,10 @@ const InterviewPage: React.FC = () => {
     nextPlayTimeRef.current = scheduleTime + audioBuffer.duration;
 
     if (!isPlayingRef.current) {
-        isPlayingRef.current = true;
-        setIsPlaying(true);
-        setStatus("AI is speaking...");
-        startPlaybackLoop();
+      isPlayingRef.current = true;
+      setIsPlaying(true);
+      setStatus("AI is speaking...");
+      startPlaybackLoop();
     }
   };
 
@@ -263,7 +263,7 @@ const InterviewPage: React.FC = () => {
   };
 
   // --- Recording Logic ---
-  
+
   const handleKeyDown = useCallback((event: KeyboardEvent) => {
     if (event.code === 'Space' && !event.repeat && isAuthenticated) {
       // If AI is speaking, Space stops it
@@ -272,7 +272,7 @@ const InterviewPage: React.FC = () => {
         stopAudioPlayback();
         return;
       }
-      
+
       // Otherwise, Space toggles recording
       event.preventDefault();
       if (!isRecording) startRecording();
@@ -290,7 +290,7 @@ const InterviewPage: React.FC = () => {
 
     // Ensure audio context is reset for recording
     stopAudioPlayback();
-    if(audioContextRef.current?.state === 'suspended') await audioContextRef.current.resume();
+    if (audioContextRef.current?.state === 'suspended') await audioContextRef.current.resume();
 
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
@@ -345,9 +345,9 @@ const InterviewPage: React.FC = () => {
       const { data: sessionData } = await supabase.auth.getSession();
       const response = await fetch(`${serverUrl}/delete_session`, {
         method: 'POST',
-        headers: { 
-            'Content-Type': 'application/json', 
-            'Authorization': `Bearer ${sessionData.session?.access_token}` 
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${sessionData.session?.access_token}`
         },
         body: JSON.stringify({ session_id: sessionId }),
       });
@@ -369,7 +369,7 @@ const InterviewPage: React.FC = () => {
 
   return (
     <div className="relative min-h-screen bg-slate-100 overflow-hidden font-sans">
-      
+
       {/* Background Mesh */}
       <div className="absolute top-0 left-0 w-full h-full pointer-events-none z-0">
         <div className="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] rounded-full bg-blue-200/40 blur-[100px]" />
@@ -392,8 +392,8 @@ const InterviewPage: React.FC = () => {
             </div>
           </div>
           <div className={`flex items-center space-x-2 px-3 py-1.5 rounded-full border text-sm font-medium ${isConnected ? 'bg-green-50 text-green-700 border-green-200' : 'bg-amber-50 text-amber-700 border-amber-200'}`}>
-             <Signal className="w-4 h-4" />
-             <span>{isConnected ? 'Live' : 'Connecting...'}</span>
+            <Signal className="w-4 h-4" />
+            <span>{isConnected ? 'Live' : 'Connecting...'}</span>
           </div>
         </header>
 
@@ -428,8 +428,8 @@ const InterviewPage: React.FC = () => {
           </div>
 
           <div className="text-center mb-6">
-             <div className="font-medium text-slate-700 mb-1">{status}</div>
-             {!isRecording && !isPlaying && <div className="text-xs text-slate-400">PRESS SPACE TO SPEAK</div>}
+            <div className="font-medium text-slate-700 mb-1">{status}</div>
+            {!isRecording && !isPlaying && <div className="text-xs text-slate-400">PRESS SPACE TO SPEAK</div>}
           </div>
 
           <div className="space-y-2.5">

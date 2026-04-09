@@ -10,13 +10,7 @@ import json
 logger = get_logger(__name__)
 
 # Singleton connection manager
-
-# ===========================     Connection Management     ====================================
-
-
 # conn_manager = SupabaseConnectionManager()
-
-
 class ValidationError(Exception):
     pass
 
@@ -29,10 +23,6 @@ def validate_email(email: str) -> bool:
 def validate_tier(tier: str) -> bool:
     """Validate user tier"""
     return tier in ['free', 'pro', 'enterprise']
-
-
-
-
 
 # ---------------- USERS ----------------
 

@@ -7,3 +7,14 @@ Random
 .env
 
 /app_logs
+
+# Build output
+frontend-app/dist
+frontend-app/node_modules
+
+# Machine Learning logs and weights
+runs/
+*.pt
+
+# Large media files
+*.mp4
