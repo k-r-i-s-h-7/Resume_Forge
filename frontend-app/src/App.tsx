@@ -16,6 +16,8 @@ const ReviewDetailPage     = lazy(() => import('./pages/ReviewDetailPage'));
 const PaymentPage          = lazy(() => import('./pages/PaymentPage'));
 const ConversationHistory  = lazy(() => import('./pages/ConversationHistoryPage'));
 const ResumeAnalysis       = lazy(() => import('./pages/ResumePage'));
+const PrivacyPolicy        = lazy(() => import('./pages/PrivacyPolicy'));
+const TermsOfService       = lazy(() => import('./pages/TermsOfService'));
 
 // Minimal full-screen spinner shown while a chunk is downloading
 const PageLoader = () => (
@@ -39,6 +41,8 @@ const App: React.FC = () => {
                 <Route path="/" element={<Dashboard />} />
                 <Route path="/sign-up" element={<Login />} />
                 <Route path="/login" element={<Login />} />
+                <Route path="/privacy" element={<PrivacyPolicy />} />
+                <Route path="/terms" element={<TermsOfService />} />
 
                 {/* Protected Routes */}
                 <Route path="/voice-chat" element={<ProtectedRoute><SessionSetup /></ProtectedRoute>} />

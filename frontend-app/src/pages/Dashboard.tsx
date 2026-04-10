@@ -1,8 +1,8 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import React, { useState, useEffect } from 'react';
-import { 
-  Mic, CheckCircle2, Clock, Users, Shield, 
-  TrendingUp, Zap, ArrowRight, Sparkles, 
+import {
+  Mic, CheckCircle2, Clock, Users, Shield,
+  TrendingUp, Zap, ArrowRight, Sparkles,
   BarChart3, BrainCircuit, Play, Menu, X, Star
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -10,7 +10,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
 // Assumed imports based on your snippet
-import { WavyBackground } from '@/components/Wavy'; 
+import { WavyBackground } from '@/components/Wavy';
 import { SimulatedVoiceVisualizer } from '@/components/AudioVisualiser';
 
 // --- UI COMPONENTS ---
@@ -79,7 +79,7 @@ const Navbar = () => {
       {/* Mobile Menu */}
       <AnimatePresence>
         {mobileMenuOpen && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
@@ -102,9 +102,9 @@ const HeroSection = () => {
     <div className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 px-6">
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col lg:flex-row items-center gap-16">
-          
+
           {/* Left Content */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
@@ -133,13 +133,13 @@ const HeroSection = () => {
 
             <div className="mt-10 flex items-center justify-center lg:justify-start gap-6 text-sm font-medium text-slate-500">
               <div className="flex -space-x-3">
-                {[1,2,3,4].map(i => (
+                {[1, 2, 3, 4].map(i => (
                   <div key={i} className="w-8 h-8 rounded-full border-2 border-white bg-slate-200" style={{ backgroundImage: `url(https://i.pravatar.cc/100?img=${i + 10})`, backgroundSize: 'cover' }} />
                 ))}
               </div>
               <div className="flex flex-col">
                 <div className="flex text-yellow-400">
-                  {[1,2,3,4,5].map(i => <Star key={i} size={12} fill="currentColor" />)}
+                  {[1, 2, 3, 4, 5].map(i => <Star key={i} size={12} fill="currentColor" />)}
                 </div>
                 <span>Trusted by 10,000+ candidates</span>
               </div>
@@ -147,14 +147,14 @@ const HeroSection = () => {
           </motion.div>
 
           {/* Right Visual - Glass Interface */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
             className="lg:w-1/2 w-full relative"
           >
-             {/* Abstract Glow */}
-             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[140%] h-[140%] bg-blue-400/20 rounded-full blur-[90px] -z-10" />
+            {/* Abstract Glow */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[140%] h-[140%] bg-blue-400/20 rounded-full blur-[90px] -z-10" />
 
             <div className="relative rounded-2xl bg-white/40 backdrop-blur-xl border border-white/60 shadow-2xl shadow-blue-900/5 p-2 ring-1 ring-white/50">
               {/* Window Controls */}
@@ -168,15 +168,15 @@ const HeroSection = () => {
               <div className="bg-white/50 rounded-xl overflow-hidden border border-white/40">
                 {/* Header */}
                 <div className="h-12 border-b border-slate-100/50 flex items-center justify-center relative">
-                   <span className="text-xs font-semibold text-slate-500">Active Session: Product Design Lead</span>
+                  <span className="text-xs font-semibold text-slate-500">Active Session: Product Design Lead</span>
                 </div>
 
                 {/* Visualizer Area */}
                 <div className="h-64 flex flex-col items-center justify-center relative p-8">
-                   <SimulatedVoiceVisualizer />
-                   <p className="mt-6 text-xl font-medium text-slate-800 text-center leading-snug">
-                     "Tell me about a time you had to deliver bad news to a stakeholder."
-                   </p>
+                  <SimulatedVoiceVisualizer />
+                  <p className="mt-6 text-xl font-medium text-slate-800 text-center leading-snug">
+                    "Tell me about a time you had to deliver bad news to a stakeholder."
+                  </p>
                 </div>
 
                 {/* Bottom Bar */}
@@ -186,16 +186,16 @@ const HeroSection = () => {
                     <span className="text-xs font-bold text-slate-500 tracking-wider">REC</span>
                   </div>
                   <div className="flex gap-4">
-                     <div className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center hover:bg-red-50 text-slate-600 hover:text-red-500 transition-colors cursor-pointer">
-                        <Mic size={16} />
-                     </div>
+                    <div className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center hover:bg-red-50 text-slate-600 hover:text-red-500 transition-colors cursor-pointer">
+                      <Mic size={16} />
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Floating Feedback Card */}
-            <motion.div 
+            <motion.div
               animate={{ y: [0, -10, 0] }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
               className="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-slate-100 flex items-center gap-3"
@@ -300,7 +300,7 @@ const CTASection = () => (
     <div className="max-w-5xl mx-auto relative overflow-hidden rounded-[2.5rem] bg-blue-600 text-white shadow-2xl shadow-blue-900/20">
       <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 brightness-100 contrast-150"></div>
       <div className="absolute top-0 right-0 w-96 h-96 bg-blue-400 rounded-full blur-[100px] opacity-50 translate-x-1/2 -translate-y-1/2"></div>
-      
+
       <div className="relative z-10 flex flex-col items-center text-center p-12 md:p-20">
         <h2 className="text-4xl md:text-5xl font-bold mb-6 tracking-tight">Ready to ace your next interview?</h2>
         <p className="text-blue-100 text-lg md:text-xl max-w-2xl mb-10">
@@ -335,7 +335,7 @@ const Footer = () => (
             The world's most advanced AI interview simulator. Built for ambitious candidates.
           </p>
         </div>
-        
+
         <div>
           <h4 className="font-bold text-slate-900 mb-4">Product</h4>
           <ul className="space-y-2 text-sm text-slate-600">
@@ -357,12 +357,12 @@ const Footer = () => (
         <div>
           <h4 className="font-bold text-slate-900 mb-4">Legal</h4>
           <ul className="space-y-2 text-sm text-slate-600">
-            <li><a href="#" className="hover:text-blue-600">Privacy</a></li>
-            <li><a href="#" className="hover:text-blue-600">Terms</a></li>
+            <li><Link to="/privacy" className="hover:text-blue-600">Privacy Policy</Link></li>
+            <li><Link to="/terms" className="hover:text-blue-600">Terms of Service</Link></li>
           </ul>
         </div>
       </div>
-      
+
       <div className="border-t border-slate-200/60 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
         <p className="text-xs text-slate-400">© 2024 InterviewAI Inc. All rights reserved.</p>
         <div className="flex gap-4">
@@ -381,7 +381,7 @@ const Footer = () => (
 const Dashboard = () => {
   return (
     <div className="min-h-screen relative overflow-hidden font-sans selection:bg-blue-200 selection:text-blue-900">
-      
+
       {/* STRICT CONSTRAINT: Kept WavyBackground exactly as requested.
          All new content is nested inside to sit on top of the animation.
       */}

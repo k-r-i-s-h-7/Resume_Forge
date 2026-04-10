@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+
+# Exclude protected/private paths from search engines
+Disallow: /interview
+Disallow: /voice-chat
+Disallow: /resume-analysis
+Disallow: /reviews
+Disallow: /review-detail
+Disallow: /conversation-history
+
+# Sitemap location
+Sitemap: https://resume-forge-nxrt.vercel.app/sitemap.xml

@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
 import {
   Mic,
   History,
@@ -24,7 +25,7 @@ const Navigation: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const profileRef = useRef<HTMLDivElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
-
+  const navigate = useNavigate();
   // Handle Scroll Effect
   useEffect(() => {
     const handleScroll = () => {
@@ -62,7 +63,7 @@ const Navigation: React.FC = () => {
     { to: "/voice-chat", label: "Interview" },
     { to: "/reviews", label: "Reviews" },
     { to: "/payment", label: "Pricing" },
-    { to: "/resume-analysis", label: "Resume"}
+    { to: "/resume-analysis", label: "Resume" }
   ];
 
   return (
@@ -87,17 +88,17 @@ const Navigation: React.FC = () => {
             {/* 1. Logo Section */}
             <Link to="/" className="flex items-center space-x-2 group shrink-0 relative z-10">
               <div className="w-11 h-11 rounded-xl overflow-hidden bg-transparent dark:bg-slate-800 flex items-center justify-center">
-      <img 
-        src="/logo2.png" 
-        alt="Prepify Icon" 
-        className="w-full h-full object-cover" // scale-150 zooms into the central icon part of your square image
-      />
-    </div>
+                <img
+                  src="/logo2.png"
+                  alt="Prepify Icon"
+                  className="w-full h-full object-cover" // scale-150 zooms into the central icon part of your square image
+                />
+              </div>
               <div className="flex flex-col">
                 <span className="font-bold text-lg text-slate-800 dark:text-white leading-none tracking-tight">
                   PrepifyX
                 </span>
-                
+
               </div>
             </Link>
 
@@ -201,20 +202,19 @@ const Navigation: React.FC = () => {
                   </motion.button>
                 </>
               ) : (
-                <div className="flex items-center space-x-2">
-                  <Link to="/login" className="px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">Log in</Link>
-                  <Link
-                    to="/signup"
-                    className="px-4 py-2 text-sm font-medium bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-full hover:bg-slate-800 dark:hover:bg-slate-100 transition-all shadow-lg shadow-slate-900/20 hover:shadow-xl hover:-translate-y-0.5"
-                  >
-                    Get Started
-                  </Link>
+                <div className="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+                  <button onClick={() => document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' })} className="hover:text-blue-600 transition-colors">Platform</button>
+                  <button onClick={() => navigate('/payment')} className="hover:text-blue-600 transition-colors">Pricing</button>
+                  <div className="h-4 w-px bg-slate-300" />
+                  <button onClick={() => navigate('/login')} className="text-slate-900 hover:text-blue-600 transition-colors">Log in</button>
+                  <button onClick={() => navigate('/login')} className="h-10 px-6 rounded-xl bg-slate-900 text-white hover:bg-slate-800 transition-colors shadow-lg shadow-slate-900/20 hover:shadow-xl hover:-translate-y-0.5">Start Practice</button>
                 </div>
               )}
             </div>
           </div>
         </motion.div>
       </motion.nav>
+
 
       {/* Mobile Menu Dropdown */}
       <AnimatePresence>
@@ -272,6 +272,67 @@ const Navigation: React.FC = () => {
                 >
                   <LogOut className="w-4 h-4" />
                   <span>Sign Out</span>
+                </button>
+              </div>
+            </motion.div>
+          </>
+        )}
+        {isMobileMenuOpen && !user && (
+          <>
+            {/* Backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="fixed inset-0 z-40 bg-black/20 backdrop-blur-sm md:hidden"
+            />
+            {/* Logged Out Menu */}
+            <motion.div
+              ref={mobileMenuRef}
+              initial={{ opacity: 0, y: -20, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -20, scale: 0.95 }}
+              transition={{ type: "spring", duration: 0.4 }}
+              className="fixed top-24 left-4 right-4 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-white/20 dark:border-slate-700 md:hidden overflow-hidden"
+            >
+              <div className="p-4 flex flex-col gap-4">
+                <button
+                  onClick={() => {
+                    setIsMobileMenuOpen(false);
+                    document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className="flex items-center space-x-3 px-4 py-3.5 rounded-xl font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 w-full"
+                >
+                  Platform
+                </button>
+                <button
+                  onClick={() => {
+                    setIsMobileMenuOpen(false);
+                    navigate('/payment');
+                  }}
+                  className="flex items-center space-x-3 px-4 py-3.5 rounded-xl font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 w-full"
+                >
+                  Pricing
+                </button>
+                <div className="h-px w-full bg-slate-200 dark:bg-slate-700 my-2" />
+                <button
+                  onClick={() => {
+                    setIsMobileMenuOpen(false);
+                    navigate('/login');
+                  }}
+                  className="flex items-center justify-center space-x-3 px-4 py-3.5 rounded-xl font-semibold bg-slate-100 text-slate-900 dark:bg-slate-800 dark:text-white w-full"
+                >
+                  Log in
+                </button>
+                <button
+                  onClick={() => {
+                    setIsMobileMenuOpen(false);
+                    navigate('/login');
+                  }}
+                  className="flex items-center justify-center space-x-3 px-4 py-3.5 rounded-xl font-semibold bg-blue-600 text-white w-full"
+                >
+                  Start Practice
                 </button>
               </div>
             </motion.div>
