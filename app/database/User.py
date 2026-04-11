@@ -28,7 +28,7 @@ async def get_user(user_id: str) -> Optional[Dict[str, Any]]:
     """Get user by ID"""
     try:
         supabase = await conn_manager.get_client()
-        result = await supabase.table("Users").select("*").eq("user_id", user_id).execute()
+        result = await supabase.table("users").select("*").eq("user_id", user_id).execute()
         
         if result.data:
             return result.data[0]
@@ -109,7 +109,7 @@ async def insert_user(user_id: Optional[str] = None, name: str = "", tier: str =
             "tier": tier
         }
         
-        result = await supabase.table("Users").insert(data).execute()
+        result = await supabase.table("users").insert(data).execute()
         logger.info(f"User created: {user_id}")
         return user_id
     except ValidationError as e:
@@ -127,7 +127,7 @@ async def get_user_profile(user_id: str) -> Dict[str, Any]:
         
         # Fetch all data in parallel
         results = await asyncio.gather(
-            supabase.table("Users").select("*").eq("user_id", user_id).execute(),
+            supabase.table("users").select("*").eq("user_id", user_id).execute(),
             supabase.table("Education").select("*").eq("user_id", user_id).execute(),
             supabase.table("Internships").select("*").eq("user_id", user_id).execute(),
             supabase.table("Jobs").select("*").eq("user_id", user_id).execute(),
@@ -178,7 +178,7 @@ async def update_user(user_id: str, updates: Dict[str, Any]) -> bool:
         
         supabase = await conn_manager.get_client()
         
-        result = await supabase.table("Users") \
+        result = await supabase.table("users") \
                  .update(updates) \
                  .eq("user_id", user_id) \
                  .execute()
@@ -222,3 +222,109 @@ async def get_user_statistics(user_id: str) -> Dict[str, int]:
     except Exception as e:
         logger.error(f"Error getting user statistics: {e}")
         return {}
+
+
+@retry_on_failure(max_retries=3)
+async def activate_user_subscription(
+    user_id: str,
+    plan_id: str,
+    payment_details: Dict[str, Any]
+) -> bool:
+    """
+    Handles:
+    1. Store payment record
+    2. Activate/update user subscription
+    """
+
+    try:
+        from app.config import config
+        
+
+        plan_info = config.PRICING_PLANS.get(plan_id)
+        if not plan_info:
+            logger.error(f"Invalid plan_id: {plan_id}")
+            return False
+
+        supabase = await conn_manager.get_client()
+
+        # -------------------------------
+        # 1. STORE PAYMENT (idempotent)
+        # -------------------------------
+        payment_id = payment_details.get("razorpay_payment_id")
+
+        existing_payment = await supabase.table("payments") \
+            .select("id") \
+            .eq("razorpay_payment_id", payment_id) \
+            .execute()
+
+        if not existing_payment.data:
+            payment_data = {
+                "user_id": user_id,
+                "plan_id": plan_id,
+                "razorpay_payment_id": payment_id,
+                "razorpay_order_id": payment_details.get("razorpay_order_id"),
+            }
+
+            await supabase.table("payments").insert(payment_data).execute()
+            logger.info(f"Payment stored: {payment_id}")
+        else:
+            logger.info(f"Payment already exists (idempotent): {payment_id}")
+
+        # -------------------------------
+        # 2. MAP PLAN → TIER
+        # -------------------------------
+        tier_name = plan_info["tier"]  # e.g. "pro"
+
+        tier_resp = await supabase.table("subscription_tiers") \
+            .select("id, monthly_credits") \
+            .eq("name", tier_name) \
+            .single() \
+            .execute()
+
+        if not tier_resp.data:
+            logger.error(f"Tier not found: {tier_name}")
+            return False
+
+        tier_id = tier_resp.data["id"]
+        credits = tier_resp.data["monthly_credits"]
+
+        # -------------------------------
+        # 3. UPSERT SUBSCRIPTION
+        # -------------------------------
+        existing_sub = await supabase.table("user_subscriptions") \
+            .select("id") \
+            .eq("user_id", user_id) \
+            .eq("status", "active") \
+            .execute()
+
+        sub_data = {
+            "user_id": user_id,
+            "tier_id": tier_id,
+            "tier_name": tier_name,
+            "status": "active",
+            "credits_remaining": credits,
+        }
+
+        if existing_sub.data:
+            # UPDATE existing active subscription
+            await supabase.table("user_subscriptions") \
+                .update(sub_data) \
+                .eq("user_id", user_id) \
+                .eq("status", "active") \
+                .execute()
+
+            logger.info(f"Subscription updated for user {user_id} → {tier_name}")
+
+        else:
+            # INSERT new subscription
+            await supabase.table("user_subscriptions") \
+                .insert(sub_data) \
+                .execute()
+
+            logger.info(f"Subscription created for user {user_id} → {tier_name}")
+
+        return True
+
+    except Exception as e:
+        logger.error(f"Subscription activation failed for user {user_id}: {e}")
+        return False

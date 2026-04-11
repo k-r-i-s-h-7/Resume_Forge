@@ -18,6 +18,11 @@ export interface Review {
   note: string;
   created_at: string;
   question_breakdown: QuestionBreakdown[];
+  current_readiness?: Record<string, any>;
+  job_readiness?: Record<string, any>;
+  skills_score?: Record<string, any>;
+  next_steps?: string;
+  advanced_data?: any;
 }
 
 export const useSessionResults = (
@@ -25,7 +30,7 @@ export const useSessionResults = (
   userId: string, 
   initialData?: Review
 ) => {
-  const [review, setReview] = useState<Review | null>(initialData || null);
+  const [review, setReview] = useState<Review | null>(null);
   const [loading, setLoading] = useState<boolean>(!initialData);
   const [error, setError] = useState<string | null>(null);
   
@@ -34,7 +39,15 @@ export const useSessionResults = (
   useEffect(() => {
     // If we have initial data (passed from navigation state), use it and skip fetch
     if (initialData) {
-      setReview(initialData);
+      const formattedReview = { ...initialData };
+      if (initialData.advanced_data) {
+        const adv = initialData.advanced_data;
+        formattedReview.current_readiness = adv.Current_readiness;
+        formattedReview.job_readiness = adv.Job_readiness;
+        formattedReview.skills_score = adv.Skills_Score;
+        formattedReview.next_steps = adv.Next_Steps;
+      }
+      setReview(formattedReview);
       setLoading(false);
       return;
     }
@@ -81,7 +94,11 @@ export const useSessionResults = (
           selected: (resultData.Selected === true || resultData.Selected === "true" || resultData.Selected === "Yes") ? "Yes" : "No",
           note: resultData.Feedback || "",
           created_at: new Date().toISOString(), // Use API date if available, else current
-          question_breakdown: resultData.QuestionBreakdown || []
+          question_breakdown: resultData.QuestionBreakdown || [],
+          current_readiness: resultData.Current_readiness || undefined,
+          job_readiness: resultData.Job_readiness || undefined,
+          skills_score: resultData.Skills_Score || undefined,
+          next_steps: resultData.Next_Steps || undefined,
         };
 
         setReview(transformedReview);

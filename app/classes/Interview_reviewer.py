@@ -52,7 +52,7 @@ class Reviewer:
         self.advanced_prompt = Prompts.Advanced_review_prompt
         self.chain1 = self.prompt | self.model1.with_structured_output(Review)
         self.chain2 = self.prompt | self.model2.with_structured_output(Review)
-        self.chain_advanced = self.advanced_prompt | self.model1.with_structured_output(Review)
+        self.chain_advanced = self.advanced_prompt | self.model1.with_structured_output(Advanced_Review)
         self.chain_resume = Prompts.resume_review_prompt | self.model2.with_structured_output(ResumeReview)
 
 
@@ -71,6 +71,9 @@ class Reviewer:
 
             async with timeout(180):
                 res:dict | BaseModel = await self.chain_advanced.ainvoke({"resume":resume,"Conversation":history,"job":job})
+                self.review = res
+                logger.info(f"Advanced Review made is : {res} ")
+                return res
 
         async with timeout(180):
             res = await self.chain2.ainvoke({"resume":resume,"Conversation":history,"job":job})
@@ -86,6 +89,16 @@ class Reviewer:
         Selected = review.get("Selected")
         Feedback=review.get("Feedback")
         Questions = review.get("QuestionBreakdown")
+        
+        advanced_data = None
+        if review.get("Current_readiness"):
+            advanced_data = {
+                "Current_readiness": review.get("Current_readiness"),
+                "Job_readiness": review.get("Job_readiness"),
+                "Skills_Score": review.get("Skills_Score"),
+                "Next_Steps": review.get("Next_Steps")
+            }
+
         await insert_interview_review(
                 session_id=session_id,
                 user_id=user_id,
@@ -94,7 +107,8 @@ class Reviewer:
                 confidence=Confidence,
                 knowledge=Knowledge,
                 note=Feedback,
-                question_breakdown=Questions
+                question_breakdown=Questions,
+                advanced_data=advanced_data
             )
 
 

@@ -42,4 +42,21 @@ class Config:
 
     LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO")
 
+    PRICING_PLANS = {
+        "pro_monthly": {
+            "amount": 29900,  # in paise
+            "currency": "INR",
+            "name": "Pro Monthly",
+            "tier": "pro",
+            "credits": 20
+        },
+        "pro_yearly": {
+            "amount": 299900,  # in paise
+            "currency": "INR",
+            "name": "Pro Yearly",
+            "tier": "pro",
+            "credits": 240
+        }
+    }
+
 config = Config()

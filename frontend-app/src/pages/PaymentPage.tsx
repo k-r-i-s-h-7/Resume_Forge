@@ -392,11 +392,11 @@ const PaymentPage: React.FC = () => {
                     <div className="bg-blue-50 border border-blue-100 rounded-2xl p-4 mb-6 flex justify-between items-center">
                         <div>
                             <p className="font-bold text-blue-900">Professional Plan</p>
-                            <p className="text-xs text-blue-600 mt-0.5">7-day free trial included</p>
+                            <p className="text-xs text-blue-600 mt-0.5">Scale your practice</p>
                         </div>
                         <div className="text-right">
-                            <span className="text-xl font-bold text-slate-900">₹499</span>
-                            <span className="text-xs text-slate-500 block">/mo</span>
+                            <span className="text-xl font-bold text-slate-900">₹{billingCycle === 'monthly' ? '299' : '2999'}</span>
+                            <span className="text-xs text-slate-500 block">/{billingCycle === 'monthly' ? 'mo' : 'yr'}</span>
                         </div>
                     </div>
 
@@ -412,7 +412,8 @@ const PaymentPage: React.FC = () => {
                     </div>
 
                     <RazorpayPayment 
-                        amount={499}
+                        amount={billingCycle === 'monthly' ? 299 : 2999}
+                        plan={billingCycle === 'monthly' ? 'pro_monthly' : 'pro_yearly'}
                         onSuccess={() => setShowPayment(false)}
                         onClose={() => setShowPayment(false)}
                     />

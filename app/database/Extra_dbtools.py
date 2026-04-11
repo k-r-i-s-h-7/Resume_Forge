@@ -55,7 +55,7 @@ async def insert_education(user_id: str, degree: str, institution: str,
             "description": description
         }
         
-        result = await supabase.table("Education").insert(data).execute()
+        result = await supabase.table("education").insert(data).execute()
         logger.info(f"Education record created: {edu_id}")
         return edu_id
     except ValidationError as e:
@@ -91,7 +91,7 @@ async def insert_internship(user_id: str, company: str, role: str,
             "description": description
         }
         
-        result = await supabase.table("Internships").insert(data).execute()
+        result = await supabase.table("internships").insert(data).execute()
         logger.info(f"Internship record created: {intern_id}")
         return intern_id
     except ValidationError as e:
@@ -127,7 +127,7 @@ async def insert_job(user_id: str, company: str, title: str,
             "description": description
         }
         
-        result = await supabase.table("Jobs").insert(data).execute()
+        result = await supabase.table("jobs").insert(data).execute()
         logger.info(f"Job record created: {job_id}")
         return job_id
     except ValidationError as e:
@@ -162,7 +162,7 @@ async def insert_project(user_id: str, title: str, description: Optional[str] = 
             "link": link
         }
         
-        result = await supabase.table("Projects").insert(data).execute()
+        result = await supabase.table("projects").insert(data).execute()
         logger.info(f"Project record created: {proj_id}")
         return proj_id
     except ValidationError as e:
@@ -195,7 +195,7 @@ async def insert_skill(user_id: str, skill_name: str,
             "proficiency_level": proficiency_level
         }
         
-        result = await supabase.table("Skills").insert(data).execute()
+        result = await supabase.table("skills").insert(data).execute()
         logger.info(f"Skill record created: {skill_id}")
         return skill_id
     except ValidationError as e:
@@ -223,7 +223,7 @@ async def insert_session(user_id: str, name: str, summary: Optional[str] = None)
             "summary": summary
         }
         
-        result = await supabase.table("Sessions").insert(data).execute()
+        result = await supabase.table("sessions").insert(data).execute()
         if result.data:
             session_id = result.data[0]['session_id']
             logger.info(f"Session created: {session_id}")
@@ -412,7 +412,7 @@ async def bulk_insert_skills(user_id: str, skills: List[Dict[str, str]]) -> List
                 "proficiency_level": skill.get("proficiency_level")
             })
         
-        result = await supabase.table("Skills").insert(data).execute()
+        result = await supabase.table("skills").insert(data).execute()
         logger.info(f"Bulk inserted {len(skill_ids)} skills for user: {user_id}")
         return skill_ids
     except Exception as e:
@@ -447,7 +447,7 @@ async def bulk_insert_projects(user_id: str, projects: List[Dict[str, Any]]) -> 
                 "link": project.get("link")
             })
         
-        result = await supabase.table("Projects").insert(data).execute()
+        result = await supabase.table("projects").insert(data).execute()
         logger.info(f"Bulk inserted {len(proj_ids)} projects for user: {user_id}")
         return proj_ids
     except Exception as e:
@@ -489,8 +489,8 @@ async def search_users_by_skill(skill_name: str, limit: int = 50) -> List[Dict[s
     try:
         supabase = await conn_manager.get_client()
         
-        result = await supabase.table("Skills") \
-                 .select("user_id, skill_name, proficiency_level, Users(name, tier)") \
+        result = await supabase.table("skills") \
+                 .select("user_id, skill_name, proficiency_level, users(name, tier)") \
                  .ilike("skill_name", f"%{skill_name}%") \
                  .limit(limit) \
                  .execute()

@@ -16,8 +16,7 @@ razorpay_client.set_app_details({"title": "InterviewApp", "version": "1.0"})
 
 router = APIRouter(tags=["razorpay"])
 class CreateOrderRequest(BaseModel):
-    amount: int  # Amount in paise (e.g., 50000 = ₹500)
-    currency: str = "INR"
+    plan_id: str  # e.g., "pro_monthly", "pro_yearly"
     receipt: str = None
 
 @router.post("/razorpay/create-order")
@@ -27,38 +26,47 @@ async def create_razorpay_order(
 ):
     """
     Create a Razorpay order for payment processing
-    Amount should be in paise (smallest currency unit)
     """
     try:
         user = resp["user"]
         user_id = user["sub"]
         
-        # Generate unique receipt ID
-        receipt_id = request.receipt or f"receipt_{user_id}_{int(time.time())}"
+        # Look up plan information
+        plan_info = config.PRICING_PLANS.get(request.plan_id)
+        if not plan_info:
+            logger.error(f"Invalid plan_id requested: {request.plan_id}")
+            raise HTTPException(status_code=400, detail="Invalid plan selected")
+            
+        # Generate unique receipt ID (max 40 chars)
+        short_id = user_id.split('-')[0] if '-' in user_id else user_id[:8]
+        receipt_id = request.receipt or f"rcpt_{short_id}_{int(time.time())}"
         
         # Create order data
         order_data = {
-            "amount": request.amount,  # Amount in paise
-            "currency": request.currency,
+            "amount": plan_info["amount"],
+            "currency": plan_info["currency"],
             "receipt": receipt_id,
             "notes": {
-                "user_id": user_id
+                "user_id": user_id,
+                "plan_id": request.plan_id
             }
         }
         
         # Create order via Razorpay
         order = razorpay_client.order.create(data=order_data)
         
-        logger.info(f"Razorpay order created: {order['id']}")
+        logger.info(f"Razorpay order created for plan {request.plan_id}: {order['id']}")
         
         return JSONResponse({
             "success": True,
             "order_id": order["id"],
             "amount": order["amount"],
             "currency": order["currency"],
-            "key_id": config.RAZORPAY_KEY_ID  # Frontend needs this
+            "key_id": config.RAZORPAY_KEY_ID
         })
         
+    except HTTPException:
+        raise
     except Exception as e:
         logger.exception(f"Error creating Razorpay order: {str(e)}")
         raise HTTPException(status_code=500, detail=f"Failed to create order: {str(e)}")
@@ -68,6 +76,7 @@ class VerifyPaymentRequest(BaseModel):
     razorpay_order_id: str
     razorpay_payment_id: str
     razorpay_signature: str
+    plan_id: str
 
 @router.post("/razorpay/verify-payment")
 async def verify_razorpay_payment(
@@ -75,11 +84,11 @@ async def verify_razorpay_payment(
     resp: dict = Depends(rate_limiter_dependency)
 ):
     """
-    Verify the payment signature to ensure authenticity
-    This is a mandatory security step
+    Verify the payment signature and activate subscription
     """
     try:
         user = resp["user"]
+        user_id = user["sub"]
         
         # Prepare verification parameters
         params_dict = {
@@ -88,23 +97,33 @@ async def verify_razorpay_payment(
             'razorpay_signature': request.razorpay_signature
         }
         
-        # Verify signature using Razorpay utility
-        # This will raise SignatureVerificationError if invalid
+        # Verify signature
         razorpay_client.utility.verify_payment_signature(params_dict)
         
-        # Fetch payment details to get actual amount and status
+        # Fetch payment details
         payment = razorpay_client.payment.fetch(request.razorpay_payment_id)
         
-        logger.info(f"Payment verified successfully: {request.razorpay_payment_id}")
-        logger.info(f"Payment details: {payment}")
+        logger.info(f"Payment verified: {request.razorpay_payment_id}")
         
-        # TODO: Update your database with payment details
-        # Example: Update user subscription, add credits, etc.
-        # await update_user_subscription(user["sub"], payment)
+        # Activate subscription in database
+        from app.database.User import activate_user_subscription
+        success = await activate_user_subscription(
+            user_id, 
+            request.plan_id, 
+            {
+                "razorpay_payment_id": request.razorpay_payment_id,
+                "razorpay_order_id": request.razorpay_order_id
+            }
+        )
+        
+        if not success:
+            logger.error(f"Failed to activate subscription in DB for user {user_id}")
+            # We don't raise 500 here because the payment IS verified, 
+            # we just failed the DB update (which will be retried by webhook)
         
         return JSONResponse({
             "success": True,
-            "message": "Payment verified successfully",
+            "message": "Payment verified and subscription activated",
             "payment_id": request.razorpay_payment_id,
             "order_id": request.razorpay_order_id,
             "amount": payment["amount"],
@@ -152,35 +171,33 @@ async def razorpay_webhook(request: Request):
         logger.info(f"Received webhook event: {event}")
         
         # Handle different events
-        if event == 'payment.authorized':
+        if event == 'payment.captured':
             payment_entity = payload.get('payment', {}).get('entity', {})
             payment_id = payment_entity.get('id')
             order_id = payment_entity.get('order_id')
-            amount = payment_entity.get('amount')
+            notes = payment_entity.get('notes', {})
+            user_id = notes.get('user_id')
+            plan_id = notes.get('plan_id')
             
-            logger.info(f"Payment authorized: {payment_id}, Order: {order_id}, Amount: {amount}")
+            logger.info(f"Payment captured via webhook: {payment_id} for user {user_id}")
             
-            # TODO: Capture the payment if auto-capture is not enabled
-            # razorpay_client.payment.capture(payment_id, amount)
-            
-            # TODO: Update your database
-            
-        elif event == 'payment.captured':
-            payment_entity = payload.get('payment', {}).get('entity', {})
-            payment_id = payment_entity.get('id')
-            
-            logger.info(f"Payment captured: {payment_id}")
-            
-            # TODO: Update your database - mark payment as successful
-            # TODO: Activate user subscription, add credits, etc.
-            
+            if user_id and plan_id:
+                from app.database.User import activate_user_subscription
+                await activate_user_subscription(
+                    user_id, 
+                    plan_id, 
+                    {
+                        "razorpay_payment_id": payment_id,
+                        "razorpay_order_id": order_id
+                    }
+                )
+            else:
+                logger.warning(f"Missing user_id or plan_id in webhook notes for payment {payment_id}")
+        
         elif event == 'payment.failed':
             payment_entity = payload.get('payment', {}).get('entity', {})
             payment_id = payment_entity.get('id')
-            
-            logger.info(f"Payment failed: {payment_id}")
-            
-            # TODO: Notify user about failed payment
+            logger.warning(f"Payment failed recorded via webhook: {payment_id}")
         
         return JSONResponse({"status": "ok"})
         

@@ -40,7 +40,7 @@ const ReviewDetailPage: React.FC = () => {
     return (
       <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
         <div className="flex flex-col items-center gap-4">
-          <Loader2 className="w-10 h-10 text-blue-600 animate-spin" />
+          <Loader2 className="w-10 h-10 text-blue-600 animate-spin" strokeWidth={1.5} />
           <p className="text-slate-600 font-medium">Generating performance analysis...</p>
         </div>
       </div>
@@ -52,7 +52,7 @@ const ReviewDetailPage: React.FC = () => {
     return (
       <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
         <div className="bg-white/80 rounded-2xl p-10 max-w-md w-full border border-slate-200 shadow-xl text-center">
-          <XCircle className="w-16 h-16 text-red-500 mx-auto mb-6" />
+          <XCircle className="w-16 h-16 text-red-500 mx-auto mb-6" strokeWidth={1.5} />
           <h2 className="text-slate-900 text-xl font-bold mb-2">
             {error ? 'Error Loading Report' : 'Report Not Found'}
           </h2>
@@ -79,7 +79,11 @@ const ReviewDetailPage: React.FC = () => {
     knowledge, 
     question_breakdown = [], 
     created_at, 
-    session_id 
+    session_id,
+    current_readiness,
+    job_readiness,
+    skills_score,
+    next_steps
   } = review;
 
   const confidencePercentage = Math.round((confidence / 5) * 100);
@@ -114,7 +118,7 @@ const ReviewDetailPage: React.FC = () => {
                 className="p-2 hover:bg-slate-100 rounded-lg text-slate-500 transition-colors group"
                 title='Close'
               >
-                <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
+                <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" strokeWidth={1.5} />
               </button>
               <div>
                 <h1 className="text-base font-bold text-slate-900 flex items-center gap-2">
@@ -128,14 +132,14 @@ const ReviewDetailPage: React.FC = () => {
             
             <div className="flex items-center gap-2">
               <button onClick={handleDownloadResults} className="hidden sm:flex items-center gap-2 px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100 rounded-lg transition-all">
-                <Download className="w-4 h-4" />
+                <Download className="w-4 h-4" strokeWidth={1.5} />
                 Export
               </button>
               <button 
                 onClick={() => navigate('/voice-chat')}
                 className="flex items-center gap-2 px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold rounded-lg shadow-sm hover:shadow-md transition-all"
               >
-                <RotateCcw className="w-4 h-4" />
+                <RotateCcw className="w-4 h-4" strokeWidth={1.5} />
                 Retake
               </button>
             </div>
@@ -153,8 +157,8 @@ const ReviewDetailPage: React.FC = () => {
                 : 'bg-white/80 border-slate-200'
             }`}>
               <div className="flex justify-between items-start">
-                <div className={`p-2.5 rounded-xl ${selected === "Yes" ? 'bg-emerald-100 text-emerald-600' : 'bg-slate-100 text-slate-500'}`}>
-                  {selected === "Yes" ? <CheckCircle2 className="w-6 h-6" /> : <XCircle className="w-6 h-6" />}
+                <div className={`p-2.5 rounded-xl border ${selected === "Yes" ? 'bg-emerald-50 text-emerald-600 border-emerald-100' : 'bg-slate-50 text-slate-500 border-slate-100'}`}>
+                  {selected === "Yes" ? <CheckCircle2 className="w-6 h-6" strokeWidth={1.5} /> : <XCircle className="w-6 h-6" strokeWidth={1.5} />}
                 </div>
                 <span className={`text-xs font-bold uppercase tracking-wider py-1 px-2 rounded-full ${selected === "Yes" ? 'bg-emerald-100/50 text-emerald-700' : 'bg-slate-100 text-slate-500'}`}>
                   Result
@@ -173,8 +177,8 @@ const ReviewDetailPage: React.FC = () => {
             {/* Overall Rating */}
             <div className="bg-white/80 p-6 rounded-2xl border border-slate-100 shadow-[0_2px_8px_rgb(0,0,0,0.04)] flex flex-col justify-between">
               <div className="flex justify-between items-start">
-                <div className="p-2.5 bg-blue-50 text-blue-600 rounded-xl border border-blue-100">
-                  <Star className="w-6 h-6 fill-blue-600" />
+                <div className="p-2.5 bg-slate-50 text-slate-500 rounded-xl border border-slate-100">
+                  <Star className="w-6 h-6 text-amber-500 fill-amber-500" strokeWidth={0} />
                 </div>
               </div>
               <div>
@@ -189,8 +193,8 @@ const ReviewDetailPage: React.FC = () => {
             {/* Confidence */}
             <div className="bg-white/80 p-6 rounded-2xl border border-slate-100 shadow-[0_2px_8px_rgb(0,0,0,0.04)] flex flex-col justify-between">
                <div className="flex justify-between items-start">
-                <div className="p-2.5 bg-indigo-50 text-indigo-600 rounded-xl border border-indigo-100">
-                  <TrendingUp className="w-6 h-6" />
+                <div className="p-2.5 bg-slate-50 text-slate-500 rounded-xl border border-slate-100">
+                  <TrendingUp className="w-6 h-6" strokeWidth={1.5} />
                 </div>
               </div>
               <div>
@@ -210,8 +214,8 @@ const ReviewDetailPage: React.FC = () => {
             {/* Knowledge */}
             <div className="bg-white/80 p-6 rounded-2xl border border-slate-100 shadow-[0_2px_8px_rgb(0,0,0,0.04)] flex flex-col justify-between">
                <div className="flex justify-between items-start">
-                <div className="p-2.5 bg-amber-50 text-amber-600 rounded-xl border border-amber-100">
-                  <Brain className="w-6 h-6" />
+                <div className="p-2.5 bg-slate-50 text-slate-500 rounded-xl border border-slate-100">
+                  <Brain className="w-6 h-6" strokeWidth={1.5} />
                 </div>
               </div>
               <div>
@@ -245,17 +249,17 @@ const ReviewDetailPage: React.FC = () => {
                         : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100'
                     }`}
                   >
-                    <Icon className={`w-4 h-4 ${activeTab === tab.id ? 'text-blue-600' : 'text-slate-400'}`} />
+                    <Icon className={`w-4 h-4 ${activeTab === tab.id ? 'text-blue-600' : 'text-slate-400'}`} strokeWidth={1.5} />
                     {tab.label}
                   </button>
                 );
               })}
               
               <div className="mt-auto hidden lg:block px-4 py-6">
-                 <div className="p-5 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl border border-blue-100">
+                 <div className="p-5 bg-gradient-to-br from-slate-50 to-white rounded-2xl border border-slate-100">
                     <div className="flex items-center gap-2 mb-2">
-                      <Sparkles className="w-4 h-4 text-blue-600" />
-                      <h4 className="font-bold text-blue-900 text-sm">Quick Tip</h4>
+                      <Sparkles className="w-4 h-4 text-slate-400" strokeWidth={1.5} />
+                      <h4 className="font-bold text-slate-700 text-sm">Quick Tip</h4>
                     </div>
                     <p className="text-xs text-blue-800/80 leading-relaxed font-medium">
                       Check the "Q&A Analysis" tab to see exactly where your answers deviated from the expected technical standard.
@@ -282,7 +286,7 @@ const ReviewDetailPage: React.FC = () => {
                       <div className="relative z-10 grid md:grid-cols-2 gap-8 items-center">
                           <div>
                                <h3 className="text-lg font-bold text-slate-900 mb-2 flex items-center gap-2">
-                                <Target className="w-5 h-5 text-blue-600" />
+                                <Target className="w-5 h-5 text-slate-400" strokeWidth={1.5} />
                                 Metrics Visualization
                               </h3>
                               <p className="text-slate-600 text-sm leading-relaxed mb-6">
@@ -320,7 +324,7 @@ const ReviewDetailPage: React.FC = () => {
                   <div className="grid md:grid-cols-2 gap-6">
                     <div className="bg-white/80 p-6 rounded-2xl border border-slate-100 shadow-sm">
                       <div className="flex items-center gap-3 mb-4">
-                        <div className="p-2 bg-slate-100 rounded-lg"><Clock className="w-4 h-4 text-slate-600" /></div>
+                        <div className="p-2 bg-slate-50 rounded-lg border border-slate-100"><Clock className="w-4 h-4 text-slate-500" strokeWidth={1.5} /></div>
                         <h3 className="font-bold text-slate-900">Session Metadata</h3>
                       </div>
                       <div className="space-y-3">
@@ -339,25 +343,48 @@ const ReviewDetailPage: React.FC = () => {
                       </div>
                     </div>
 
-                    <div className="bg-white/80 p-6 rounded-2xl border border-slate-100 shadow-sm">
+                    <div className="bg-white/80 p-6 rounded-2xl border border-slate-100 shadow-sm flex-1">
                       <div className="flex items-center gap-3 mb-4">
-                        <div className="p-2 bg-blue-50 rounded-lg"><Lightbulb className="w-4 h-4 text-blue-600" /></div>
-                        <h3 className="font-bold text-slate-900">Actionable Steps</h3>
+                        <div className="p-2 bg-slate-50 rounded-lg border border-slate-100"><Lightbulb className="w-4 h-4 text-slate-500" strokeWidth={1.5} /></div>
+                        <h3 className="font-bold text-slate-900">Advanced Analytics</h3>
                       </div>
-                      <ul className="space-y-3">
-                        <li className="flex gap-3 text-sm text-slate-600 items-start">
-                          <CheckCircle2 className="w-4 h-4 text-emerald-500 mt-0.5 shrink-0" />
-                          <span>Review the "Main Flaw" in Question 2 to improve technical depth.</span>
-                        </li>
-                        <li className="flex gap-3 text-sm text-slate-600 items-start">
-                          <CheckCircle2 className="w-4 h-4 text-emerald-500 mt-0.5 shrink-0" />
-                          <span>Work on reducing pauses to boost your confidence score above 80%.</span>
-                        </li>
-                        <li className="flex gap-3 text-sm text-slate-600 items-start">
-                          <CheckCircle2 className="w-4 h-4 text-emerald-500 mt-0.5 shrink-0" />
-                          <span>Retake the interview to validate these improvements.</span>
-                        </li>
-                      </ul>
+                      {current_readiness && (
+                          <div className="space-y-4">
+                              <div className="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                                  <h4 className="text-sm font-bold text-slate-800 mb-2">Current Readiness</h4>
+                                  <p className="text-sm text-slate-600 mb-2">{current_readiness.Summary || current_readiness.summary || "No summary available."}</p>
+                                  <div className="flex flex-wrap gap-2">
+                                      {Array.isArray(current_readiness.Strengths || current_readiness.strengths) && (current_readiness.Strengths || current_readiness.strengths).map((str: string, i: number) => (
+                                          <span key={i} className="px-2 py-1 bg-emerald-100 text-emerald-700 rounded-md text-xs font-semibold">{str}</span>
+                                      ))}
+                                  </div>
+                              </div>
+                              {job_readiness && (
+                              <div className="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                                  <h4 className="text-sm font-bold text-slate-800 mb-2">Job Match</h4>
+                                  <p className="text-sm text-slate-600 mb-2">{job_readiness.Summary || job_readiness.summary || "No summary available."}</p>
+                                  <div className="flex items-center justify-between text-sm">
+                                      <span className="text-slate-500 font-medium">Match Score</span>
+                                      <span className="font-bold text-slate-900">{job_readiness.Score || job_readiness.score || 0}%</span>
+                                  </div>
+                                  <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden mt-1">
+                                      <div className="bg-green-500 h-full" style={{width: `${job_readiness.Score || job_readiness.score || 0}%`}}></div>
+                                  </div>
+                              </div>
+                              )}
+                          </div>
+                      )}
+                      {!current_readiness && (
+                        <div className="flex flex-col items-center justify-center text-center py-6 h-full border-2 border-dashed border-slate-200 rounded-xl bg-slate-50/50 relative overflow-hidden group">
+                           <div className="absolute inset-0 bg-gradient-to-br from-blue-50/50 to-purple-50/50 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                           <Star className="w-8 h-8 text-amber-400 mb-3" />
+                           <h4 className="font-bold text-slate-800 text-sm">Unlock Advanced Analytics</h4>
+                           <p className="text-xs text-slate-500 mt-1 max-w-[200px]">Get deep insights into your job readiness and skill profiling.</p>
+                           <button className="mt-4 px-4 py-1.5 bg-slate-900 text-white rounded-lg text-xs font-bold shadow-sm hover:bg-slate-800 z-10 transition-colors">
+                              Upgrade to Pro
+                           </button>
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -371,19 +398,33 @@ const ReviewDetailPage: React.FC = () => {
                     <p className="text-slate-500">Qualitative feedback on your soft skills and delivery.</p>
                   </div>
                   
-                  <div className="mb-8 bg-blue-50/50 p-6 rounded-2xl border border-blue-100 flex flex-col sm:flex-row gap-5 items-start">
-                    <div className="shrink-0 p-3 bg-white/80 rounded-xl shadow-sm border border-blue-100">
-                      <Lightbulb className="w-6 h-6 text-blue-600" />
+                  <div className="mb-8 bg-slate-50/50 p-6 rounded-2xl border border-slate-100 flex flex-col sm:flex-row gap-5 items-start">
+                    <div className="shrink-0 p-3 bg-white border border-slate-200 rounded-xl shadow-sm text-slate-500">
+                      <Lightbulb className="w-6 h-6" strokeWidth={1.5} />
                     </div>
                     <div className="flex-1">
-                      <h4 className="text-base font-bold text-blue-900 mb-2">Structuring Your Answers (STAR Method)</h4>
-                      <p className="text-sm text-blue-800/80 mb-4 leading-relaxed">
-                        The AI evaluates your responses based on clarity and structure. Review the diagram below to understand how to structure future answers using the Situation, Task, Action, Result (STAR) method.
-                      </p>
-                      
-                      {/* Diagram Placeholder */}
-                      <div className="bg-white/80 rounded-xl border border-blue-100 p-4 flex items-center justify-center">
+                      <h4 className="text-base font-bold text-slate-800 mb-2">Next Steps & Strategy</h4>
+                      <div className="text-sm text-blue-800/80 mb-4 leading-relaxed whitespace-pre-wrap">
+                        {next_steps ? next_steps : (
+                           <div className="flex items-center gap-2">
+                             <span>Upgrade to Pro to receive an AI-tailored plan on exactly how to improve your performance and land the job.</span>
+                           </div>
+                        )}
                       </div>
+                      
+                      {skills_score && (
+                          <div className="bg-white/80 rounded-xl border border-blue-100 p-5 mt-4">
+                              <h5 className="font-bold text-slate-800 mb-3 text-sm">Skills Radar</h5>
+                              <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                                  {Object.entries(skills_score).map(([skill, score]: [string, any]) => (
+                                      <div key={skill} className="bg-slate-50 rounded-lg p-3 border border-slate-100">
+                                          <div className="text-xs text-slate-500 font-medium truncate mb-1">{skill}</div>
+                                          <div className="text-lg font-bold text-slate-900">{typeof score === 'object' ? score.score || score.Score || 0 : score}/10</div>
+                                      </div>
+                                  ))}
+                              </div>
+                          </div>
+                      )}
                     </div>
                   </div>
 
@@ -437,7 +478,7 @@ const ReviewDetailPage: React.FC = () => {
                                 <div className="space-y-4">
                                   <div className="bg-red-50/50 p-5 rounded-2xl border border-red-100">
                                     <h4 className="text-xs font-bold text-red-600 uppercase tracking-wider mb-2 flex items-center gap-2">
-                                      <AlertTriangle className="w-3.5 h-3.5" />
+                                      <AlertTriangle className="w-3.5 h-3.5" strokeWidth={1.5} />
                                       Identified Flaw
                                     </h4>
                                     <p className="text-sm text-slate-700 leading-relaxed font-medium">
@@ -446,7 +487,7 @@ const ReviewDetailPage: React.FC = () => {
                                   </div>
                                   <div className="bg-white/80 p-5 rounded-2xl border border-slate-200">
                                     <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 flex items-center gap-2">
-                                      <TrendingUp className="w-3.5 h-3.5" />
+                                      <TrendingUp className="w-3.5 h-3.5" strokeWidth={1.5} />
                                       Behavioral Note
                                     </h4>
                                     <p className="text-sm text-slate-600 leading-relaxed">
@@ -458,7 +499,7 @@ const ReviewDetailPage: React.FC = () => {
                                 {/* Right: Ideal Answer */}
                                 <div className="bg-emerald-50/30 p-6 rounded-2xl border border-emerald-100 h-full">
                                   <h4 className="text-xs font-bold text-emerald-700 uppercase tracking-wider mb-3 flex items-center gap-2">
-                                    <Target className="w-4 h-4" />
+                                    <Target className="w-4 h-4" strokeWidth={1.5} />
                                     Ideal Response Strategy
                                   </h4>
                                   <p className="text-sm text-slate-800 leading-relaxed">
@@ -489,7 +530,7 @@ const ReviewDetailPage: React.FC = () => {
                onClick={() => navigate('/conversation-history', { state: { session_id: session_id } })}
                className="flex items-center gap-2 px-6 py-3 bg-white/80 text-slate-600 border border-slate-200 hover:border-blue-300 hover:text-blue-600 font-bold rounded-xl transition-all shadow-sm group"
              >
-               <MessageSquare className="w-4 h-4 text-slate-400 group-hover:text-blue-500" />
+               <MessageSquare className="w-4 h-4 text-slate-400 group-hover:text-blue-500" strokeWidth={1.5} />
                View Full Transcript
              </button>
           </div>

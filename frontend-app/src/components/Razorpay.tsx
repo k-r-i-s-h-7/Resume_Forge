@@ -9,7 +9,7 @@ interface RazorpayPaymentProps {
   amount: number;
   onSuccess?: () => void;
   onClose?: () => void;
-  plan?: 'free' | 'pro' | 'enterprise';
+  plan?: 'free' | 'pro' | 'enterprise' | 'pro_monthly' | 'pro_yearly';
 }
 
 interface RazorpayOrderResponse {
@@ -122,12 +122,8 @@ const RazorpayPayment: React.FC<RazorpayPaymentProps> = ({
       const orderResponse = await axios.post<RazorpayOrderResponse>(
         'http://localhost:8000/razorpay/create-order',
         {
-          amount: Math.round(amount * 100), // Convert rupees to paise
-          currency: 'INR',
-          notes: {
-            plan: plan,
-            type: 'subscription'
-          }
+          plan_id: plan,
+          currency: 'INR'
         },
         {
           headers: {
@@ -158,7 +154,8 @@ const RazorpayPayment: React.FC<RazorpayPaymentProps> = ({
               {
                 razorpay_order_id: response.razorpay_order_id,
                 razorpay_payment_id: response.razorpay_payment_id,
-                razorpay_signature: response.razorpay_signature
+                razorpay_signature: response.razorpay_signature,
+                plan_id: plan
               },
               {
                 headers: {

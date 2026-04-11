@@ -1,276 +1,129 @@
+# 🚀 ResumeForge: Next-Gen AI Interview Intelligence
+
+![ResumeForge Banner](https://img.shields.io/badge/Status-Production--Ready-brightgreen)
+![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688)
+![React](https://img.shields.io/badge/Frontend-React%20%2F%20Vite-61DAFB)
+![AI-Inference](https://img.shields.io/badge/AI--Inference-Cerebras%20%7C%20Groq%20%7C%20SambaNova-orange)
+![Supabase](https://img.shields.io/badge/Database-Supabase-3ECF8E)
+
+**ResumeForge** is a high-performance, AI-driven platform designed to eliminate interview anxiety and bridge the gap between candidate preparation and real-world hiring standards. By leveraging cutting-edge inference hardware (LPUs, RDUs) and modern event-driven architectures, ResumeForge provides a sub-second latency mock interview experience that feels indistinguishable from a real conversation.
 
 ---
 
-# 🔄 Current Tasks :- 
+## 🌟 Key Features
 
-### 🎯 Final Pre-launch updates:- 
+### 🤖 1. Real-Time AI Mock Interviews
+The flagship module of ResumeForge. Unlike traditional "question-answer" bots, our interviewer adapts dynamically to your speech patterns, technical depth, and industry context.
+- **Sub-Second Latency**: Optimized using **Cerebras LPU** and **Groq** inference for near-instant responses.
+- **WebSocket Streaming**: Full-duplex audio communication ensuring a smooth, natural flow.
+- **Audio Intelligence**: Real-time voice processing via **Cartesia** and **Murf AI**.
+- **Contextual Awareness**: The AI maintains a deep memory of the interview session, referencing earlier answers for follow-up questions.
 
-- Interview format:- 
+### 💳 2. Enterprise-Grade Payment Pipeline
+A fully production-ready monetization system integrated with **Razorpay**.
+- **Secure Fulfillment**: Server-side Hmac-SHA256 signature verification for all payments.
+- **Automated Entitlements**: Instant credit updates and subscription tier activation via database triggers.
+- **Tiered Access**: Support for Free, Pro Monthly, and Pro Yearly plans with strict resource isolation.
 
-   - [ ] Manish Sir as interviewer 
-   - [ ] 
-   
-
-- Essentials:- 
-   - Update Database on payment (Cron jobs) 
-   
-   - Optimise Next frontend 
-   - SEO Optimization 
-
-- Timestamping in interview responses 
-
-- Grade resume 
-
-
-### 🎯 Features :- 
-
-
-- Interviewer: 
-   
-   - Canvas (Look into this) 
-   - Use video taken from a middle-aged man (Parmar sir if possible) 
-   - Likely one of your contacts 
-
-- Improved Grading: 
-
-   - Segmented parts for knowledge etc 
-   - Speech based confidence - (Not possible right now) 
-   - Posture analysis 
-
-### 🏗️ Architecture :- 
-
-- Canvas for user 
-
-### 💬 Frontend :- 
-
-- **Click instead of hold for recording** 
-
-- **More  realistic interviewer** 
-- **Improve UI design** 
+### 📊 3. Premium Candidate Dashboard
+A high-aesthetic, glass-morphism inspired interface designed for clarity and engagement.
+- **Real-time Metrics**: Track your interview readiness, remaining credits, and subscription status.
+- **Session Persistence**: Resumes and interview sessions are securely indexed in **Supabase**, allowing candidates to resume their journey across devices.
+- **Event-Driven UI**: Built with **React** and **Vite** for blazing-fast performance and smooth transitions.
 
 ---
 
-# ✅ Completed  
+## 🏗️ Technical Architecture
 
-### 🎯 Features  
-- ✅ Database added to the page  
-- ✅ Resume Checker (Class + Async + DB integrated)  
-- ✅ Frontend connection for all features  
+ResumeForge is built on an event-driven, micro-service-inspired architecture designed for horizontal scalability and low-latency throughput.
 
-- ✅ Website deployed & working  
+```mermaid
+graph TD
+    A[Frontend React/Vite] <-->|WebSockets| B[FastAPI Gateway]
+    B -->|Rate Limiting| C{Redis Cache}
+    B <-->|Auth / Data| D[Supabase DB / Auth]
+    B -->|High Speed Inference| E[AI Engine]
+    E -->|LPU Acceleration| F[Cerebras / Groq]
+    E -->|RDU Acceleration| G[SambaNova]
+    B -->|Secure Payments| H[Razorpay API]
+    H -->|Webhook Verification| B
+```
 
-
-### 🏗️ Architecture  
-- ✅ Async conversion of Resume Checker  
-- ✅ Database integration for Resume Checker  
-- ✅ Deployment setup  
-
-- ✅ Rate Limiting 
-
-
-### 🔑 Authentication
-- ✅Configure OAuth + Database  
-- ✅Set up user profiles  
-  
-### 💬 Resume Chat Webpage 
-- ✅Implement basic chat functionality  
-- ✅Handle close frames (graceful disconnects)  
-- ✅Add ping-pong for real-time interaction  
-
-### ⚙️ Combine Backends
-- ✅Break `main.py` into modular components  
-- ✅Integrate classes with async  
-- ✅Merge backend files  
-
-### 💬 Session Management and Database consistency
-  - ✅ Session management (persist sessions across auth + chat)  
-
-### 📄 Resume PDF Input (Interviewer)  
-  - ✅ Research best approach for PDF parsing/input  
-
-### 🧑‍💼 **Interviewer Improvements**  
-  - ✅Add interview questions  
-  - ✅Process data in a DB 
-  - ✅Store in redis, Process for ratings
-
+### 🛠️ Technical Highlights
+- **Rate-Limiting & Security**: Implemented per-chunk rate limiting using **Redis** to prevent LLM credit exhaustion and ensure resource fairness.
+- **Memory Optimization**: Intelligent caching of large language model responses and session states using the singleton pattern and Redis.
+- **Clean Architecture**: Modular backend services with clear separation between routing, database management, and AI logic providers.
 
 ---
 
-# 🔜 Upcoming Features for later
+## 💻 Tech Stack
 
-### 🎯 Features  
-
-
-- Resume builder optimised / Not possible now 
-
-- Resume Optimiser 
-   - Recommends Courses to do 
-   - Searches for internships :- LinkedIn, Reddit etc ( Upcoming ) 
-   - Searches for job listings also 
-
-- ATS tracker 
-
-- Payment system 
-   - Webhook for Database updates
-
-
-
-### 🏗️ Architecture  
-
-- 🕒 **Asynchronous Processing with Celery**  
-  - Set up Celery client & workers  
-  - Convert heavy functions into Celery tasks  
-
-
-- 📑 **Display Generated Resume**  
-  - Decide between frontend components vs. PDF viewer  
-  - Test dynamic rendering  
----
-
-# 🔹 Core Add-ons to Resume Grading & CV Website
-
-1. **Job Description Matcher**
-
-   * User pastes a job description → your system grades the resume specifically for *that role*.
-   * Show “Missing Keywords” and suggest tailored edits.
-   * Example output: *“This job requires ‘Kubernetes’ and ‘CI/CD’, but your resume doesn’t mention them.”*
-
-
-2. **AI Cover Letter Generator**
-
-   * Based on resume + job description → generate a personalized, ATS-friendly cover letter.
-   * Can also give **3 variations**: formal, concise, and creative.
-
-
-3. **LinkedIn Profile Optimizer**
-
-   * Parse user’s LinkedIn → suggest changes aligned with their resume (keywords, headline, about section).
-   * Suggest networking strategies: “Reach out to recruiters in X industry.”
-
-4. **Interview Prep AI**
-
-   * Mock interview system that:
-
-     * Asks likely technical + behavioral questions (based on JD).
-     * Grades answers (clarity, relevance, confidence).
-     * Provides sample “best answers.”
-   * Could be text-based or even integrate voice/video later.
+| Category | Technologies |
+| :--- | :--- |
+| **Frontend** | React, Vite, Tailwind CSS, Lucide Icons |
+| **Backend** | FastAPI (Python), WebSockets, Pydantic |
+| **Database** | Supabase (PostgreSQL), Redis |
+| **AI / ML** | Cerebras, SambaNova, Groq, Anthropic (Claude), Google (Gemini) |
+| **Payments** | Razorpay (Checkout + Webhooks) |
+| **DevOps** | Docker, Railway, Prometheus, Loki, Promtail |
 
 ---
 
-# 🔹 Next-Level Job Search Support
+## 🚀 Getting Started
 
-5. **Job Recommendation Engine**
+### Prerequisites
+- Python 3.9+
+- Node.js 18+
+- Redis Server
+- Supabase Account
 
-   * Fetch jobs from APIs (Indeed, LinkedIn, Glassdoor).
-   * Match user’s profile + resume to relevant openings.
-   * Rank by **fit score** (similar to how ATS matches).
+### 1. Clone & Install
+```bash
+git clone https://github.com/k-r-i-s-h-7/Resume_Forge.git
+cd Resume_Forge
 
-6. **Skill Gap Analyzer + Learning Path**
+# Frontend Setup
+cd frontend-app
+npm install
 
-   * Compare resume vs job market → identify missing skills.
-   * Suggest **courses / tutorials / certifications** (Coursera, Udemy, free resources).
-   * Example: *“90% of backend dev jobs require Docker; consider learning it.”*
+# Backend Setup
+cd ../app
+pip install -r requirements.txt
+```
 
-7. **Networking Toolkit**
+### 2. Environment Configuration
+Create a `.env` file in the `app/` directory:
+```env
+# AI Keys
+CEREBRAS_API_KEY=...
+SAMBANOVA_API_KEY=...
+GROQ_API_KEY=...
+GEMINI_API_KEY=...
 
-   * Generate outreach messages for LinkedIn or email:
+# Backend
+SUPABASE_URL=...
+SUPABASE_API_KEY=...
+REDIS_URL=...
 
-     * Recruiter outreach
-     * Referral requests
-     * Thank-you follow-ups
+# Payments
+RAZORPAY_KEY_ID=...
+RAZORPAY_WEBHOOK_SECRET=...
+```
 
----
+### 3. Run Locally
+```bash
+# Start Backend
+uvicorn app.app:app --reload
 
-# 🔹 Advanced Differentiators
-
-8. **Resume Tailoring Assistant**
-
-   * Instead of one generic resume → create multiple tailored resumes automatically.
-   * Each optimized for a specific role (Data Analyst vs Data Scientist).
-
-9. **Portfolio & Project Generator**
-
-   * For devs/designers → auto-generate **project case studies** from GitHub repos, Figma links, or work samples.
-   * Publish them into the user’s CV website → acts as a mini portfolio.
-
-10. **Career Tracker Dashboard**
-
-* Track:
-
-  * Number of jobs applied
-  * ATS pass rates
-  * Resume grades over time
-  * Interviews scheduled
-* Gamify the process → motivate users to keep improving.
-
----
-Ah, a mock interview AI platform—awesome! Let’s think beyond the basic Q&A and scoring. Here’s a structured breakdown of features you could add to make it more engaging, valuable, and sticky:
-
----
-
-### **1. Interview Preparation & Personalization**
-
-* **Customizable Interview Profiles:** Users can select roles, companies, and experience levels, so questions are tailored.
-* **Skill Tagging:** Users can tag skills they want to focus on (e.g., Python, system design, leadership).
-* **Dynamic Difficulty Adjustment:** The AI adapts question difficulty based on the user’s performance.
-* **Role-based Templates:** Pre-built mock interviews for specific roles (Software Engineer, Data Analyst, PM).
+# Start Frontend
+cd frontend-app
+npm run dev
+```
 
 ---
 
-### **2. Feedback & Analytics**
+## 🛡️ License
+Distributed under the MIT License. See `LICENSE` for more information.
 
-* **AI Feedback on Answers:** Beyond “correct/incorrect,” give feedback on clarity, technical accuracy, confidence, and structure.
-* **Grading Rubric:** Score answers on multiple axes (technical correctness, communication, depth, problem-solving).
-* **Progress Dashboard:** Track improvement over time with charts (accuracy, response length, confidence).
-* **Highlight Weak Areas:** Identify topics the user struggles with most.
-
----
-
-### **3. Realistic Simulation**
-
-* **Video Mock Interviews:** Users answer on webcam; AI analyzes body language, facial expressions, tone.
-* **Speech-to-Text Analysis:** Convert spoken answers to text for evaluation and transcript generation.
-* **Behavioral Interview Questions:** Include STAR method-based behavioral questions and feedback.
-* **Time-Limited Questions:** Simulate real interview pressure.
-
----
-
-### **4. Practice & Learning Tools**
-
-* **Flashcards & Micro-lessons:** Provide mini-tutorials for areas users struggle with.
-* **Code Editor Integration:** For coding interviews, allow live code execution and feedback.
-* **Question Bank:** Allow users to explore questions by category or difficulty.
-* **Peer Challenges:** Let users practice with friends or mentor/mentee pairings.
-
----
-
-### **5. Gamification & Engagement**
-
-* **Badges & Achievements:** Reward milestones like “Completed 10 interviews” or “Improved communication score.”
-* **Leaderboard:** Compare progress with other users (optional for competitive edge).
-* **Daily Challenges:** Quick practice sessions for consistency.
-
----
-
-### **6. AI & Automation Enhancements**
-
-* **Interview Replay:** Users can see their past interview session with AI suggestions for each answer.
-* **Smart Hints:** Offer AI-generated hints if a user is stuck mid-answer.
-* **Resume-Linked Questions:** Pull context from uploaded resumes and generate personalized questions.
-* **Company-Specific Mock Interviews:** Use AI to simulate real company interview patterns.
-
----
-
-### **7. Additional Value-Adds**
-
-* **Job Application Tracker:** Users can track applications and practice specific questions for each.
-* **Networking & Mentorship:** Connect users with mock interview mentors.
-* **Exportable Reports:** PDF report of performance with AI feedback to share with mentors or recruiters.
-* **Integrations:** Calendar integration for scheduling practice sessions, or Slack/Discord bots for reminders.
-
----
-
-If you want, I can **make a “next-gen AI mock interview app features roadmap”**, showing which features to implement first for maximum user impact, including technical suggestions for how to implement each with AI.
-
-Do you want me to do that?
+## 🤝 Contact
+**Project Link**: [https://github.com/k-r-i-s-h-7/Resume_Forge](https://github.com/k-r-i-s-h-7/Resume_Forge)

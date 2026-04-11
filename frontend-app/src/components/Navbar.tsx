@@ -89,7 +89,7 @@ const Navigation: React.FC = () => {
             <Link to="/" className="flex items-center space-x-2 group shrink-0 relative z-10">
               <div className="w-11 h-11 rounded-xl overflow-hidden bg-transparent dark:bg-slate-800 flex items-center justify-center">
                 <img
-                  src="/logo2.png"
+                  src="/logo2 (1).png"
                   alt="Prepify Icon"
                   className="w-full h-full object-cover" // scale-150 zooms into the central icon part of your square image
                 />

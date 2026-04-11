@@ -126,7 +126,8 @@ async def insert_interview_review(user_id: str,
                                   confidence: float = 0.0,
                                   knowledge: float = 0.0,
                                   note: str = "",
-                                  question_breakdown: Optional[dict] = None
+                                  question_breakdown: Optional[dict] = None,
+                                  advanced_data: Optional[dict] = None
                                   ) -> Optional[str]:
     """
     Insert an interview review record with session reference.
@@ -139,6 +140,8 @@ async def insert_interview_review(user_id: str,
         confidence: Confidence score (0.0–1.0).
         knowledge: Knowledge score (0.0–1.0).
         note: Optional text note.
+        question_breakdown: Structured QA data.
+        advanced_data: Extended review properties for Pro/Enterprise tier.
 
     Returns:
         inter_id (UUID) if successful, None otherwise.
@@ -157,7 +160,8 @@ async def insert_interview_review(user_id: str,
             "confidence": confidence,
             "knowledge": knowledge,
             "note": note,
-            "question_breakdown": question_breakdown
+            "question_breakdown": question_breakdown,
+            "advanced_data": advanced_data
         }
 
         result = await supabase.table("inter_review").insert(data).execute()
@@ -322,7 +326,7 @@ async def delete_resume(res_id: str) -> bool:
     try:
         supabase = await conn_manager.get_client()
         
-        result = await supabase.table("Resumes").delete().eq("res_id", res_id).execute()
+        result = await supabase.table("resumes").delete().eq("res_id", res_id).execute()
         logger.info(f"Resume deleted: {res_id}")
         return True
     except Exception as e:
@@ -340,7 +344,7 @@ async def update_resume(res_id: str, updates: Dict[str, Any]) -> bool:
     try:
         supabase = await conn_manager.get_client()
         
-        result = await supabase.table("Resumes") \
+        result = await supabase.table("resumes") \
                  .update(updates) \
                  .eq("res_id", res_id) \
                  .execute()
@@ -357,7 +361,7 @@ async def update_session(session_id: int, updates: Dict[str, Any]) -> bool:
     try:
         supabase = await conn_manager.get_client()
         
-        result = await supabase.table("Sessions") \
+        result = await supabase.table("sessions") \
                  .update(updates) \
                  .eq("session_id", session_id) \
                  .execute()
@@ -380,7 +384,7 @@ async def health_check() -> Dict[str, Any]:
         supabase = await conn_manager.get_client()
         
         # Try a simple query
-        result = await supabase.table("Users").select("user_id").limit(1).execute()
+        result = await supabase.table("users").select("user_id").limit(1).execute()
         
         return {
             "status": "healthy",

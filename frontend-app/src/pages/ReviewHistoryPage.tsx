@@ -157,8 +157,8 @@ const ReviewHistoryPage: React.FC = () => {
       <nav className="sticky top-0 z-30 bg-white/80 backdrop-blur-md border-b border-slate-200/60">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white">
-                <LayoutDashboard size={18} />
+            <div className="w-8 h-8 rounded-lg flex items-center justify-center border border-slate-200 bg-white shadow-sm text-slate-700">
+                <LayoutDashboard size={18} strokeWidth={1.5} />
             </div>
             <span className="font-bold text-lg tracking-tight text-slate-900">
               Interview<span className="text-blue-600">AI</span>
@@ -169,7 +169,7 @@ const ReviewHistoryPage: React.FC = () => {
                 onClick={() => navigate('/payment')}
                 className="hidden sm:flex items-center gap-2 px-4 py-1.5 bg-gradient-to-r from-amber-100 to-amber-50 text-amber-700 text-sm font-semibold rounded-full border border-amber-200 hover:from-amber-200 transition-all"
             >
-                <Crown className="w-3.5 h-3.5" />
+                <Crown className="w-3.5 h-3.5" strokeWidth={1.5} />
                 <span>Pro Plan</span>
             </button>
             <div className="w-8 h-8 bg-slate-200 rounded-full border border-white shadow-sm overflow-hidden">
@@ -194,9 +194,9 @@ const ReviewHistoryPage: React.FC = () => {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
           <div className="bg-white/80  p-6 rounded-2xl border border-slate-100 shadow-[0_2px_10px_rgb(0,0,0,0.02)] hover:shadow-md transition-shadow">
             <div className="flex justify-between items-start mb-4">
-              <div className="p-2.5 bg-blue-50 rounded-xl text-blue-600 border border-blue-100"><Activity className="w-5 h-5" /></div>
+              <div className="p-2.5 bg-slate-50 rounded-xl text-slate-600 border border-slate-100"><Activity className="w-5 h-5" strokeWidth={1.5} /></div>
               <span className="flex items-center text-xs font-bold text-green-600 bg-green-50 px-2 py-1 rounded-full border border-green-100">
-                <ArrowUpRight className="w-3 h-3 mr-1" /> +12%
+                <ArrowUpRight className="w-3 h-3 mr-1" strokeWidth={1.5} /> +12%
               </span>
             </div>
             <div className="text-3xl font-bold text-slate-900 mb-1">{reviews.length}</div>
@@ -205,7 +205,7 @@ const ReviewHistoryPage: React.FC = () => {
 
           <div className="bg-white/80  p-6 rounded-2xl border border-slate-100 shadow-[0_2px_10px_rgb(0,0,0,0.02)] hover:shadow-md transition-shadow">
             <div className="flex justify-between items-start mb-4">
-              <div className="p-2.5 bg-indigo-50 rounded-xl text-indigo-600 border border-indigo-100"><Star className="w-5 h-5" /></div>
+              <div className="p-2.5 bg-slate-50 rounded-xl text-slate-600 border border-slate-100"><Star className="w-5 h-5" strokeWidth={1.5} /></div>
             </div>
             <div className="text-3xl font-bold text-slate-900 mb-1">{stats.avgRating}</div>
             <div className="text-sm font-medium text-slate-500">Avg. Rating</div>
@@ -213,7 +213,7 @@ const ReviewHistoryPage: React.FC = () => {
 
           <div className="bg-white/80  p-6 rounded-2xl border border-slate-100 shadow-[0_2px_10px_rgb(0,0,0,0.02)] hover:shadow-md transition-shadow">
             <div className="flex justify-between items-start mb-4">
-              <div className="p-2.5 bg-cyan-50 rounded-xl text-cyan-600 border border-cyan-100"><TrendingUp className="w-5 h-5" /></div>
+              <div className="p-2.5 bg-slate-50 rounded-xl text-slate-600 border border-slate-100"><TrendingUp className="w-5 h-5" strokeWidth={1.5} /></div>
             </div>
             <div className="text-3xl font-bold text-slate-900 mb-1">{stats.avgConf}%</div>
             <div className="text-sm font-medium text-slate-500">Confidence Score</div>
@@ -221,7 +221,7 @@ const ReviewHistoryPage: React.FC = () => {
 
           <div className="bg-white/80  p-6 rounded-2xl border border-slate-100 shadow-[0_2px_10px_rgb(0,0,0,0.02)] hover:shadow-md transition-shadow">
             <div className="flex justify-between items-start mb-4">
-              <div className="p-2.5 bg-amber-50 rounded-xl text-amber-600 border border-amber-100"><Trophy className="w-5 h-5" /></div>
+              <div className="p-2.5 bg-slate-50 rounded-xl text-slate-600 border border-slate-100"><Trophy className="w-5 h-5" strokeWidth={1.5} /></div>
             </div>
             <div className="text-3xl font-bold text-slate-900 mb-1">{stats.selectedCount}</div>
             <div className="text-sm font-medium text-slate-500">Selections</div>
@@ -291,7 +291,7 @@ const ReviewHistoryPage: React.FC = () => {
           <div className="space-y-6">
             <div className="bg-white/80  rounded-3xl border border-slate-100 shadow-sm p-8 flex flex-col h-full">
                <h3 className="font-bold text-slate-900 mb-2 flex items-center gap-2">
-                 <PieIcon className="w-5 h-5 text-blue-600" />
+                 <PieIcon className="w-5 h-5 text-slate-400" strokeWidth={1.5} />
                  Outcome Distribution
                </h3>
                <p className="text-sm text-slate-500 mb-6">Ratio of successful simulations</p>
@@ -323,9 +323,9 @@ const ReviewHistoryPage: React.FC = () => {
                </div>
 
                {/* Educational Context with Diagram Trigger */}
-               <div className="mt-4 p-4 bg-blue-50/50 rounded-xl border border-blue-100">
+               <div className="mt-4 p-4 bg-slate-50/50 rounded-xl border border-slate-100">
                   <div className="flex gap-2 items-start">
-                    <Sparkles className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                    <Sparkles className="w-4 h-4 text-slate-400 mt-0.5 flex-shrink-0" strokeWidth={1.5} />
                     <div>
                         <p className="text-xs text-blue-800 font-medium leading-relaxed">
                             Improve your selection rate by understanding the stages of an interview.
@@ -347,7 +347,7 @@ const ReviewHistoryPage: React.FC = () => {
             
             <div className="flex flex-col sm:flex-row gap-3">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" strokeWidth={1.5} />
                 <input
                   type="text"
                   placeholder="Search by notes..."
@@ -357,7 +357,7 @@ const ReviewHistoryPage: React.FC = () => {
                 />
               </div>
               <div className="relative">
-                <Filter className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
+                <Filter className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" strokeWidth={1.5} />
                 <select
                 title='Select'
                   value={filterSelected}
@@ -369,7 +369,7 @@ const ReviewHistoryPage: React.FC = () => {
                   <option value="not-selected">Not Selected</option>
                 </select>
                 <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
-                    <ChevronRight className="w-4 h-4 text-slate-400 rotate-90" />
+                    <ChevronRight className="w-4 h-4 text-slate-400 rotate-90" strokeWidth={1.5} />
                 </div>
               </div>
             </div>
@@ -378,8 +378,8 @@ const ReviewHistoryPage: React.FC = () => {
           <div className="space-y-4">
             {filteredReviews.length === 0 ? (
               <div className="bg-white/80   rounded-3xl p-16 text-center border border-dashed border-slate-200">
-                <div className="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Search className="w-6 h-6 text-slate-400" />
+                <div className="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-4 border border-slate-100">
+                  <Search className="w-6 h-6 text-slate-400" strokeWidth={1.5} />
                 </div>
                 <h3 className="text-slate-900 font-bold mb-1 text-lg">No sessions found</h3>
                 <p className="text-slate-500 mb-8 max-w-sm mx-auto">We couldn't find any reviews matching your current filters.</p>
@@ -406,15 +406,15 @@ const ReviewHistoryPage: React.FC = () => {
                         review.selected === "Yes" ? 'bg-blue-50 border border-blue-100' : 'bg-slate-50 border border-slate-100'
                     }`}>
                       {review.selected === "Yes" ? (
-                        <CheckCircle2 className="w-7 h-7 text-blue-600" />
+                        <CheckCircle2 className="w-7 h-7 text-blue-600" strokeWidth={1.5} />
                       ) : (
-                        <BarChart3 className="w-7 h-7 text-slate-400" />
+                        <BarChart3 className="w-7 h-7 text-slate-400" strokeWidth={1.5} />
                       )}
                     </div>
                     <div>
                       {/* <div className="text-base font-bold text-slate-900"></div> */}
                       <div className="flex items-center text-sm text-slate-500 gap-1.5 mt-0.5">
-                        <Calendar className="w-3.5 h-3.5" />
+                        <Calendar className="w-3.5 h-3.5" strokeWidth={1.5} />
                         {new Date(review.created_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}
                       </div>
                     </div>
@@ -425,7 +425,7 @@ const ReviewHistoryPage: React.FC = () => {
                     <div className="md:col-span-2">
                       <div className="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-1">Rating</div>
                       <div className="flex items-center gap-1 font-bold text-slate-900 text-lg">
-                        <Star className="w-4 h-4 text-amber-400 fill-amber-400" />
+                        <Star className="w-4 h-4 text-amber-400 fill-amber-400" strokeWidth={0} />
                         {review.rating}<span className="text-slate-400 text-sm">/5</span>
                       </div>
                     </div>
@@ -456,7 +456,7 @@ const ReviewHistoryPage: React.FC = () => {
                     )}
                     
                     <div className="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center group-hover:bg-blue-600 transition-colors">
-                        <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-white transition-colors" />
+                        <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-white transition-colors" strokeWidth={1.5} />
                     </div>
                   </div>
                 </div>

@@ -4,6 +4,8 @@ from app.database import get_latest_resume
 from app.classes import  InterviewSessions, ResumeProcessor, Reviewer , SpeechAnalyzer
 from app.database.Interview import fetch_review_by_session_id, insert_interview_session, insert_resume
 from app.middleware import rate_limiter_dependency  
+from app.middleware.rate_limiter import is_request_allowed
+from app.database import redis_manager
 from app.config import config, get_logger 
 from fastapi.responses import JSONResponse 
 from app.classes import Interviewer
@@ -204,10 +206,40 @@ async def websocket_interview(
     session_id: str,
 ):
     await manager.connect(session_id, websocket)
-    # text = "Hello, Good morning"
-    # await audio_handler.store_redis(session_id=session_id,response=text,text=" - ")
-    # response = await audio_handler.generate_audio(session_id=session_id,text=text)
-    # response = await response.read()
+
+    # Retrieve authenticated user identity from the WebSocket state (set during auth handshake)
+    ws_user = getattr(websocket.state, "user", None)
+    if not ws_user:
+        await websocket.close(code=4401)
+        return
+    user_id = ws_user["sub"]
+
+    # Fetch tier rate limits from Redis cache (avoids DB hit inside the loop)
+    redis_client = redis_manager.get_client()
+    import json as _json
+    tier_info = None
+    try:
+        tier_raw = await redis_client.get(f"user_tier:{user_id}")
+        if tier_raw:
+            tier_info = _json.loads(tier_raw)
+    except Exception:
+        pass
+    if not tier_info:
+        from app.database.User import fetch_user_tier_info
+        tier_info = await fetch_user_tier_info(user_id)
+
+    # Per-session budget limits for audio turns (applied within the WebSocket loop)
+    AUDIO_TURNS_ENDPOINT = "websocket_audio_turns"
+    ws_rate_limits = dict(tier_info.get("rate_limits", {}))
+    # Override with a strict per-session audio chunk limit if not already defined
+    if AUDIO_TURNS_ENDPOINT not in ws_rate_limits:
+        tier_name = tier_info.get("tier_name", "free")
+        ws_rate_limits[AUDIO_TURNS_ENDPOINT] = {
+            "free":       {"requests": 30,  "window": 900},
+            "pro":        {"requests": 150, "window": 900},
+            "enterprise": {"requests": 500, "window": 900},
+        }.get(tier_name, {"requests": 30, "window": 900})
+
     await audio_handler.send_first(session_id=session_id, manager=manager)
     try:
         async with timeout(900):  # 900 seconds = 15 minutes
@@ -221,22 +253,30 @@ async def websocket_interview(
                     logger.exception(f"Error in WebSocket loop: {e}")
                     await websocket.close()
                     break
-                
-                
+
+                # --- Per-chunk rate limit gate ---
+                allowed, meta = await is_request_allowed(
+                    redis_client, user_id, AUDIO_TURNS_ENDPOINT, ws_rate_limits
+                )
+                if not allowed:
+                    reset_time = meta.get("reset_time", "")
+                    logger.warning(f"[WS RATE LIMIT] User {user_id} exceeded audio turn limit. Disconnecting.")
+                    try:
+                        import json as _j
+                        await websocket.send_text(_j.dumps({
+                            "type": "error",
+                            "message": "Rate limit exceeded. Please wait or upgrade your plan.",
+                            "reset_time": reset_time
+                        }))
+                    except Exception:
+                        pass
+                    await websocket.close(code=1008)  # 1008 = Policy Violation
+                    await manager.disconnect(session_id)
+                    break
+
                 start_time = time.perf_counter()
                 processed_audio = await audio_handler.process_audio_data(session_id, data, manager)
                 end_time = time.perf_counter()
-                # if processed_audio["text"]=="Completed":
-                #     response = {
-                #         "type":"Session_Complete"
-                #     }
-                #     await websocket.send_json(response)
-
-                #     await websocket.close()
-                #     await manager.disconnect(session_id=session_id)
-                #     break
-                # logger.info(f"[TIME] Total Time -> {end_time - start_time:.3f}s")
-                # await manager.send_to_client(session_id, processed_audio["audio"])
                 logger.info(f"Total time taken : {end_time - start_time}")
 
     except asyncio.TimeoutError:
@@ -270,13 +310,13 @@ async def end_session(
         if not review:
 
             data = await session_manager.get_session(session_id=session_id)
-            review = await reviewer.create_review(data, resp["advanced"])
-            if isinstance(review,BaseModel):
-                review= review.model_dump()
-            await reviewer.store_DB(user_id=user_id_actual,session_id=session_id,review=review)
+            review_obj = await reviewer.create_review(data, resp["advanced"])
+            if isinstance(review_obj,BaseModel):
+                review_obj= review_obj.model_dump()
+            await reviewer.store_DB(user_id=user_id_actual,session_id=session_id,review=review_obj)
 
-            # await insert_resume(user_id=user_id_actual,resume_text=data.get("resume"))
             if data:
+                from app.database.Interview import fetch_interview_session
                 await insert_interview_session(
                     session_id=session_id,
                     user_id=user_id_actual,
@@ -287,8 +327,15 @@ async def end_session(
                     },
                     conversation_history=data["conversation_history"]
                 )
-            review_json = review
+            review_json = review_obj
             review_json["Job"] = data.get("job_description", "")
+        else:
+            review_json = review[0] if isinstance(review, list) else review
+            advanced_data = review_json.pop("advanced_data", None)
+            if advanced_data:
+                for key in ["Current_readiness", "Job_readiness", "Skills_Score", "Next_Steps"]:
+                    if key in advanced_data:
+                        review_json[key] = advanced_data[key]
         return JSONResponse(review_json)
         
     except Exception as e:
