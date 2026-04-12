@@ -15,6 +15,6 @@ frontend-app/node_modules
 # Machine Learning logs and weights
 runs/
 *.pt
-
+frontend-app/public/*.exe
 # Large media files
 *.mp4
