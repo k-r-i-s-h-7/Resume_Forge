@@ -17,15 +17,17 @@ class InterviewSessions:
         self.redis = redis_client   
         self.ttl = ttl  
 
-    async def create_session(self, user_id: str, resume: str = "", job_desc: str = "") -> str:
+    async def create_session(self, user_id: str, resume: str = "", job_desc: str = "", interview_type: str = "technical") -> str:
         """
         Creates a new session and stores metadata in Redis.
+        :param interview_type: Type of interview (technical, hr, behavioral, system_design, coding, managerial)
         """
-        session_id = str(uuid.uuid4())  
+        session_id = str(uuid.uuid4())
         await self.redis.hset(f"session:{session_id}", mapping={
             "user_id": user_id,
-            "resume": resume,  
-            "job_description": job_desc  
+            "resume": resume,
+            "job_description": job_desc,
+            "interview_type": interview_type
         })
         
         await self.redis.delete(f"session:{session_id}:history")  
@@ -41,6 +43,13 @@ class InterviewSessions:
 
         user_id = await self.redis.hget(f"session:{session_id}", "user_id")
         return user_id if user_id else None
+
+    async def get_interview_type(self, session_id: str):
+        """
+        Returns the interview type for a session.
+        """
+        interview_type = await self.redis.hget(f"session:{session_id}", "interview_type")
+        return interview_type if interview_type else "technical"
 
     async def add_resume(self, session_id: str, resume: str):
         await self.redis.hdel(f"session:{session_id}", "resume")

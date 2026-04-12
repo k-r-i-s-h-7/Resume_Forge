@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Core Landing Pages -->
   <url>
     <loc>https://resume-forge-nxrt.vercel.app/</loc>
     <lastmod>2024-04-10</lastmod>
@@ -26,7 +25,6 @@
     <priority>0.8</priority>
   </url>
   
-  <!-- Legal Pages -->
   <url>
     <loc>https://resume-forge-nxrt.vercel.app/privacy</loc>
     <lastmod>2024-04-10</lastmod>

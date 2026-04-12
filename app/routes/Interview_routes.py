@@ -90,19 +90,23 @@ async def upload_resume(
 
 @router.get("/resume")
 async def get_latest_resume_endpoint(
-    session_id: str,
+    session_id: str = None,
     resp=Depends(rate_limiter_dependency)
 ):
     try:
         user = resp["user"]
         user_id = user["sub"]
 
-        session_user = await session_manager.get_session_user_id(session_id)
-        if session_user != user_id:
-            raise HTTPException(
-                status_code=403,
-                detail="Not authorized to access this session"
-            )
+        # If session_id is provided, validate access to that session
+        if session_id:
+            session_user = await session_manager.get_session_user_id(session_id)
+            if session_user != user_id:
+                raise HTTPException(
+                    status_code=403,
+                    detail="Not authorized to access this session"
+                )
+
+        # Fetch the user's own resume (JWT-protected)
         resume = await get_latest_resume(user_id)
 
         if not resume:
@@ -111,13 +115,14 @@ async def get_latest_resume_endpoint(
                 detail="No resume found for this user"
             )
 
-        await session_manager.cache_resume(
-            session_id=session_id,
-            resid=resume["res_id"],
-            
-            resume=resume["resume_text"]
-        )
-        # logger.info(f"Resume retrieved : {resume}")
+        # Cache resume if session_id is provided
+        if session_id:
+            await session_manager.cache_resume(
+                session_id=session_id,
+                resid=resume["res_id"],
+                resume=resume["resume_text"]
+            )
+
         response = {
             "res_id": resume["res_id"],
             "resume_url":resume["signed_url"]
@@ -191,13 +196,14 @@ async def remain_sessions(
 @router.post("/create_session")
 async def create_session(
     user_id:str=Form(...),
+    interview_type:str=Form(default="technical"),
     resp = Depends(rate_limiter_dependency)
     ):
     user = resp["user"]
     user_id_jwt = user["sub"]
     remain = resp["meta"]
     remaining_amount = remain["remaining"]
-    session_id = await session_manager.create_session(user_id=user_id_jwt)
+    session_id = await session_manager.create_session(user_id=user_id_jwt, interview_type=interview_type)
     return JSONResponse({"session_id":session_id,"remaining":remaining_amount})
 
 @router.websocket("/interview/{session_id}")

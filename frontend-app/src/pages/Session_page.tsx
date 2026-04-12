@@ -21,8 +21,8 @@ const SessionSetup: React.FC<SessionSetupProps> = ({
   const [isUploadingResume, setIsUploadingResume] = useState(false);
   const [jobDescription, setJobDescription] = useState("");
   const [sessionId, setSessionId] = useState<string | null>(null);
-  const [status, setStatus] = useState("Initializing session...");
-  const [isCreatingSession, setIsCreatingSession] = useState(true);
+  const [status, setStatus] = useState("Ready to configure");
+  const [isCreatingSession, setIsCreatingSession] = useState(false);
   const [remainingSessions, setRemainingSessions] = useState(0);
   const [previousResume, setPreviousResume] = useState<{
     res_id: string;
@@ -31,19 +31,16 @@ const SessionSetup: React.FC<SessionSetupProps> = ({
   } | null>(null);
 
   const [showPrev, setShowPrev] = useState(false);
+  const [interviewType, setInterviewType] = useState("technical");
 
   const navigate = useNavigate();
   const { user } = useAuth();
 
-  // Create session on component mount
+  // Don't create session on mount - create it when user clicks "Start Interview"
   useEffect(() => {
-    createSession();
+    // Just fetch previous resume info if available
+    GetPreviousResume();
   }, []);
-
-  // Fetch previous resume once session ID is available
-  useEffect(() => {
-    if (sessionId) GetPreviousResume();
-  }, [sessionId]);
 
   const createSession = async () => {
     try {
@@ -53,6 +50,7 @@ const SessionSetup: React.FC<SessionSetupProps> = ({
       const userId = user?.id ?? "";
       const formData = new FormData();
       formData.append('user_id', userId);
+      formData.append('interview_type', interviewType);
       const { data: sessionData } = await supabase.auth.getSession();
       const accessToken = sessionData.session?.access_token;
 
@@ -79,14 +77,12 @@ const SessionSetup: React.FC<SessionSetupProps> = ({
   };
 
   const GetPreviousResume = async () => {
-    if (!sessionId) return;
-
     try {
         const { data: sessionData } = await supabase.auth.getSession();
         const accessToken = sessionData.session?.access_token;
 
         const response = await fetch(
-        `${serverUrl}/resume?session_id=${sessionId}`,
+        `${serverUrl}/resume`,
         {
             headers: {
             Authorization: `Bearer ${accessToken}`,
@@ -97,7 +93,7 @@ const SessionSetup: React.FC<SessionSetupProps> = ({
         if (!response.ok) return;
 
         const json = await response.json();
-        
+
         // Handle both nested and flat structures
         const resumeData = json.resume || json;
 
@@ -123,44 +119,24 @@ const SessionSetup: React.FC<SessionSetupProps> = ({
         return;
       }
       setResumeFile(file);
-      uploadResume(file);
+      // Don't upload yet - will upload when starting interview
+      setStatus("Resume selected - will be uploaded when you start the interview");
     } else if (file) {
       setStatus("Please select a valid PDF file");
     }
   };
 
   const sendPrevResume = async () => {
-    if (!previousResume || !sessionId) return;
+    if (!previousResume) return;
 
-    setIsUploadingResume(true);
-    setStatus("Attaching previous resume...");
-
-    const formData = new FormData();
-    formData.append("session_id", sessionId);
-    formData.append("res_id", previousResume.res_id);
-
-    const { data: sessionData } = await supabase.auth.getSession();
-    const accessToken = sessionData.session?.access_token;
-
-    const response = await fetch(`${serverUrl}/use_resume`, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${accessToken}`,
-      },
-      body: formData,
-    });
-
-    if (response.ok) {
-      setResumeUploaded(true);
-      setResumeFile(
-        new File([], previousResume.resume_filename, {
-          type: "application/pdf",
-        })
-      );
-      setStatus("Resume attached successfully");
-    }
-
-    setIsUploadingResume(false);
+    setResumeUploaded(true);
+    setResumeFile(
+      new File([], previousResume.resume_filename, {
+        type: "application/pdf",
+      })
+    );
+    setStatus("Previous resume selected - will be used when you start the interview");
+    setShowPrev(false);
   };
 
 
@@ -223,22 +199,78 @@ const SessionSetup: React.FC<SessionSetupProps> = ({
   };
 
   const startInterview = async () => {
-    if (!sessionId) return;
     try {
-      setStatus("Launching interview environment...");
-      if (jobDescription.trim()) {
-        await uploadJobDescription(jobDescription);
+      setStatus("Creating session with selected interview format...");
+      setIsCreatingSession(true);
+
+      // Step 1: Create session with interview type
+      const userId = user?.id ?? "";
+      const formData = new FormData();
+      formData.append('user_id', userId);
+      formData.append('interview_type', interviewType);
+      const { data: sessionData } = await supabase.auth.getSession();
+      const accessToken = sessionData.session?.access_token;
+
+      const response = await fetch(`${serverUrl}/create_session`, {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${accessToken}` },
+        body: formData,
+      });
+
+      if (!response.ok) {
+        setStatus("Failed to create session");
+        setIsCreatingSession(false);
+        return;
       }
+
+      const data = await response.json();
+      const newSessionId = data.session_id;
+      setSessionId(newSessionId);
+      setRemainingSessions(data.remaining);
+
+      // Step 2: Upload resume if selected
+      if (resumeFile && !resumeUploaded) {
+        setStatus("Uploading resume...");
+        const resumeFormData = new FormData();
+        resumeFormData.append('session_id', newSessionId);
+        resumeFormData.append('resume', resumeFile);
+
+        await fetch(`${serverUrl}/upload_resume`, {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${accessToken}` },
+          body: resumeFormData,
+        });
+      }
+
+      // Step 3: Upload job description if provided
+      if (jobDescription.trim()) {
+        setStatus("Uploading job description...");
+        const jdFormData = new FormData();
+        jdFormData.append('session_id', newSessionId);
+        jdFormData.append('job_desc', jobDescription.trim());
+
+        await fetch(`${serverUrl}/upload_desc`, {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${accessToken}` },
+          body: jdFormData,
+        });
+      }
+
+      // Step 4: Navigate to interview
+      setStatus("Launching interview environment...");
       navigate("/interview", {
         state: {
-          sessionId,
+          sessionId: newSessionId,
           serverUrl,
-          hasResume: resumeUploaded,
-          hasJobDescription: jobDescription.trim().length > 0
+          hasResume: resumeUploaded || !!resumeFile,
+          hasJobDescription: jobDescription.trim().length > 0,
+          interviewType
         }
       });
     } catch (error) {
+      console.error('Error starting interview:', error);
       setStatus("Initialization error");
+      setIsCreatingSession(false);
     }
   };
 
@@ -355,6 +387,94 @@ const SessionSetup: React.FC<SessionSetupProps> = ({
             </div>
           </header>
 
+          {/* Interview Type Selection */}
+              <section className="bg-white/80 rounded-2xl shadow-xl shadow-slate-200/50 border border-slate-100 overflow-hidden relative mb-8">
+                <div className="p-6 border-b border-slate-50">
+                  <h2 className="text-lg font-bold text-slate-800 flex items-center gap-2">
+                    <Zap className="w-5 h-5 text-blue-600" />
+                    Interview Format
+                  </h2>
+                  <p className="text-sm text-slate-500 mt-1">Select the type of interview you want to practice.</p>
+                </div>
+
+                <div className="p-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {[
+                      {
+                        value: "technical",
+                        label: "Technical Interview",
+                        description: "Deep dive into technical knowledge, architecture, and problem-solving",
+                        icon: "💻",
+                        color: "blue"
+                      },
+                      {
+                        value: "hr",
+                        label: "HR Interview",
+                        description: "Cultural fit, motivation, career alignment, and interpersonal skills",
+                        icon: "👥",
+                        color: "purple"
+                      },
+                      {
+                        value: "behavioral",
+                        label: "Behavioral Interview",
+                        description: "STAR method-based questions assessing past behavior and experiences",
+                        icon: "🎯",
+                        color: "green"
+                      },
+                      {
+                        value: "system_design",
+                        label: "System Design",
+                        description: "Design scalable, reliable, and maintainable systems",
+                        icon: "🏗️",
+                        color: "orange"
+                      },
+                      {
+                        value: "coding",
+                        label: "Coding Interview",
+                        description: "Algorithmic thinking, code quality, and optimization discussion",
+                        icon: "⌨️",
+                        color: "red"
+                      },
+                      {
+                        value: "managerial",
+                        label: "Managerial/Leadership",
+                        description: "Leadership, team management, project delivery, and strategic thinking",
+                        icon: "📊",
+                        color: "indigo"
+                      }
+                    ].map((type) => (
+                      <button
+                        key={type.value}
+                        onClick={() => setInterviewType(type.value)}
+                        disabled={isCreatingSession || isUploadingResume}
+                        className={`relative p-4 rounded-xl border-2 transition-all duration-200 text-left disabled:opacity-50 disabled:cursor-not-allowed ${
+                          interviewType === type.value
+                            ? `border-${type.color}-500 bg-${type.color}-50 shadow-md`
+                            : "border-slate-200 bg-white hover:border-slate-300 hover:shadow-sm"
+                        }`}
+                      >
+                        <div className="text-2xl mb-2">{type.icon}</div>
+                        <h3 className={`font-bold text-sm mb-1 ${
+                          interviewType === type.value ? `text-${type.color}-700` : "text-slate-800"
+                        }`}>
+                          {type.label}
+                        </h3>
+                        <p className={`text-xs ${
+                          interviewType === type.value ? `text-${type.color}-600` : "text-slate-500"
+                        }`}>
+                          {type.description}
+                        </p>
+                        {interviewType === type.value && (
+                          <div className={`absolute top-2 right-2 w-5 h-5 rounded-full bg-${type.color}-500 flex items-center justify-center`}>
+                            <Check className="w-3 h-3 text-white" />
+                          </div>
+                        )}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </section>
+
           {/* Main Content Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-24">
 
@@ -381,12 +501,12 @@ const SessionSetup: React.FC<SessionSetupProps> = ({
                     <div className="bg-blue-50/50 border border-blue-100 rounded-xl p-4 flex items-center justify-between group">
                       <div className="flex items-center gap-3">
                         <div className="w-10 h-10 bg-white/80 rounded-lg flex items-center justify-center border border-blue-100 shadow-sm text-blue-600">
-                          {resumeUploaded ? <Check className="w-5 h-5" /> : <div className="w-4 h-4 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" />}
+                          <Check className="w-5 h-5" />
                         </div>
                         <div>
                           <p className="text-sm font-semibold text-slate-800 truncate max-w-[150px]">{resumeFile.name}</p>
                           <p className="text-xs text-blue-600 font-medium">
-                            {resumeUploaded ? "Ready for analysis" : "Processing..."}
+                            Ready to upload
                           </p>
                         </div>
                       </div>
@@ -394,6 +514,7 @@ const SessionSetup: React.FC<SessionSetupProps> = ({
                         onClick={removeResume}
                         className="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors"
                         title="Remove resume"
+                        disabled={isCreatingSession}
                       >
                         <X className="w-5 h-5" />
                       </button>
@@ -467,7 +588,7 @@ const SessionSetup: React.FC<SessionSetupProps> = ({
                     <div className="absolute inset-0 z-10 bg-white/50 backdrop-blur-[1px] rounded-2xl flex items-center justify-center">
                         <div className="flex items-center gap-2 text-slate-400">
                             <Loader2 className="w-5 h-5 animate-spin" />
-                            <span className="text-sm font-medium">Wait for session...</span>
+                            <span className="text-sm font-medium">Starting interview...</span>
                         </div>
                     </div>
                 )}

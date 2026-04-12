@@ -23,6 +23,7 @@ from app.classes.Sessions import InterviewSessions
 from app.config import config
 from app.config.logging import get_logger
 from app.utils import Prompts
+from app.utils.Prompts import InterviewType, INTERVIEW_TYPE_PROMPTS
 from app.classes.InterviewChain import AdvancedCachedInterviewChain
 
 session_manager = InterviewSessions(ttl=1800)
@@ -47,10 +48,27 @@ model_speed = ChatCerebras(
 )
 
 # llama-3.3-70b
+# Default chains use the base prompt for backwards compatibility
 chain_2 = Prompts.interview_prompt_base | model_2
 chain_speed = Prompts.interview_prompt_base | model_2
 chain_smart = Prompts.interview_prompt_base | model_smart
 analyzer = SpeechAnalyzer()
+
+
+def get_prompt_for_interview_type(interview_type: str):
+    """
+    Returns the appropriate prompt chain for the given interview type.
+    Falls back to the base prompt if the type is not recognized.
+    """
+    try:
+        prompt_attr_name = INTERVIEW_TYPE_PROMPTS.get(InterviewType(interview_type))
+        if prompt_attr_name:
+            return getattr(Prompts, prompt_attr_name)
+    except ValueError:
+        pass
+    # Fallback to base prompt
+    logger.warning(f"Interview type '{interview_type}' not found, using base prompt")
+    return Prompts.interview_prompt_base
 
 
 class Interviewer:
@@ -149,9 +167,16 @@ class Interviewer:
             resume = data["resume"]
             history = data["conversation_history"]
             desc = data["job_description"]
+            interview_type = data.get("interview_type", "technical")
+            
+            # Get the appropriate prompt for this interview type
+            prompt = get_prompt_for_interview_type(interview_type)
+            chain = prompt | model_2 if model == "groq" else prompt | self.model_gemini
+            logger.info(f" Prompt : {prompt}\nInterview : {interview_type}")
+
             if model == "groq":
                 async with timeout(30):
-                    res = await chain_2.ainvoke(
+                    res = await chain.ainvoke(
                         {
                             "last_text": text,
                             "history": history,
@@ -174,7 +199,7 @@ class Interviewer:
                 return res
             elif model == "gemini":
                 async with timeout(30):
-                    res = await self.chain_gemini.ainvoke(
+                    res = await chain.ainvoke(
                         {
                             "last_text": text,
                             "history": history,
